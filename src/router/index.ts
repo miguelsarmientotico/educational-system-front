@@ -1,10 +1,12 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import AppLayout from '@/layout/AppLayout.vue';
 import HomeView from '../views/HomeView.vue'
+import componentsRoutes from '@/components/components-routes';
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
+    ...componentsRoutes,
     {
       path: '/about',
       name: 'about',
