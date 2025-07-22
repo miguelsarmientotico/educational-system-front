@@ -30,9 +30,9 @@ const componentsRoutes = [
           component: () => import('@/components/organisms/sidebar/UserSidebar.vue')
       },
       {
-          path: 'school-sidebar/',
-          name: 'SchoolSidebar',
-          component: () => import('@/components/organisms/sidebar/SchoolSidebar.vue')
+          path: 'escuela-sidebar/',
+          name: 'EscuelaSidebar',
+          component: () => import('@/components/organisms/sidebar/EscuelaSidebar.vue')
       },
       {
           path: 'menu-item/',

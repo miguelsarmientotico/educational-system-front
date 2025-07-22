@@ -8,14 +8,17 @@ import AlumnoRoutes from "./alumno/alumno-routes.ts";
 const UserRoutes:Array<RouteRecordRaw> = [
   {
     path: 'su',
+    name: 'Superadmin',
     component: () => import('@/router/ContainerView.vue'),
     children: SuperadminRoutes,
   },
   {
     path: 'es',
+    name: 'Escuela',
     component: () => import('@/router/ContainerView.vue'),
     children: EscuelaRoutes,
   },
+  /*
   {
     path: 'un',
     component: () => import('@/router/ContainerView.vue'),
@@ -31,6 +34,7 @@ const UserRoutes:Array<RouteRecordRaw> = [
     component: () => import('@/router/ContainerView.vue'),
     children: AlumnoRoutes,
   },
+  */
 ]
 
 export default UserRoutes;

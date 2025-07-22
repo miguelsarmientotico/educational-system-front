@@ -8,6 +8,7 @@ const DocumentariaRoutes:Array<RouteRecordRaw> = [
     component: () => import ('./layouts/MainTemplate.vue'),
     children: MainRoutes
   },
+  /*
   {
     path: 'unit/:unitId',
     name: 'EscuelaDocumentariaUnidad',
@@ -38,6 +39,7 @@ const DocumentariaRoutes:Array<RouteRecordRaw> = [
     component: () => import ('./layouts/MainTemplate.vue'),
     children: MainRoutes
   },
+  */
 ]
 
 export default DocumentariaRoutes;
