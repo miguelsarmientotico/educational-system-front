@@ -2,6 +2,7 @@
 import { computed, ref, watch } from 'vue';
 import EscuelaSidebar from '../organisms/sidebar/EscuelaSidebar.vue';
 import UserHeader from '../organisms/UserHeader.vue';
+import AppFooter from '@/components/organisms/AppFooter.vue';
 import { useSidebarStore } from '@/stores/sidebar';
 import { storeToRefs } from 'pinia';
 
@@ -59,6 +60,7 @@ function isOutsideClicked(event) {
       <div class="layout-main">
         <router-view></router-view>
       </div>
+      <AppFooter />
     </div>
     <div class="layout-mask animate-fadein"></div>
   </div>

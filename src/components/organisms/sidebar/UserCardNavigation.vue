@@ -29,6 +29,13 @@ const items = ref([
         }
     },
     {
+        label: 'Test',
+        icon: 'pi pi-link',
+        command: () => {
+            router.push('/introduction');
+        }
+    },
+    {
         label: 'External',
         icon: 'pi pi-home',
         items: [

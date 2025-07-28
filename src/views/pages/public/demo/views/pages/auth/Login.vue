@@ -1,5 +1,5 @@
-<script setup lang="ts">
-import FloatingConfigurator from '@/components/FloatingConfigurator.vue';
+<script setup>
+import FloatingConfigurator from '@demo/components/FloatingConfigurator.vue';
 import { ref } from 'vue';
 
 const email = ref('');

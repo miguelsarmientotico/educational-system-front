@@ -1,10 +1,15 @@
 import type { RouteRecordRaw } from "vue-router"
-import Login from "./Login.vue";
+import AppLogin from "./AppLogin.vue";
+import AppCallback from "./AppCallback.vue";
 
 const AuthRoutes:Array<RouteRecordRaw> = [
   {
-    path: 'login',
-    component: Login,
+    path: '/login',
+    component: AppLogin,
+  },
+  {
+    path: '/auth/callback',
+    component: AppCallback,
   },
 ]
 

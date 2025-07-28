@@ -3,8 +3,14 @@ import PublicRoutes from './public/public-routes';
 import UserRoutes from './user/user-routes';
 
 const PagesRoutes: RouteRecordRaw[] = [
-  ...UserRoutes,
-  ...PublicRoutes,
+  {
+    path: '/',
+    name: 'root',
+    children: [
+      ...PublicRoutes,
+      ...UserRoutes,
+    ]
+  }
 ];
 
 export default PagesRoutes;

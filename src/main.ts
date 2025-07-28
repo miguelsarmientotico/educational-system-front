@@ -27,4 +27,8 @@ app.use(PrimeVue, {
 app.use(ToastService);
 app.use(ConfirmationService);
 
+app.config.globalProperties.append = (path: string, pathToAppend: string) => {
+  return path + (path.endsWith('/') ? '' : '/') + pathToAppend;
+};
+
 app.mount('#app')
