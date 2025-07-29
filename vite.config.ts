@@ -24,7 +24,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
-      '@demo': fileURLToPath(new URL('./src/views/pages/public/demo', import.meta.url))
+      '@demo': fileURLToPath(new URL('./src/modules/public/demo', import.meta.url))
     },
   },
 })
