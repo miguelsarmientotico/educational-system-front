@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import AppConfigurator from '@/layout/AppConfigurator.vue';
-import { useLayout } from '@/layout/composables/layout';
+import AppConfigurator from '@demo/layout/AppConfigurator.vue';
+import { useLayout } from '@demo/layout/composables/layout';
 
 const { toggleDarkMode, isDarkTheme } = useLayout();
 </script>
