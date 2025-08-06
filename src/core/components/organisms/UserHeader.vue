@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { useLayout } from '@/layout/composables/layout';
 import AppLogo from '../atoms/AppLogo.vue';
 import UserActions from './UserActions.vue';
-import { storeToRefs } from 'pinia';
 import { useSidebarStore } from '@/core/store/sidebar';
+import { ref } from 'vue';
 
-const { toggleMenu, toggleDarkMode, isDarkTheme } = useLayout();
+const isDarkTheme = ref<boolean>(true)
+function toggleDarkMode() {
+  console.log('cambiando a oscuro');
+}
 const sidebarStore = useSidebarStore();
 
 </script>

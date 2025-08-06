@@ -1,5 +1,6 @@
 import type { RouteRecordRaw } from "vue-router"
 import MainRoutes from "./main/main-routes";
+import { sidebarOptions, sidebarTitle } from "./components/sidebarConfig";
 
 const SuperadminRoutes:Array<RouteRecordRaw> = [
   {

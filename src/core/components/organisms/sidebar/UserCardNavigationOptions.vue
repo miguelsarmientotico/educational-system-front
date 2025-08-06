@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-
 import AppMenuItem from './AppMenuItem.vue';
-
 const model = ref([
     {
         label: 'Home',
@@ -138,7 +136,6 @@ const model = ref([
     }
 ]);
 </script>
-
 <template>
   <div class="user-navigation-options card">
     <ul class="layout-menu">
@@ -149,10 +146,8 @@ const model = ref([
     </ul>
   </div>
 </template>
-
 <style lang="css" scoped>
 .user-navigation-options{
   max-width: 20rem;
 }
-
 </style>

@@ -12,13 +12,13 @@ const UserRoutes:Array<RouteRecordRaw> = [
     component: () => import('@/core/components/organisms/ContainerView.vue'),
     children: SuperadminRoutes,
   },
+  /*
   {
     path: 'es',
     name: 'Escuela',
     component: () => import('@/core/components/organisms/ContainerView.vue'),
     children: EscuelaRoutes,
   },
-  /*
   {
     path: 'un',
     component: () => import('@/router/ContainerView.vue'),

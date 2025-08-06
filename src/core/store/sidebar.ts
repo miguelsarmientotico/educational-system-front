@@ -5,6 +5,7 @@ export const useSidebarStore = defineStore('sidebar', {
     staticMode: true,
     staticMenuDesktopInactive: false,
     staticMenuMobileActive: false,
+    activeMenuItem: null,
   }),
   getters: {
     isSidebarActive(state) {
@@ -12,8 +13,10 @@ export const useSidebarStore = defineStore('sidebar', {
     }
   },
   actions: {
+    setActiveMenuItem(item) {
+      this.activeMenuItem = item.value || item
+    },
     toggleSidebar() {
-      console.log('toggle');
       if (window.innerWidth > 991) {
           this.staticMenuDesktopInactive = !this.staticMenuDesktopInactive;
       } else {

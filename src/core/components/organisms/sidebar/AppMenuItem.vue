@@ -1,12 +1,9 @@
 <script setup lang="ts">
-import { useLayout } from '@/layout/composables/layout';
+import { useSidebarStore } from '@/core/store/sidebar';
 import { onBeforeMount, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
-
 const route = useRoute();
-
-const { layoutState, setActiveMenuItem, toggleMenu } = useLayout();
-
+const sidebarStore = useSidebarStore();
 const props = defineProps({
     item: {
         type: Object,
@@ -25,49 +22,38 @@ const props = defineProps({
         default: null
     }
 });
-
 const isActiveMenu = ref(false);
 const itemKey = ref(null);
-
 onBeforeMount(() => {
     itemKey.value = props.parentItemKey ? props.parentItemKey + '-' + props.index : String(props.index);
-
-    const activeItem = layoutState.activeMenuItem;
-
+    const activeItem = sidebarStore.activeMenuItem;
     isActiveMenu.value = activeItem === itemKey.value || activeItem ? activeItem.startsWith(itemKey.value + '-') : false;
 });
-
 watch(
-    () => layoutState.activeMenuItem,
+    () => sidebarStore.activeMenuItem,
     (newVal) => {
         isActiveMenu.value = newVal === itemKey.value || newVal.startsWith(itemKey.value + '-');
     }
 );
-
 function itemClick(event, item) {
     if (item.disabled) {
         event.preventDefault();
         return;
     }
-
-    if ((item.to || item.url) && (layoutState.staticMenuMobileActive || layoutState.overlayMenuActive)) {
-        toggleMenu();
+    if ((item.to || item.url) && (sidebarStore.staticMenuMobileActive)) {
+        sidebarStore.toggleSidebar();
     }
-
     if (item.command) {
         item.command({ originalEvent: event, item: item });
     }
-
     const foundItemKey = item.items ? (isActiveMenu.value ? props.parentItemKey : itemKey) : itemKey.value;
 
-    setActiveMenuItem(foundItemKey);
+    sidebarStore.setActiveMenuItem(foundItemKey);
 }
-
 function checkActiveRoute(item) {
     return route.path === item.to;
 }
 </script>
-
 <template>
     <li :class="{ 'layout-root-menuitem': root, 'active-menuitem': isActiveMenu }">
         <div v-if="root && item.visible !== false" class="layout-menuitem-root-text">{{ item.label }}</div>
@@ -88,5 +74,4 @@ function checkActiveRoute(item) {
         </Transition>
     </li>
 </template>
-
 <style lang="scss" scoped></style>

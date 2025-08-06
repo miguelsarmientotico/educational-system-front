@@ -1,3 +1,5 @@
+import 'reflect-metadata'
+
 import '@/assets/styles.scss'
 import '@/assets/tailwind.css'
 
@@ -7,13 +9,16 @@ import Aura from '@primeuix/themes/aura';
 import PrimeVue from 'primevue/config'
 import ConfirmationService from 'primevue/confirmationservice';
 import ToastService from 'primevue/toastservice';
+import piniaPluginPersistedState from 'pinia-plugin-persistedstate';
 
 import App from './App.vue'
 import router from './router'
 
 const app = createApp(App)
 
-app.use(createPinia())
+const pinia = createPinia()
+pinia.use(piniaPluginPersistedState);
+app.use(pinia)
 app.use(router)
 app.use(PrimeVue, {
     theme: {
