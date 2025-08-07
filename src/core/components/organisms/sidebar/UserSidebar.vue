@@ -10,7 +10,6 @@
       </div>
       <div class="user-sidebar__type-options">
         <slot name="type-options">
-          TypeOptions Component
         </slot>
       </div>
       <div class="user-sidebar__navigation">

@@ -1,15 +1,18 @@
 import { ofetch } from "ofetch";
+import { useSessionStore } from "../store/session";
 
 export const posgradoFetch = ofetch.create({
   baseURL: 'http://localhost:8000/api',
   timeout: 10000,
-  async onRequest({ options }) {
+  onRequest: async ({ options }) => {
+    const sessionStore = useSessionStore();
+    const token = sessionStore.token;
     options.headers = new Headers({
       ...options.headers,
-      Authorization: `Bearer `
+      Authorization: `Bearer ${token}`
     });
   },
-  async onResponseError({response}) {
+  onResponseError: async ({response}) => {
     const error = {
       status: response.status,
       message: response._data?.message || 'Error Desconocido'

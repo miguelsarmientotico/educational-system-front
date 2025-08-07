@@ -6,6 +6,7 @@ export const useAuthService = defineStore('auth-service', () => {
     const baseUrl = "http://localhost:8000/auth/google";
     window.location.href = baseUrl;
   }
+
   function logout() {
     const cookies = useCookies(['token']);
     cookies.remove('token');
