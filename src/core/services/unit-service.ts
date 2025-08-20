@@ -12,9 +12,7 @@ export const useUnitService = defineStore('unit-service', {
       await posgradoFetch(`/unit`,
         {
           method: 'GET',
-          async onRequestError(){},//--
-          async onRequest(){},//Transformar solicitud
-          async onResponseError(){},//Captura de errror del backend
+          async onRequestError(){},
           onResponse: async ({ request, options, response }) => {
             this.units = response._data;
             console.log('units', this.units);
@@ -43,8 +41,6 @@ export const useUnitService = defineStore('unit-service', {
           method: 'POST',
           body: newUnit,
           async onRequestError(){},//--
-          async onRequest(){},//Transformar solicitud
-          async onResponseError(){},//Captura de errror del backend
           onResponse: async ({ request, options, response }) => {
             this.units.push(response._data);
           },
@@ -58,8 +54,6 @@ export const useUnitService = defineStore('unit-service', {
           method: 'PATCH',
           body: partialUnit,
           async onRequestError(){},//--
-          async onRequest(){},//Transformar solicitud
-          async onResponseError(){},//Captura de errror del backend
           onResponse: async ({ request, options, response }) => {
             const index = this.units.findIndex(p => p.id === id);
             this.units[index] = response._data;
@@ -72,8 +66,6 @@ export const useUnitService = defineStore('unit-service', {
         {
           method: 'DELETE',
           async onRequestError(){},//--
-          async onRequest(){},//Transformar solicitud
-          async onResponseError(){},//Captura de errror del backend
           onResponse: async ({ request, options, response }) => {
             const index = this.units.findIndex(p => p.id === id);
             this.units.splice(index, 1);
@@ -87,8 +79,6 @@ export const useUnitService = defineStore('unit-service', {
           method: 'DELETE',
           body: { ids },
           async onRequestError(){},//--
-          async onRequest(){},//Transformar solicitud
-          async onResponseError(){},//Captura de errror del backend
           onResponse: async ({ request, options, response }) => {
             _.remove(this.units, (unit) => ids.includes(unit.id!));
           },

@@ -1,57 +1,65 @@
 import { useCookies } from '@vueuse/integrations/useCookies.mjs';
 import { defineStore } from 'pinia'
-import { computed, nextTick, ref } from 'vue';
+import { computed, nextTick } from 'vue';
 import { useRouter } from 'vue-router';
-import { posgradoFetch } from '../utils/posgradoFetch';
 import { useAccountStore } from './account';
+import { Role } from '../enums/role';
 
 export const useSessionStore = defineStore(
   'session',
   () => {
+    // Stores
     const accountStore = useAccountStore();
-    const cookies = useCookies(['token']);
     const router = useRouter();
+    // State
+    const cookies = useCookies();
+    // Getters
     const token = computed({
       get: () => cookies.get('token'),
       set: (value) => cookies.set('token', value, { path: '/', expires: getHourExpiration(5) })
     });
+    // Actions
+    function removeToken(){
+      cookies.remove('token', {
+        path: '/',
+      });
+      accountStore.reset();
+    }
     async function authCallback(newToken: string) {
       token.value = newToken;
       await nextTick();
-      await posgradoFetch('/profile', {
-        method: 'GET',
-        onResponse: async ({ request, options, response }) => {
-          accountStore.profile = response._data;
-          await nextTick();
-        },
-      });
+      await accountStore.getProfile();
       switch(accountStore.profile.role) {
-        case 'Superadmin': {
+        case Role.Superadmin: {
           router.push({path: '/su'});
           break;
         }
-        case 'EscuelaAdmin': {
+        case Role.EscuelaAdmin: {
           router.push({path: '/es'});
           break;
         }
-        case 'EscuelaUser': {
+        case Role.EscuelaUser: {
           router.push({path: '/es'});
           break;
         }
-        case 'UnidadAdmin': {
+        case Role.UnidadAdmin: {
           router.push({path: '/un'});
           break;
         }
-        case 'UnidadUser': {
+        case Role.UnidadUser: {
           router.push({path: '/un'});
           break;
         }
-        case 'Docente': {
+        case Role.Docente: {
           router.push({path: '/do'});
           break;
         }
-        case 'Alumno': {
+        case Role.Alumno: {
           router.push({path: '/al'});
+          break;
+        }
+        case Role.Invitado: {
+          router.push({path: '/in'});
           break;
         }
         default: {
@@ -59,9 +67,8 @@ export const useSessionStore = defineStore(
           break;
         }
       }
-      //router.push({path: '/'});
     }
-    return {token, authCallback};
+    return {token, removeToken, authCallback};
   },
 )
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import UserSidebar from '@/core/components/organisms/sidebar/UserSidebar.vue';
 import UserCardProfile from '@/core/components/molecules/sidebar/UserCardProfile.vue';
-import SuperadminNavigationOptions from './SuperadminNavigationOptions.vue';
+import EscuelaOpMainNavigationOptions from './EscuelaOpMainNavigationOptions.vue';
 import MainCardNavigation from '@/core/components/organisms/sidebar/MainCardNavigation.vue';
 
 
@@ -15,7 +15,7 @@ import MainCardNavigation from '@/core/components/organisms/sidebar/MainCardNavi
       <MainCardNavigation />
     </template>
     <template #options>
-      <SuperadminNavigationOptions />
+      <EscuelaOpMainNavigationOptions />
     </template>
   </UserSidebar>
 </template>

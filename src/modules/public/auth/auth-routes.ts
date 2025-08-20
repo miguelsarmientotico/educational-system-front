@@ -5,6 +5,7 @@ import AppCallback from "./AppCallback.vue";
 const AuthRoutes:Array<RouteRecordRaw> = [
   {
     path: '/login',
+    name: 'Login',
     component: AppLogin,
   },
   {

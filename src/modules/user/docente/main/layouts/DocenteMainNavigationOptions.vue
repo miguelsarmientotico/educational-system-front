@@ -1,29 +1,24 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-
+import { useRoute } from 'vue-router';
 import AppMenuItem from '@/core/components/organisms/sidebar/AppMenuItem.vue';
 
+const append = (path: string, pathToAppend: string) => {
+  return path + (path.endsWith('/') ? '' : '/') + pathToAppend;
+};
+
+const route = useRoute();
+const parentRoute = route.matched[route.matched.length-2].path;
 const model = ref([
-    {
-        label: 'Inicio',
-        items: [{ label: 'Dashboard', icon: 'pi pi-fw pi-home', to: '/' }]
-    },
-    {
-        label: 'Usuarios',
-        items: [
-            { label: 'Usuarios', icon: 'pi pi-fw pi-users', to: '/uikit/formlayout' }
-        ]
-    },
-    {
-        label: 'Gestion',
-        items: [
-            { label: 'Unidades', icon: 'pi pi-fw pi-building', to: '/uikit/formlayout' },
-            { label: 'Procesos', icon: 'pi pi-fw pi-calendar', to: '/uikit/input' }
-        ]
-    },
+  {
+    label: 'Opciones',
+    items: [
+      { label: 'Unidades', icon: 'pi pi-fw pi-mobile', to: append(parentRoute, 'units'), class: 'rotated-icon' },
+    ]
+  },
+  {separator: true},
 ]);
 </script>
-
 <template>
   <div class="user-navigation-options card">
     <ul class="layout-menu">
@@ -34,10 +29,8 @@ const model = ref([
     </ul>
   </div>
 </template>
-
 <style lang="css" scoped>
 .user-navigation-options{
   max-width: 20rem;
 }
-
 </style>

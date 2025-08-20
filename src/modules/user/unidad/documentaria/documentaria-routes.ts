@@ -2,15 +2,17 @@ import type { RouteRecordRaw } from "vue-router"
 import MainRoutes from "./main/main-routes";
 
 const DocumentariaRoutes:Array<RouteRecordRaw> = [
+  ...MainRoutes,
+  /*
   {
-    path: '',
-    name: 'UnidadDocumentariaMain',
+    path: 'unit/:unitId',
+    name: 'UnidadDocumentariaUnidad',
     component: () => import ('./layouts/MainTemplate.vue'),
     children: MainRoutes
   },
   {
-    path: 'program/:programId',
-    name: 'UnidadDocumentariaPrograma',
+    path: 'unit/:unitId/program/:programId',
+    name: 'UnidadDocumentariaUnidadPrograma',
     component: () => import ('./layouts/MainTemplate.vue'),
     children: MainRoutes
   },
@@ -32,6 +34,7 @@ const DocumentariaRoutes:Array<RouteRecordRaw> = [
     component: () => import ('./layouts/MainTemplate.vue'),
     children: MainRoutes
   },
+  */
 ]
 
 export default DocumentariaRoutes;

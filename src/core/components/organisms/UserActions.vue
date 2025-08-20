@@ -1,22 +1,31 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { reactive } from "vue";
 import AppLogoComplete from "../atoms/AppLogoComplete.vue";
-const items = ref([
-    {
-        separator: true
-    },
-    {
-        label: 'Opciones',
-        items: [
-            {
-                label: 'Cerrar Sesion',
-                icon: 'pi pi-sign-out',
-            }
-        ]
-    },
-    {
-        separator: true
-    }
+import { useAuthService } from "@/core/services/auth-service";
+import { useAccountStore } from "@/core/store/account";
+
+const authService = useAuthService();
+const accountStore = useAccountStore();
+
+const items = reactive([
+  {
+    separator: true
+  },
+  {
+    label: 'Opciones',
+    items: [
+      {
+        label: 'Cerrar Sesion',
+        icon: 'pi pi-sign-out',
+        command: () => {
+          authService.logout();
+        },
+      }
+    ]
+  },
+  {
+    separator: true
+  }
 ]);
 
 </script>
@@ -41,10 +50,11 @@ const items = ref([
             </template>
             <template #end>
                 <button v-ripple class="relative overflow-hidden w-full border-0 bg-transparent flex items-start p-2 pl-4 hover:bg-surface-100 dark:hover:bg-surface-800 rounded-none cursor-pointer transition-colors duration-200">
-                    <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" class="mr-2" shape="circle" />
+                    <Avatar :image="accountStore.profile.avatar_url" class="mr-2" shape="circle" />
                     <span class="inline-flex flex-col items-start">
-                        <span class="font-bold">Amy Elsner</span>
-                        <span class="text-sm">Admin</span>
+            <span class="font-bold">{{accountStore.profile.name}}</span>
+            <span class="text-sm">{{accountStore.profile.email}}</span>
+            <span class="text-sm">{{accountStore.profile.role}}</span>
                     </span>
                 </button>
             </template>

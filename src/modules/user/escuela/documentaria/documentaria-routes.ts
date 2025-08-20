@@ -2,12 +2,7 @@ import type { RouteRecordRaw } from "vue-router"
 import MainRoutes from "./main/main-routes";
 
 const DocumentariaRoutes:Array<RouteRecordRaw> = [
-  {
-    path: '',
-    name: 'EscuelaDocumentariaMain',
-    component: () => import ('./layouts/MainTemplate.vue'),
-    children: MainRoutes
-  },
+  ...MainRoutes,
   /*
   {
     path: 'unit/:unitId',

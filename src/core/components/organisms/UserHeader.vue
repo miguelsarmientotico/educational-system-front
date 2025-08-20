@@ -1,13 +1,17 @@
 <script setup lang="ts">
+import { useDark, useToggle } from '@vueuse/core';
 import AppLogo from '../atoms/AppLogo.vue';
 import UserActions from './UserActions.vue';
 import { useSidebarStore } from '@/core/store/sidebar';
-import { ref } from 'vue';
 
-const isDarkTheme = ref<boolean>(true)
-function toggleDarkMode() {
-  console.log('cambiando a oscuro');
-}
+const isDark = useDark({
+  selector: 'html',
+  attribute: 'class',
+  valueDark: 'app-dark',
+  valueLight: '',
+})
+const toggleDark = useToggle(isDark);
+
 const sidebarStore = useSidebarStore();
 
 </script>
@@ -27,9 +31,9 @@ const sidebarStore = useSidebarStore();
 
       <div class="layout-topbar-actions">
         <div class="layout-config-menu">
-          <button type="button" class="layout-topbar-action" @click="toggleDarkMode">
-            <i :class="['pi', { 'pi-moon': isDarkTheme, 'pi-sun': !isDarkTheme }]"></i>
-          </button>
+            <button type="button" class="layout-topbar-action" @click="toggleDark()">
+              <i :class="['pi', { 'pi-moon': isDark, 'pi-sun': !isDark }]"></i>
+            </button>
           <div class="relative">
             <button
               v-styleclass="{ selector: '@next', enterFromClass: 'hidden', enterActiveClass: 'animate-scalein', leaveToClass: 'hidden', leaveActiveClass: 'animate-fadeout', hideOnOutsideClick: true }"

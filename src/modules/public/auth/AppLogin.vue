@@ -2,7 +2,7 @@
 import FloatingConfigurator from '@/core/components/organisms/FloatingConfigurator.vue';
 import { useAuthService } from '@/core/services/auth-service';
 const authService = useAuthService();
-const { login } = authService;
+const { login, loginTest } = authService;
 </script>
 <template>
   <FloatingConfigurator />
@@ -33,8 +33,48 @@ const { login } = authService;
             <span class="text-muted-color font-medium">Inicie Sesion para continuar!</span>
           </div>
           <div>
-            <Button label="Iniciar Sesion" icon="pi pi-google" class="w-full"
-              @click="login"></Button>
+            <Button label="Iniciar Sesion" icon="pi pi-google" class="w-full" @click="login">
+            </Button>
+          </div>
+          <div>
+            <Button label="Superadmin" icon="pi pi-unlock" class="w-full mt-1"
+              @click="loginTest('superadmin@gmail.com')">
+            </Button>
+          </div>
+          <div>
+            <Button label="EscuelaAdmin" icon="pi pi-unlock" class="w-full mt-1"
+              @click="loginTest('escuelaadmin@gmail.com')">
+            </Button>
+          </div>
+          <div>
+            <Button label="EscuelaUser" icon="pi pi-unlock" class="w-full mt-1"
+              @click="loginTest('escuelauser@gmail.com')">
+            </Button>
+          </div>
+          <div>
+            <Button label="UnidadAdmin" icon="pi pi-unlock" class="w-full mt-1"
+              @click="loginTest('unidadadmin@gmail.com')">
+            </Button>
+          </div>
+          <div>
+            <Button label="UnidadUser" icon="pi pi-unlock" class="w-full mt-1"
+              @click="loginTest('unidaduser@gmail.com')">
+            </Button>
+          </div>
+          <div>
+            <Button label="Docente" icon="pi pi-unlock" class="w-full mt-1"
+              @click="loginTest('docente@gmail.com')">
+            </Button>
+          </div>
+          <div>
+            <Button label="Alumno" icon="pi pi-unlock" class="w-full mt-1"
+              @click="loginTest('alumno@gmail.com')">
+            </Button>
+          </div>
+          <div>
+            <Button label="Invitado" icon="pi pi-unlock" class="w-full mt-1"
+              @click="loginTest('invitado@gmail.com')">
+            </Button>
           </div>
         </div>
       </div>

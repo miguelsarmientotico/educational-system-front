@@ -8,7 +8,7 @@ export class User {
   @Expose()
   public readonly email!: string;
   @Expose()
-  public readonly avatarUrl!: string;
+  public readonly avatar_url!: string;
   constructor(partial: Partial<User>) {
     Object.assign(this, partial);
   }

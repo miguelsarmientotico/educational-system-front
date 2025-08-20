@@ -16,6 +16,7 @@ const model = ref([
       { label: 'Unidades', icon: 'pi pi-fw pi-mobile', to: append(parentRoute, 'units'), class: 'rotated-icon' },
     ]
   },
+  {separator: true},
 ]);
 </script>
 <template>
