@@ -23,7 +23,11 @@ const MainRoutes:Array<RouteRecordRaw> = [
         path: 'units',
         name: 'EscuelaDocMainUnits',
         component: () => import ('./MainUnits.vue'),
-        alias: '',
+      },
+      {
+        path: 'processes',
+        name: 'EscuelaDocMainProcesses',
+        component: () => import ('./MainProcesses.vue'),
       },
     ]
   }

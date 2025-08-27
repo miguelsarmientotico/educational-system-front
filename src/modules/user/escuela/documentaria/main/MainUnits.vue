@@ -9,8 +9,10 @@ import { useForm } from 'vee-validate';
 import { toTypedSchema } from '@vee-validate/yup'
 import * as yup from 'yup';
 import * as _ from 'lodash';
+import { useRouter } from 'vue-router';
 
 const unitService = useUnitService();
+const router = useRouter();
 
 const {
   setValues,
@@ -167,9 +169,11 @@ async function deleteSelectedProducts() {
         </Column>
         <Column :exportable="false" style="min-width: 12rem">
           <template #body="slotProps">
-            <Button icon="pi pi-pencil" outlined rounded class="mr-2" @click="editProduct(slotProps.data)" />
-            <Button icon="pi pi-trash" outlined rounded severity="danger"
+            <Button icon="pi pi-pencil" outlined rounded class="mr-2" severity="success" @click="editProduct(slotProps.data)" />
+            <Button icon="pi pi-trash" outlined rounded class="mr-2" severity="danger"
               @click="confirmDeleteProduct(slotProps.data)" />
+            <Button icon="pi pi-chevron-right" outlined rounded severity="info"
+              @click="()=>router.push({name: 'EscuelaDocUnitRedirect', params: { unitId: slotProps.data.id}})" />
           </template>
         </Column>
       </DataTable>

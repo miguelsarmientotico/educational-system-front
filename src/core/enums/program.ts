@@ -1,0 +1,20 @@
+enum GradeType {
+  MAESTRIA = "MAESTRIA",
+  DOCTORADO = "DOCTORADO",
+}
+enum ProgramType {
+  PRESENCIAL = "PRESENCIAL",
+  VIRTUAL = "VIRTUAL",
+  HIBRIDO = "HIBRIDO",
+}
+enum ProgramState {
+  PENDIENTE = "PENDIENTE",
+  EN_REVISION = "EN_REVISION",
+  OBSERVADO = "OBSERVADO",
+  CORREGIDO = "CORREGIDO",
+  APROBADO = "APROBADO",
+  INACTIVO = "INACTIVO",
+  RECHAZADO = "RECHAZADO",
+}
+
+export { GradeType, ProgramType, ProgramState };

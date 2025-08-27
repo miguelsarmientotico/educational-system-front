@@ -13,7 +13,7 @@ const model = ref([
   {
     label: 'Opciones',
     items: [
-      { label: 'Unidades', icon: 'pi pi-fw pi-mobile', to: append(parentRoute, 'units'), class: 'rotated-icon' },
+      { label: 'Usuarios', icon: 'pi pi-fw pi-user', to: append(parentRoute, 'users'), class: 'rotated-icon' },
     ]
   },
   {separator: true},

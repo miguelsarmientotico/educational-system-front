@@ -16,17 +16,12 @@ const MainRoutes:Array<RouteRecordRaw> = [
       {
         path: '',
         name: 'SuperadminMain',
-        redirect: { name: 'SuperadminMainUnits' },
+        redirect: { name: 'SuperadminMainUsers' },
       },
       {
-        path: '',
+        path: 'users',
         name: 'SuperadminMainUsers',
         component: () => import ('./MainUsers.vue'),
-      },
-      {
-        path: 'units',
-        name: 'SuperadminMainUnits',
-        component: () => import ('./MainUnits.vue'),
       },
     ]
   }
