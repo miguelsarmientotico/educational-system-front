@@ -5,6 +5,8 @@ export class Program {
   @Expose()
   public readonly id?: number;
   @Expose()
+  public readonly unit_id?: number;
+  @Expose()
   public readonly code!: string;
   @Expose()
   public readonly plan_year!: string;
@@ -17,7 +19,7 @@ export class Program {
   @Expose()
   public readonly type!: ProgramType;
   @Expose()
-  public readonly state!: ProgramState;
+  public readonly state?: ProgramState;
   @Expose()
   public readonly file_path?: string;
   @Expose()

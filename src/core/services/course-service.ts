@@ -19,7 +19,7 @@ export const useCourseService = defineStore('course-service', {
         },
       );
     },
-    async getCoursesByUnitId(programId: number) {
+    async getCoursesByProgramId(programId: number) {
       await posgradoFetch(`/course?program_id=${programId}`,
         {
           method: 'GET',

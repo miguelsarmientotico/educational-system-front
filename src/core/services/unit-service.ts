@@ -15,7 +15,6 @@ export const useUnitService = defineStore('unit-service', {
           async onRequestError(){},
           onResponse: async ({ request, options, response }) => {
             this.units = response._data;
-            console.log('units', this.units);
           },
         },
       );
@@ -84,6 +83,31 @@ export const useUnitService = defineStore('unit-service', {
           },
         },
       );
+    },
+    async import(files: File[] | File) {
+      let file;
+      if (Array.isArray(files)) {
+        // Es un array - tomar el primer archivo
+        if (files.length === 0) {
+          throw new Error('No se seleccionó ningún archivo');
+        }
+        file = files[0];
+      } else {
+        // Es un file individual
+        if (!files) {
+          throw new Error('No se seleccionó ningún archivo');
+        }
+        file = files;
+      }
+      const formData = new FormData();
+      formData.append('file', file);
+      const response = await posgradoFetch(`unit/import`,
+        {
+          method: 'POST',
+          body: formData,
+        },
+      );
+      return response;
     }
   },
 })
