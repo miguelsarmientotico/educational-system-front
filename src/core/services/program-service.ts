@@ -8,6 +8,17 @@ export const useProgramService = defineStore('program-service', {
     programs: [] as Program[],
   }),
   actions: {
+    async getProgramsMe() {
+      await posgradoFetch(`/program/me`,
+        {
+          method: 'GET',
+          async onRequestError(){},
+          onResponse: async ({ request, options, response }) => {
+            this.programs = response._data;
+          },
+        },
+      );
+    },
     async getPrograms() {
       await posgradoFetch(`/program`,
         {
@@ -19,7 +30,7 @@ export const useProgramService = defineStore('program-service', {
         },
       );
     },
-    async getProgramsByUnitId(unitId: number) {
+    async getProgramsByUnitId(unitId: number = 0) {
       await posgradoFetch(`/program?unit_id=${unitId}`,
         {
           method: 'GET',

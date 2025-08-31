@@ -1,0 +1,10 @@
+enum ProcessUnitState {
+  PENDIENTE = "PENDIENTE",
+  EN_REVISION = "EN_REVISION",
+  OBSERVADO = "OBSERVADO",
+  CORREGIDO = "CORREGIDO",
+  APROBADO = "APROBADO",
+  RECHAZADO = "RECHAZADO",
+}
+
+export { ProcessUnitState };

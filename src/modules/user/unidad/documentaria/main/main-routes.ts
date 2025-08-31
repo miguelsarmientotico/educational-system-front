@@ -17,12 +17,17 @@ const MainRoutes:Array<RouteRecordRaw> = [
       {
         path: '',
         name: 'UnidadDocMainRedirect',
-        redirect: { name: 'UnidadDocMainUnits' },
+        redirect: { name: 'UnidadDocMainPrograms' },
       },
       {
-        path: 'units',
-        name: 'UnidadDocMainUnits',
-        component: () => import ('./MainUnits.vue'),
+        path: 'programs',
+        name: 'UnidadDocMainPrograms',
+        component: () => import ('./MainPrograms.vue'),
+      },
+      {
+        path: 'processes',
+        name: 'UnidadDocMainProcesses',
+        component: () => import ('./MainProcesses.vue'),
       },
     ]
   }

@@ -1,8 +1,14 @@
 import type { RouteRecordRaw } from "vue-router"
 import MainRoutes from "./main/main-routes";
+import ProgramRoutes from "./program/program-routes";
+import ProcessRoutes from "./process/process-routes";
+import OperatingPlanRoutes from "./operatingPlan/operatingPlan-routes";
 
 const DocumentariaRoutes:Array<RouteRecordRaw> = [
   ...MainRoutes,
+  ...ProgramRoutes,
+  ...ProcessRoutes,
+  ...OperatingPlanRoutes,
   /*
   {
     path: 'unit/:unitId',

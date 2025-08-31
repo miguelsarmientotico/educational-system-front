@@ -13,8 +13,8 @@ const model = ref([
   {
     label: 'Opciones',
     items: [
-      { label: 'Unidades', icon: 'pi pi-fw pi-building', to: append(parentRoute, 'units'), class: 'rotated-icon' },
-      { label: 'Procesos', icon: 'pi pi-fw pi-th-large', to: append(parentRoute, 'units'), class: 'rotated-icon' },
+      { label: 'Programas', icon: 'pi pi-fw pi-building', to: append(parentRoute, 'programs'), class: 'rotated-icon' },
+      { label: 'Procesos', icon: 'pi pi-fw pi-th-large', to: append(parentRoute, 'processes'), class: 'rotated-icon' },
     ]
   },
   {separator: true},
