@@ -14,8 +14,12 @@ const model = ref([
   {
     label: 'Opciones',
     items: [
-      { label: 'Planes de Funcionamiento', icon: 'pi pi-fw pi-building', to: append(parentRoute,
-        'operating-plan'), class: 'rotated-icon' },
+      { label: 'Cursos', icon: 'pi pi-fw pi-building', to: append(parentRoute,
+        'courses'), class: 'rotated-icon' },
+      { label: 'Plan de Funcionamiento', icon: 'pi pi-fw pi-building', to: append(parentRoute,
+        'courses'), class: 'rotated-icon' },
+      { label: 'Proceso de Admision', icon: 'pi pi-fw pi-building', to: append(parentRoute,
+        'courses'), class: 'rotated-icon' },
     ]
   },
   {separator: true},

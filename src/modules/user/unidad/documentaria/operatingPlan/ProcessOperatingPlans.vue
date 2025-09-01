@@ -48,6 +48,28 @@ const processUnitId = ref<number | undefined>();
 
 // Init
 onMounted(async() => {
+  const url = new URL(
+    "http://localhost:8000/api/operating-plan-first-template"
+  );
+
+  const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_KEY}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+  };
+
+  const body = {
+    "section_1_2_diagram": {
+      "nivel1": "architecto",
+      "nivel2": ["ho", "faf"]
+    }
+  };
+
+  fetch(url, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(body),
+  }).then(response => response.json());
   await loadInit();
 });
 
