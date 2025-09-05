@@ -49,7 +49,7 @@ const processUnitId = ref<number | undefined>();
 // Init
 onMounted(async() => {
   const url = new URL(
-    "http://localhost:8000/api/operating-plan-first-template"
+    "http://localhost:8000/api/operating-plan-second-template"
   );
 
   const headers = {
@@ -59,10 +59,121 @@ onMounted(async() => {
   };
 
   const body = {
-    "section_1_2_diagram": {
-      "nivel1": "architecto",
-      "nivel2": ["ho", "faf"]
-    }
+    "section_1_text": "b",
+    "section_2_text": "n",
+    "section_3_text": "n",
+    "section_4_1_text": "n",
+    "section_4_2_text": "n",
+    "section_4_2_estudiantes_semestre": [
+      {
+        "anio": "2020",
+        "porcentaje": "10",
+        "semestre": "1",
+        "estudiantes": "2",
+      }
+    ],
+    "section_4_2_flujo_ingresos": [
+      {
+        "concepto": "concepto 1",
+        "cantidad": "10",
+        "monto_personal": "100",
+        "ingresos": [
+          {
+            "anio": "2020",
+            "semestre": "1",
+            "monto": "2000",
+          }
+        ],
+      }
+    ],
+    "section_4_2_flujo_egresos": [
+      {
+        "concepto": "concepto 1",
+        "cantidad": "10",
+        "monto_personal": "100",
+        "egresos": [
+          {
+            "anio": "2020",
+            "semestre": "1",
+            "monto": "2000",
+          }
+        ],
+      }
+    ],
+    "section_4_2_flujo_caja": [
+      {
+        "anio": "2020",
+        "semestre": "1",
+        "ingreso": "2000",
+        "egreso": "2000",
+        "flujo_caja": "2000",
+      }
+    ],
+    "section_4_2_distribucion_ingresos": [
+      {
+        "concepto": "concepto 1",
+        "porcentaje": "10",
+        "cantidad": "10",
+        "ingresos": [
+          {
+            "anio": "2020",
+            "semestre": "1",
+            "monto": "2000",
+          }
+        ],
+      }
+    ],
+    "section_5_necesidades_aula": [
+      {
+        "concepto": "concepto 1",
+        "necesidades": [
+          {
+            "anio": "2020",
+            "semestre": "1",
+            "cantidad": "20",
+          }
+        ],
+      }
+    ],
+    "section_5_ratio_estudiantes": [
+      {
+        "anio": "2020",
+        "semestre": "1",
+        "numero_estudiantes": "200",
+        "numero_docentes": "20",
+        "ratio": "20",
+      }
+    ],
+    "section_5_ambientes": [
+      {
+        "codigo": "2020",
+        "programa": "programa 1",
+        "facultad": "facultad 1",
+        "local": "201",
+      }
+    ],
+    "section_5_ambientes_destinados": [
+      {
+        "ambiente": "ambiente 1",
+        "facultad": "facultad a",
+        "pabellon": "pabellon 1",
+        "codigo": "2020",
+        "aforo": "201",
+      }
+    ],
+    "section_6_listado_docentes": [
+      {
+        "nombre": "ambiente ",
+        "perfil": "facultad a",
+        "tipo": "tiempo_completo",
+      }
+    ],
+    "section_6_requerimientos": [
+      {
+        "concepto": "concepto a",
+        "cantidad": "10",
+      }
+    ],
   };
 
   fetch(url, {

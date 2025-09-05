@@ -1,0 +1,82 @@
+import { defineStore } from "pinia";
+import { posgradoFetch } from "../utils/posgradoFetch";
+import * as _ from "lodash";
+import { OperatingPlanFirstTemplate } from "../models/OperatingPlanFirstTemplate";
+
+export const useOperatingPlanFirstTemplateService = defineStore('operatingPlanFirstTemplate-service', {
+  state: () => ({
+    coreOperatingPlanFirstTemplate: {} as Partial<OperatingPlanFirstTemplate>,
+    copyOperatingPlanFirstTemplate: {} as Partial<OperatingPlanFirstTemplate>,
+    operatingPlanFirstTemplate: {} as Partial<OperatingPlanFirstTemplate>,
+  }),
+  actions: {
+    async getOperatingPlanFirstTemplate(operatingPlanId: number) {
+      await posgradoFetch(`/operating-plan-first-template/operating-plan/${operatingPlanId}`,
+        {
+          method: 'GET',
+          async onRequestError(){},
+          onResponse: async ({ request, options, response }) => {
+            this.operatingPlanFirstTemplate = response._data;
+          },
+        },
+      );
+    },
+    async getOperatingPlanFirstTemplateByOperatinPlanId(operatingPlanId: number) {
+      const response = await posgradoFetch(`/operating-plan-first-template/operating-plan/${operatingPlanId}`,
+        {
+          method: 'GET',
+          async onRequestError(){},
+          onResponse: async ({ request, options, response }) => {
+            this.operatingPlanFirstTemplate = response._data;
+          },
+        },
+      );
+      return response;
+    },
+    async updateOperatingPlanFirstTemplate(id: number, partialOperatingPlan: Partial<OperatingPlanFirstTemplate>) {
+      const data = await posgradoFetch(`operating-plan-first-template/${id}`,
+        {
+          method: 'PATCH',
+          body: partialOperatingPlan,
+        },
+      );
+      return data;
+    },
+    async updateField(
+      operatingPlanId: number,
+      field: string,
+      value: any
+    ) {
+      console.log('field', field);
+      console.log('value', value);
+      const body = {
+        [field]: value
+      }
+      console.log('body', body);
+      const response = await posgradoFetch(`/operating-plan-first-template/operating-plan/${operatingPlanId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: { [field]: value }
+      });
+
+      return response;
+    },
+    async updateFields(
+      id: number,
+      data: Record<string, any>
+    ): Promise<OperatingPlanFirstTemplate> {
+      const response = await fetch(`${this.baseUrl}/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+
+      if (!response.ok) throw new Error('Error updating fields');
+      return response.json();
+    },
+    async getById(operatingPlanId: number) {
+      const response = await posgradoFetch(`/operating-plan-first-template/operating-plan/${operatingPlanId}`)
+      return response;
+    }
+  },
+})

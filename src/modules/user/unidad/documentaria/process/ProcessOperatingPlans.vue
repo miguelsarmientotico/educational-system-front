@@ -225,11 +225,6 @@ async function apertureProcessUnit() {
         </template>
         <Column selectionMode="multiple" style="width: 3rem" :exportable="false"></Column>
         <Column field="program_id" header="Programa" sortable style="min-width: 16rem">
-          <template #body="slotProps">
-            {{programOptions? programOptions.find((element) => element.id ===
-            slotProps.data.program_id)!.name: slotProps.data.program_id? slotProps.data.program_id:
-            'SIN ASIGNAR'}}
-          </template>
         </Column>
         <Column field="details" header="Detalles" sortable style="min-width: 16rem"></Column>
         <Column field="state" header="Estado" sortable style="min-width: 16rem"></Column>

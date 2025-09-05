@@ -24,6 +24,16 @@ const OperatingPlanRoutes:Array<RouteRecordRaw> = [
         name: 'UnidadDocOperatingPlanCourses',
         component: () => import ('./ProcessOperatingPlans.vue'),
       },
+      {
+        path: 'plan-funcionamiento',
+        name: 'UnidadDocOperatingPlanPlanFuncionamiento',
+        component: () => import ('./OperatingPlanOPFirstTemplate.vue'),
+      },
+      {
+        path: 'proceso-admision',
+        name: 'UnidadDocOperatingPlanProcesoAdmision',
+        component: () => import ('./OperatingPlanOPSecondTemplate.vue'),
+      },
     ]
   }
 ]
