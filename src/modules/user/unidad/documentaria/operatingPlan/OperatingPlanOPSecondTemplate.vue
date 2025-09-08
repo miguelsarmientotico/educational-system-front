@@ -5,6 +5,8 @@ import { useRoute } from 'vue-router';
 import type { OperatingPlanSecondTemplate } from '@/core/models/OperatingPlanSecondTemplate';
 import { useOperatingPlanSecondTemplateService } from '@/core/services/operatingPlanSecondTemplate-service';
 import { useOperatingPlanSecondTemplateForm } from './composables/useOperatingPlanSecondTemplateForm';
+import ArrayTemplate from './components/operatingPlanSecondTemplate/ArrayTemplate.vue';
+import ArrayEstudianteSemestreForm from './components/operatingPlanSecondTemplate/ArrayEstudianteSemestreForm.vue';
 
 const {
   // Estado
@@ -29,17 +31,37 @@ const formOperatingPlanSecondTemplate = ref<Partial<OperatingPlanSecondTemplate>
 const {operatingPlanId} = route.params;
 
 // Init
+const load = ref(true);
+
 onMounted(async() => {
-  await loadOperatingPlanSecondTemplateData(operatingPlanId as unknown as number);
-  formOperatingPlanSecondTemplate.value = operatingPlanSecondTemplateService.operatingPlanSecondTemplate;
+  try{
+    await loadOperatingPlanSecondTemplateData(operatingPlanId as unknown as number);
+    formOperatingPlanSecondTemplate.value = operatingPlanSecondTemplateService.operatingPlanSecondTemplate;
+  }
+  catch (error) {
+    console.log(error);
+  }
+  finally {
+    load.value = false
+  }
 });
 
 const section_1_text = createFieldWithAutoSave('section_1_text',
   operatingPlanId as unknown as number);
+const section_2_text = createFieldWithAutoSave('section_2_text',
+  operatingPlanId as unknown as number);
+const section_3_text = createFieldWithAutoSave('section_3_text',
+  operatingPlanId as unknown as number);
+const section_4_1_text = createFieldWithAutoSave('section_4_1_text',
+  operatingPlanId as unknown as number);
+const section_4_2_text = createFieldWithAutoSave('section_4_2_text',
+  operatingPlanId as unknown as number);
+const section_4_2_estudiantes_semestre = createFieldWithAutoSave('section_4_2_estudiantes_semestre',
+  operatingPlanId as unknown as number);
 
 </script>
 <template>
-  <div>
+  <div v-if="!load">
     <div class="card">
       <div class="font-semibold text-xl mb-4">Plan de Funcionamiento</div>
       <Stepper value="1">
@@ -54,7 +76,7 @@ const section_1_text = createFieldWithAutoSave('section_1_text',
         <StepPanels>
           <StepPanel v-slot="{ activateCallback }" value="1">
             <div class="flex flex-col w-full gap-4">
-              <!-- Presentacion -->
+              <!-- Perfil Postulante -->
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
@@ -79,6 +101,81 @@ const section_1_text = createFieldWithAutoSave('section_1_text',
                   </template>
                 </Editor>
               </div>
+              <!-- Informes e Inscripciones -->
+              <div class="flex flex-col border-2 border-dashed border-surface-200
+                dark:border-surface-700 rounded p-4 w-full">
+                <div class="flex flex-row justify-between items-center">
+                  <div class="font-semibold text-xl">{{formOperatingPlanSecondTemplate.section_2_title}}</div>
+                  <Button label="Guardar" icon="pi pi-save" iconPos="top"
+                    @click="section_2_text.updateWithValidation"
+                    :disabled="section_2_text.isSubmitting.value"/>
+                </div>
+                <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
+                  <div v-html="formOperatingPlanSecondTemplate.section_2_guide"></div>
+                </Message>
+                <Editor editorStyle="height: 320px" v-model="section_2_text.field.value"
+                  v-bind="section_2_text.fieldProps" autofocus >
+                  <template v-slot:toolbar>
+                    <span class="ql-formats">
+                      <button v-tooltip.bottom="'Bold'" class="ql-bold"></button>
+                      <button v-tooltip.bottom="'Italic'" class="ql-italic"></button>
+                      <button v-tooltip.bottom="'Underline'" class="ql-underline"></button>
+                      <button v-tooltip.bottom="'Bullet List'" class="ql-list" value="bullet"></button>
+                      <button v-tooltip.bottom="'Numbered List'" class="ql-list" value="ordered"></button>
+                    </span>
+                  </template>
+                </Editor>
+              </div>
+              <!-- Evaluacion en el Proceso de Seleccion -->
+              <div class="flex flex-col border-2 border-dashed border-surface-200
+                dark:border-surface-700 rounded p-4 w-full">
+                <div class="flex flex-row justify-between items-center">
+                  <div class="font-semibold text-xl">{{formOperatingPlanSecondTemplate.section_3_title}}</div>
+                  <Button label="Guardar" icon="pi pi-save" iconPos="top"
+                    @click="section_3_text.updateWithValidation"
+                    :disabled="section_3_text.isSubmitting.value"/>
+                </div>
+                <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
+                  <div v-html="formOperatingPlanSecondTemplate.section_3_guide"></div>
+                </Message>
+                <Editor editorStyle="height: 320px" v-model="section_3_text.field.value"
+                  v-bind="section_3_text.fieldProps" autofocus >
+                  <template v-slot:toolbar>
+                    <span class="ql-formats">
+                      <button v-tooltip.bottom="'Bold'" class="ql-bold"></button>
+                      <button v-tooltip.bottom="'Italic'" class="ql-italic"></button>
+                      <button v-tooltip.bottom="'Underline'" class="ql-underline"></button>
+                      <button v-tooltip.bottom="'Bullet List'" class="ql-list" value="bullet"></button>
+                      <button v-tooltip.bottom="'Numbered List'" class="ql-list" value="ordered"></button>
+                    </span>
+                  </template>
+                </Editor>
+              </div>
+              <!-- Justificacion y necesidad del Programa y Modalidad -->
+              <div class="flex flex-col border-2 border-dashed border-surface-200
+                dark:border-surface-700 rounded p-4 w-full">
+                <div class="flex flex-row justify-between items-center">
+                  <div class="font-semibold text-xl">{{formOperatingPlanSecondTemplate.section_4_1_title}}</div>
+                  <Button label="Guardar" icon="pi pi-save" iconPos="top"
+                    @click="section_4_1_text.updateWithValidation"
+                    :disabled="section_4_1_text.isSubmitting.value"/>
+                </div>
+                <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
+                  <div v-html="formOperatingPlanSecondTemplate.section_4_1_guide"></div>
+                </Message>
+                <Editor editorStyle="height: 320px" v-model="section_4_1_text.field.value"
+                  v-bind="section_4_1_text.fieldProps" autofocus >
+                  <template v-slot:toolbar>
+                    <span class="ql-formats">
+                      <button v-tooltip.bottom="'Bold'" class="ql-bold"></button>
+                      <button v-tooltip.bottom="'Italic'" class="ql-italic"></button>
+                      <button v-tooltip.bottom="'Underline'" class="ql-underline"></button>
+                      <button v-tooltip.bottom="'Bullet List'" class="ql-list" value="bullet"></button>
+                      <button v-tooltip.bottom="'Numbered List'" class="ql-list" value="ordered"></button>
+                    </span>
+                  </template>
+                </Editor>
+              </div>
             </div>
             <div class="flex pt-6 justify-end">
               <Button label="Next" icon="pi pi-arrow-right" iconPos="right" @click="activateCallback('2')" />
@@ -86,6 +183,34 @@ const section_1_text = createFieldWithAutoSave('section_1_text',
           </StepPanel>
           <StepPanel v-slot="{ activateCallback }" value="2">
             <div class="flex flex-col w-full gap-4">
+              <!-- Justificacion y necesidad del Programa y Modalidad -->
+              <div class="flex flex-col border-2 border-dashed border-surface-200
+                dark:border-surface-700 rounded p-4 w-full">
+                <div class="flex flex-row justify-between items-center">
+                  <div class="font-semibold text-xl">{{formOperatingPlanSecondTemplate.section_4_2_title}}</div>
+                  <Button label="Guardar" icon="pi pi-save" iconPos="top"
+                    @click="section_4_2_text.updateWithValidation"
+                    :disabled="section_4_2_text.isSubmitting.value"/>
+                </div>
+                <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
+                  <div v-html="formOperatingPlanSecondTemplate.section_4_2_guide"></div>
+                </Message>
+                <Editor editorStyle="height: 320px" v-model="section_4_2_text.field.value"
+                  v-bind="section_4_2_text.fieldProps" autofocus >
+                  <template v-slot:toolbar>
+                    <span class="ql-formats">
+                      <button v-tooltip.bottom="'Bold'" class="ql-bold"></button>
+                      <button v-tooltip.bottom="'Italic'" class="ql-italic"></button>
+                      <button v-tooltip.bottom="'Underline'" class="ql-underline"></button>
+                      <button v-tooltip.bottom="'Bullet List'" class="ql-list" value="bullet"></button>
+                      <button v-tooltip.bottom="'Numbered List'" class="ql-list" value="ordered"></button>
+                    </span>
+                  </template>
+                </Editor>
+              </div>
+              <ArrayEstudianteSemestreForm v-model="section_4_2_estudiantes_semestre.field.value" />
+              <div>
+              </div>
             </div>
             <div class="flex pt-6 justify-between">
               <Button label="Back" severity="secondary" icon="pi pi-arrow-left" @click="activateCallback('1')" />

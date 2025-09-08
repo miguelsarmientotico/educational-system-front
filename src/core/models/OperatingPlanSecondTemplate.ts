@@ -26,7 +26,7 @@ class FlujoIngreso {
   @Expose()
   public cantidad: number = 0;
   @Expose()
-  public montoPersonal: number = 0;
+  public monto_personal: number = 0;
   @Expose()
   @Type(() => Ingreso)
   public ingresos: Ingreso[] = [];

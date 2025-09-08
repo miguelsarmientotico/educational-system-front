@@ -1,10 +1,23 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
+import { onMounted, reactive, ref } from 'vue';
 import * as _ from 'lodash';
 import { useRoute } from 'vue-router';
 import type { OperatingPlanFirstTemplate } from '@/core/models/OperatingPlanFirstTemplate';
 import { useOperatingPlanFirstTemplateService } from '@/core/services/operatingPlanFirstTemplate-service';
 import { useOperatingPlanFirstTemplateForm } from './composables/useOperatingPlanFirstTemplateForm';
+import FodaForm from './components/operatingPlanFirstTemplate/FodaForm.vue';
+import BeneficiosForm from './components/operatingPlanFirstTemplate/BeneficiosForm.vue';
+import ProgramaForm from './components/operatingPlanFirstTemplate/ProgramaForm.vue';
+import ArrayFuncionamientoForm from './components/operatingPlanFirstTemplate/ArrayFuncionamientoForm.vue';
+import ObjetivosForm from './components/operatingPlanFirstTemplate/ObjetivosForm.vue';
+import ArrayCompetenciaForm from './components/operatingPlanFirstTemplate/ArrayCompetenciaForm.vue';
+import ArrayEstudioForm from './components/operatingPlanFirstTemplate/ArrayEstudioForm.vue';
+import ProgramaGradoForm from './components/operatingPlanFirstTemplate/ProgramaGradoForm.vue';
+import ArrayPlanEstudioForm from './components/operatingPlanFirstTemplate/ArrayPlanEstudioForm.vue';
+import ArrayEstrategiaForm from './components/operatingPlanFirstTemplate/ArrayEstrategiaForm.vue';
+import ArraySumillaForm from './components/operatingPlanFirstTemplate/ArraySumillaForm.vue';
+import ArrayInput from './components/operatingPlanFirstTemplate/ArrayInput.vue';
+import ArrayLineaInvestigacionWithDocenteForm from './components/operatingPlanFirstTemplate/ArrayLineaInvestigacionWithDocenteForm.vue';
 
 const {
   // Estado
@@ -37,34 +50,18 @@ onMounted(async() => {
 const section_1_text = createFieldWithAutoSave('section_1_text',
   operatingPlanId as unknown as number);
 const section_1_1_text = createFieldWithAutoSave('section_1_1_text',
-operatingPlanId as unknown as number);
+  operatingPlanId as unknown as number);
 const section_1_2_diagram_nivel1 = createFieldWithAutoSave('section_1_2_diagram.nivel1',
 operatingPlanId as unknown as number);
 const section_1_2_diagram_nivel2 = createFieldWithAutoSave('section_1_2_diagram.nivel2',
 operatingPlanId as unknown as number);
 const section_1_2_text = createFieldWithAutoSave('section_1_2_text',
 operatingPlanId as unknown as number);
-const section_1_3_foda_fortalezas = createFieldWithAutoSave('section_1_3_foda.fortalezas',
+const section_1_3_foda = createFieldWithAutoSave('section_1_3_foda',
 operatingPlanId as unknown as number);
-const section_1_3_foda_oportunidades = createFieldWithAutoSave('section_1_3_foda.oportunidades',
+const section_1_4_beneficios = createFieldWithAutoSave('section_1_4_beneficios',
 operatingPlanId as unknown as number);
-const section_1_3_foda_debilidades = createFieldWithAutoSave('section_1_3_foda.debilidades',
-operatingPlanId as unknown as number);
-const section_1_3_foda_amenazas = createFieldWithAutoSave('section_1_3_foda.amenazas',
-operatingPlanId as unknown as number);
-const section_1_4_beneficios_personal = createFieldWithAutoSave('section_1_4_beneficios.personal',
-operatingPlanId as unknown as number);
-const section_1_4_beneficios_laboral = createFieldWithAutoSave('section_1_4_beneficios.laboral',
-operatingPlanId as unknown as number);
-const section_1_4_beneficios_formacionDocente = createFieldWithAutoSave('section_1_4_beneficios.formacionDocente',
-operatingPlanId as unknown as number);
-const section_2_1_programa_codigo = createFieldWithAutoSave('section_2_1_programa.codigo',
-operatingPlanId as unknown as number);
-const section_2_1_programa_nombre = createFieldWithAutoSave('section_2_1_programa.nombre',
-operatingPlanId as unknown as number);
-const section_2_1_programa_facultad = createFieldWithAutoSave('section_2_1_programa.facultad',
-operatingPlanId as unknown as number);
-const section_2_1_programa_local = createFieldWithAutoSave('section_2_1_programa.local',
+const section_2_1_programa = createFieldWithAutoSave('section_2_1_programa',
 operatingPlanId as unknown as number);
 const section_2_2_grado_denominacionPrograma = createFieldWithAutoSave('section_2_2_grado.denominacionPrograma',
 operatingPlanId as unknown as number);
@@ -78,9 +75,7 @@ const section_2_4_funcionamiento_list = createFieldWithAutoSave('section_2_4_fun
 operatingPlanId as unknown as number);
 const section_2_5_text = createFieldWithAutoSave('section_2_5_text',
 operatingPlanId as unknown as number);
-const section_2_6_objetivos_objetivosGenerales = createFieldWithAutoSave('section_2_6_objetivos.objetivosGenerales',
-operatingPlanId as unknown as number);
-const section_2_6_objetivos_objetivosEspecificos = createFieldWithAutoSave('section_2_6_objetivos.objetivosEspecificos',
+const section_2_6_objetivos = createFieldWithAutoSave('section_2_6_objetivos',
 operatingPlanId as unknown as number);
 const section_2_7_competencias = createFieldWithAutoSave('section_2_7_competencias',
 operatingPlanId as unknown as number);
@@ -94,11 +89,7 @@ const section_2_10_text = createFieldWithAutoSave('section_2_10_text',
 operatingPlanId as unknown as number);
 const section_2_11_actualizacion = createFieldWithAutoSave('section_2_11_actualizacion',
 operatingPlanId as unknown as number);
-const section_2_11_path = createFieldWithAutoSave('section_2_11_path',
-operatingPlanId as unknown as number);
-const section_2_12_denominacion_nombrePrograma = createFieldWithAutoSave('section_2_12_denominacion.nombrePrograma',
-operatingPlanId as unknown as number);
-const section_2_12_denominacion_denominacionGrado = createFieldWithAutoSave('section_2_12_denominacion.denominacionGrado',
+const section_2_12_denominacion = createFieldWithAutoSave('section_2_12_denominacion',
 operatingPlanId as unknown as number);
 const section_2_12_plan_estudios = createFieldWithAutoSave('section_2_12_plan_estudios',
 operatingPlanId as unknown as number);
@@ -120,6 +111,27 @@ const section_3_linea_investigaciones = createFieldWithAutoSave('section_3_linea
   operatingPlanId as unknown as number);
 const section_3_linea_investigacion_with_docente = createFieldWithAutoSave('section_3_linea_investigacion_with_docente',
 operatingPlanId as unknown as number);
+
+/*
+const fortalezas = reactive<string[]>([]);
+const oportunidades = reactive([]);
+const debilidades = reactive([]);
+const amenazas = reactive([]);
+
+const addFortaleza = () => {
+  fortalezas.push('');
+}
+const addOportunidad = () => {
+  oportunidades.push('');
+}
+const addDebilidad = () => {
+  debilidades.push('');
+}
+const addAmenaza = () => {
+  amenazas.push('');
+}
+*/
+
 
 </script>
 <template>
@@ -200,6 +212,7 @@ operatingPlanId as unknown as number);
                 <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
                   <div v-html="formOperatingPlanFirstTemplate.section_1_2_guide"></div>
                 </Message>
+                <label for="name" class="block font-bold mt-2 mb-2">Descripcion Organigrama</label>
                 <Editor editorStyle="height: 120px" v-model="section_1_2_text.field.value"
                   v-bind="section_1_2_text.fieldProps" autofocus >
                   <template v-slot:toolbar>
@@ -212,6 +225,15 @@ operatingPlanId as unknown as number);
                     </span>
                   </template>
                 </Editor>
+                <label for="name" class="block font-bold mt-4 mb-2">Subir Organigrama</label>
+                <FileUpload ref="imporFileUploadRef" name="file"
+                  :url="`http://localhost:8000/api/program/${unitId}/import`"
+                  @before-send="beforeSend" @upload="upload"
+                  :multiple="false" accept=".xlsx, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" :maxFileSize="1000000">
+                  <template #empty>
+                    <span>Drag and drop files to here to upload.</span>
+                  </template>
+                </FileUpload>
               </div>
               <!-- Analisis Situacional -->
               <div class="flex flex-col border-2 border-dashed border-surface-200
@@ -219,24 +241,13 @@ operatingPlanId as unknown as number);
                 <div class="flex flex-row justify-between items-center">
                   <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_1_3_title}}</div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
-                    @click="section_1_text.updateWithValidation"
-                    :disabled="section_1_text.isSubmitting.value"/>
+                    @click="section_1_3_foda.updateWithValidation"
+                    :disabled="section_1_3_foda.isSubmitting.value"/>
                 </div>
-                <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
-                  <div v-html="formOperatingPlanFirstTemplate.section_1_guide"></div>
+                <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-2">
+                  <div v-html="formOperatingPlanFirstTemplate.section_1_3_guide"></div>
                 </Message>
-                <Editor editorStyle="height: 320px" v-model="section_1_text.field.value"
-                  v-bind="section_1_text.fieldProps" autofocus >
-                  <template v-slot:toolbar>
-                    <span class="ql-formats">
-                      <button v-tooltip.bottom="'Bold'" class="ql-bold"></button>
-                      <button v-tooltip.bottom="'Italic'" class="ql-italic"></button>
-                      <button v-tooltip.bottom="'Underline'" class="ql-underline"></button>
-                      <button v-tooltip.bottom="'Bullet List'" class="ql-list" value="bullet"></button>
-                      <button v-tooltip.bottom="'Numbered List'" class="ql-list" value="ordered"></button>
-                    </span>
-                  </template>
-                </Editor>
+                <FodaForm v-model="section_1_3_foda.field.value" />
               </div>
               <!-- Beneficios de Optar por la Maestria -->
               <div class="flex flex-col border-2 border-dashed border-surface-200
@@ -244,24 +255,13 @@ operatingPlanId as unknown as number);
                 <div class="flex flex-row justify-between items-center">
                   <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_1_4_title}}</div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
-                    @click="section_1_text.updateWithValidation"
-                    :disabled="section_1_text.isSubmitting.value"/>
+                    @click="section_1_4_beneficios.updateWithValidation"
+                    :disabled="section_1_4_beneficios.isSubmitting.value"/>
                 </div>
                 <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
-                  <div v-html="formOperatingPlanFirstTemplate.section_1_guide"></div>
+                  <div v-html="formOperatingPlanFirstTemplate.section_1_4_guide"></div>
                 </Message>
-                <Editor editorStyle="height: 320px" v-model="section_1_text.field.value"
-                  v-bind="section_1_text.fieldProps" autofocus >
-                  <template v-slot:toolbar>
-                    <span class="ql-formats">
-                      <button v-tooltip.bottom="'Bold'" class="ql-bold"></button>
-                      <button v-tooltip.bottom="'Italic'" class="ql-italic"></button>
-                      <button v-tooltip.bottom="'Underline'" class="ql-underline"></button>
-                      <button v-tooltip.bottom="'Bullet List'" class="ql-list" value="bullet"></button>
-                      <button v-tooltip.bottom="'Numbered List'" class="ql-list" value="ordered"></button>
-                    </span>
-                  </template>
-                </Editor>
+                <BeneficiosForm v-model="section_1_4_beneficios.field.value" />
               </div>
             </div>
             <div class="flex pt-6 justify-end">
@@ -276,24 +276,13 @@ operatingPlanId as unknown as number);
                 <div class="flex flex-row justify-between items-center">
                   <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_1_title}}</div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
-                    @click="section_1_text.updateWithValidation"
-                    :disabled="section_1_text.isSubmitting.value"/>
+                    @click="section_2_1_programa.updateWithValidation"
+                    :disabled="section_2_1_programa.isSubmitting.value"/>
                 </div>
                 <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
-                  <div v-html="formOperatingPlanFirstTemplate.section_1_guide"></div>
+                  <div v-html="formOperatingPlanFirstTemplate.section_2_1_guide"></div>
                 </Message>
-                <Editor editorStyle="height: 320px" v-model="section_1_text.field.value"
-                  v-bind="section_1_text.fieldProps" autofocus >
-                  <template v-slot:toolbar>
-                    <span class="ql-formats">
-                      <button v-tooltip.bottom="'Bold'" class="ql-bold"></button>
-                      <button v-tooltip.bottom="'Italic'" class="ql-italic"></button>
-                      <button v-tooltip.bottom="'Underline'" class="ql-underline"></button>
-                      <button v-tooltip.bottom="'Bullet List'" class="ql-list" value="bullet"></button>
-                      <button v-tooltip.bottom="'Numbered List'" class="ql-list" value="ordered"></button>
-                    </span>
-                  </template>
-                </Editor>
+                <ProgramaForm v-model="section_2_1_programa.field.value" />
               </div>
               <!-- Denominacion del Grado -->
               <div class="flex flex-col border-2 border-dashed border-surface-200
@@ -305,20 +294,8 @@ operatingPlanId as unknown as number);
                     :disabled="section_1_text.isSubmitting.value"/>
                 </div>
                 <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
-                  <div v-html="formOperatingPlanFirstTemplate.section_1_guide"></div>
+                  <div v-html="formOperatingPlanFirstTemplate.section_2_2_guide"></div>
                 </Message>
-                <Editor editorStyle="height: 320px" v-model="section_1_text.field.value"
-                  v-bind="section_1_text.fieldProps" autofocus >
-                  <template v-slot:toolbar>
-                    <span class="ql-formats">
-                      <button v-tooltip.bottom="'Bold'" class="ql-bold"></button>
-                      <button v-tooltip.bottom="'Italic'" class="ql-italic"></button>
-                      <button v-tooltip.bottom="'Underline'" class="ql-underline"></button>
-                      <button v-tooltip.bottom="'Bullet List'" class="ql-list" value="bullet"></button>
-                      <button v-tooltip.bottom="'Numbered List'" class="ql-list" value="ordered"></button>
-                    </span>
-                  </template>
-                </Editor>
               </div>
               <!-- Resolucion de Creacion y fecha de creacion del programa -->
               <div class="flex flex-col border-2 border-dashed border-surface-200
@@ -349,7 +326,8 @@ operatingPlanId as unknown as number);
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_4_title}}</div>
+                  <div class="font-semibold
+                    text-xl">{{formOperatingPlanFirstTemplate.section_2_4_title}} (Descripcion)</div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
                     @click="section_2_4_text.updateWithValidation"
                     :disabled="section_2_4_text.isSubmitting.value"/>
@@ -369,6 +347,19 @@ operatingPlanId as unknown as number);
                     </span>
                   </template>
                 </Editor>
+                <Divider />
+                <div class="flex flex-row justify-between items-center">
+                  <div class="font-semibold
+                    text-xl">{{formOperatingPlanFirstTemplate.section_2_4_title}} (Cuadro
+                    Comparativo)</div>
+                  <Button label="Guardar" icon="pi pi-save" iconPos="top"
+                    @click="section_2_4_text.updateWithValidation"
+                    :disabled="section_2_4_text.isSubmitting.value"/>
+                </div>
+                <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
+                  <div v-html="formOperatingPlanFirstTemplate.section_2_4_guide"></div>
+                </Message>
+                <ArrayFuncionamientoForm v-model="section_2_4_funcionamiento_list.field.value" />
               </div>
               <!-- Modalidad de Estudios -->
               <div class="flex flex-col border-2 border-dashed border-surface-200
@@ -403,32 +394,21 @@ operatingPlanId as unknown as number);
           </StepPanel>
           <StepPanel v-slot="{ activateCallback }" value="3">
             <div class="flex flex-col w-full gap-4">
-              <!-- Denominacion del Programa de Maestria -->
+              <!-- Objetivos Academicos -->
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
                   <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_6_title}}</div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
-                    @click="section_1_text.updateWithValidation"
-                    :disabled="section_1_text.isSubmitting.value"/>
+                    @click="section_2_6_objetivos.updateWithValidation"
+                    :disabled="section_2_6_objetivos.isSubmitting.value"/>
                 </div>
                 <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
-                  <div v-html="formOperatingPlanFirstTemplate.section_1_guide"></div>
+                  <div v-html="formOperatingPlanFirstTemplate.section_2_6_guide"></div>
                 </Message>
-                <Editor editorStyle="height: 320px" v-model="section_1_text.field.value"
-                  v-bind="section_1_text.fieldProps" autofocus >
-                  <template v-slot:toolbar>
-                    <span class="ql-formats">
-                      <button v-tooltip.bottom="'Bold'" class="ql-bold"></button>
-                      <button v-tooltip.bottom="'Italic'" class="ql-italic"></button>
-                      <button v-tooltip.bottom="'Underline'" class="ql-underline"></button>
-                      <button v-tooltip.bottom="'Bullet List'" class="ql-list" value="bullet"></button>
-                      <button v-tooltip.bottom="'Numbered List'" class="ql-list" value="ordered"></button>
-                    </span>
-                  </template>
-                </Editor>
+                <ObjetivosForm v-model="section_2_6_objetivos.field.value" />
               </div>
-              <!-- Denominacion del Grado -->
+              <!-- Competencias -->
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
@@ -438,35 +418,36 @@ operatingPlanId as unknown as number);
                     :disabled="section_1_text.isSubmitting.value"/>
                 </div>
                 <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
+                  <div v-html="formOperatingPlanFirstTemplate.section_2_7_guide"></div>
+                </Message>
+                <ArrayCompetenciaForm v-model="section_2_7_competencias.field.value" />
+                <Divider />
+                <div class="flex flex-row justify-between items-center">
+                  <div class="font-semibold
+                    text-xl">{{formOperatingPlanFirstTemplate.section_2_7_title}} - Asignaturas</div>
+                  <Button label="Guardar" icon="pi pi-save" iconPos="top"
+                    @click="section_1_text.updateWithValidation"
+                    :disabled="section_1_text.isSubmitting.value"/>
+                </div>
+                <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
                   <div v-html="formOperatingPlanFirstTemplate.section_1_guide"></div>
                 </Message>
-                <Editor editorStyle="height: 320px" v-model="section_1_text.field.value"
-                  v-bind="section_1_text.fieldProps" autofocus >
-                  <template v-slot:toolbar>
-                    <span class="ql-formats">
-                      <button v-tooltip.bottom="'Bold'" class="ql-bold"></button>
-                      <button v-tooltip.bottom="'Italic'" class="ql-italic"></button>
-                      <button v-tooltip.bottom="'Underline'" class="ql-underline"></button>
-                      <button v-tooltip.bottom="'Bullet List'" class="ql-list" value="bullet"></button>
-                      <button v-tooltip.bottom="'Numbered List'" class="ql-list" value="ordered"></button>
-                    </span>
-                  </template>
-                </Editor>
+                <ArrayCompetenciaForm v-model="section_2_7_competencias.field.value" />
               </div>
-              <!-- Resolucion de Creacion y fecha de creacion del programa -->
+              <!-- Perfil del Egresado/Graduado -->
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
                   <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_8_title}}</div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
-                    @click="section_1_text.updateWithValidation"
-                    :disabled="section_1_text.isSubmitting.value"/>
+                    @click="section_2_8_text.updateWithValidation"
+                    :disabled="section_2_8_text.isSubmitting.value"/>
                 </div>
                 <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
-                  <div v-html="formOperatingPlanFirstTemplate.section_1_guide"></div>
+                  <div v-html="formOperatingPlanFirstTemplate.section_2_8_guide"></div>
                 </Message>
-                <Editor editorStyle="height: 320px" v-model="section_1_text.field.value"
-                  v-bind="section_1_text.fieldProps" autofocus >
+                <Editor editorStyle="height: 320px" v-model="section_2_8_text.field.value"
+                  v-bind="section_2_8_text.fieldProps" autofocus >
                   <template v-slot:toolbar>
                     <span class="ql-formats">
                       <button v-tooltip.bottom="'Bold'" class="ql-bold"></button>
@@ -478,20 +459,20 @@ operatingPlanId as unknown as number);
                   </template>
                 </Editor>
               </div>
-              <!-- Funcionamiento -->
+              <!-- Estructura Curricular -->
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
                   <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_9_title}}</div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
-                    @click="section_1_text.updateWithValidation"
-                    :disabled="section_1_text.isSubmitting.value"/>
+                    @click="section_2_9_text.updateWithValidation"
+                    :disabled="section_2_9_text.isSubmitting.value"/>
                 </div>
                 <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
-                  <div v-html="formOperatingPlanFirstTemplate.section_1_guide"></div>
+                  <div v-html="formOperatingPlanFirstTemplate.section_2_9_guide"></div>
                 </Message>
-                <Editor editorStyle="height: 320px" v-model="section_1_text.field.value"
-                  v-bind="section_1_text.fieldProps" autofocus >
+                <Editor editorStyle="height: 320px" v-model="section_2_9_text.field.value"
+                  v-bind="section_2_9_text.fieldProps" autofocus >
                   <template v-slot:toolbar>
                     <span class="ql-formats">
                       <button v-tooltip.bottom="'Bold'" class="ql-bold"></button>
@@ -503,20 +484,20 @@ operatingPlanId as unknown as number);
                   </template>
                 </Editor>
               </div>
-              <!-- Modalidad de Estudios -->
+              <!-- Duracion del Programa en Anios -->
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
                   <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_10_title}}</div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
-                    @click="section_1_text.updateWithValidation"
-                    :disabled="section_1_text.isSubmitting.value"/>
+                    @click="section_2_10_text.updateWithValidation"
+                    :disabled="section_2_10_text.isSubmitting.value"/>
                 </div>
                 <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
-                  <div v-html="formOperatingPlanFirstTemplate.section_1_guide"></div>
+                  <div v-html="formOperatingPlanFirstTemplate.section_2_10_guide"></div>
                 </Message>
-                <Editor editorStyle="height: 320px" v-model="section_1_text.field.value"
-                  v-bind="section_1_text.fieldProps" autofocus >
+                <Editor editorStyle="height: 320px" v-model="section_2_10_text.field.value"
+                  v-bind="section_2_10_text.fieldProps" autofocus >
                   <template v-slot:toolbar>
                     <span class="ql-formats">
                       <button v-tooltip.bottom="'Bold'" class="ql-bold"></button>
@@ -538,7 +519,7 @@ operatingPlanId as unknown as number);
           </StepPanel>
           <StepPanel v-slot="{ activateCallback }" value="4">
             <div class="flex flex-col w-full gap-4">
-              <!-- Denominacion del Programa de Maestria -->
+              <!-- Documento de Actualizacion del Plan Curricular -->
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
@@ -548,22 +529,11 @@ operatingPlanId as unknown as number);
                     :disabled="section_1_text.isSubmitting.value"/>
                 </div>
                 <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
-                  <div v-html="formOperatingPlanFirstTemplate.section_1_guide"></div>
+                  <div v-html="formOperatingPlanFirstTemplate.section_2_11_guide"></div>
                 </Message>
-                <Editor editorStyle="height: 320px" v-model="section_1_text.field.value"
-                  v-bind="section_1_text.fieldProps" autofocus >
-                  <template v-slot:toolbar>
-                    <span class="ql-formats">
-                      <button v-tooltip.bottom="'Bold'" class="ql-bold"></button>
-                      <button v-tooltip.bottom="'Italic'" class="ql-italic"></button>
-                      <button v-tooltip.bottom="'Underline'" class="ql-underline"></button>
-                      <button v-tooltip.bottom="'Bullet List'" class="ql-list" value="bullet"></button>
-                      <button v-tooltip.bottom="'Numbered List'" class="ql-list" value="ordered"></button>
-                    </span>
-                  </template>
-                </Editor>
+                <ArrayEstudioForm v-model="section_2_11_actualizacion.field.value" />
               </div>
-              <!-- Denominacion del Grado -->
+              <!-- Plan de Estudios -->
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
@@ -573,22 +543,12 @@ operatingPlanId as unknown as number);
                     :disabled="section_1_text.isSubmitting.value"/>
                 </div>
                 <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
-                  <div v-html="formOperatingPlanFirstTemplate.section_1_guide"></div>
+                  <div v-html="formOperatingPlanFirstTemplate.section_2_12_guide"></div>
                 </Message>
-                <Editor editorStyle="height: 320px" v-model="section_1_text.field.value"
-                  v-bind="section_1_text.fieldProps" autofocus >
-                  <template v-slot:toolbar>
-                    <span class="ql-formats">
-                      <button v-tooltip.bottom="'Bold'" class="ql-bold"></button>
-                      <button v-tooltip.bottom="'Italic'" class="ql-italic"></button>
-                      <button v-tooltip.bottom="'Underline'" class="ql-underline"></button>
-                      <button v-tooltip.bottom="'Bullet List'" class="ql-list" value="bullet"></button>
-                      <button v-tooltip.bottom="'Numbered List'" class="ql-list" value="ordered"></button>
-                    </span>
-                  </template>
-                </Editor>
+                <ProgramaGradoForm v-model="section_2_12_denominacion.field.value" />
+                <ArrayPlanEstudioForm v-model="section_2_12_plan_estudios.field.value" />
               </div>
-              <!-- Resolucion de Creacion y fecha de creacion del programa -->
+              <!-- Estrategias de Ensenanza y Aprendizaje -->
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
@@ -600,32 +560,21 @@ operatingPlanId as unknown as number);
                 <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
                   <div v-html="formOperatingPlanFirstTemplate.section_1_guide"></div>
                 </Message>
-                <Editor editorStyle="height: 320px" v-model="section_1_text.field.value"
-                  v-bind="section_1_text.fieldProps" autofocus >
-                  <template v-slot:toolbar>
-                    <span class="ql-formats">
-                      <button v-tooltip.bottom="'Bold'" class="ql-bold"></button>
-                      <button v-tooltip.bottom="'Italic'" class="ql-italic"></button>
-                      <button v-tooltip.bottom="'Underline'" class="ql-underline"></button>
-                      <button v-tooltip.bottom="'Bullet List'" class="ql-list" value="bullet"></button>
-                      <button v-tooltip.bottom="'Numbered List'" class="ql-list" value="ordered"></button>
-                    </span>
-                  </template>
-                </Editor>
+                <ArrayEstrategiaForm v-model="section_2_13_estrategias.field.value" />
               </div>
-              <!-- Funcionamiento -->
+              <!-- Metodos de Ensenanza -->
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
                   <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_14_title}}</div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
-                    @click="section_1_text.updateWithValidation"
-                    :disabled="section_1_text.isSubmitting.value"/>
+                    @click="section_2_14_text.updateWithValidation"
+                    :disabled="section_2_14_text.isSubmitting.value"/>
                 </div>
                 <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
-                  <div v-html="formOperatingPlanFirstTemplate.section_1_guide"></div>
+                  <div v-html="formOperatingPlanFirstTemplate.section_2_14_guide"></div>
                 </Message>
-                <Editor editorStyle="height: 320px" v-model="section_1_text.field.value"
+                <Editor editorStyle="height: 320px" v-model="section_2_14_text.field.value"
                   v-bind="section_1_text.fieldProps" autofocus >
                   <template v-slot:toolbar>
                     <span class="ql-formats">
@@ -638,19 +587,19 @@ operatingPlanId as unknown as number);
                   </template>
                 </Editor>
               </div>
-              <!-- Modalidad de Estudios -->
+              <!-- Metodologia de Evaluacion -->
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
                   <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_15_title}}</div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
-                    @click="section_1_text.updateWithValidation"
-                    :disabled="section_1_text.isSubmitting.value"/>
+                    @click="section_2_15_text.updateWithValidation"
+                    :disabled="section_2_15_text.isSubmitting.value"/>
                 </div>
                 <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
-                  <div v-html="formOperatingPlanFirstTemplate.section_1_guide"></div>
+                  <div v-html="formOperatingPlanFirstTemplate.section_2_15_guide"></div>
                 </Message>
-                <Editor editorStyle="height: 320px" v-model="section_1_text.field.value"
+                <Editor editorStyle="height: 320px" v-model="section_2_15_text.field.value"
                   v-bind="section_1_text.fieldProps" autofocus >
                   <template v-slot:toolbar>
                     <span class="ql-formats">
@@ -673,20 +622,20 @@ operatingPlanId as unknown as number);
           </StepPanel>
           <StepPanel v-slot="{ activateCallback }" value="5">
             <div class="flex flex-col w-full gap-4">
-              <!-- Denominacion del Programa de Maestria -->
+              <!-- Malla Curricular Tabla y Sumilla -->
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
                   <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_16_title}}</div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
-                    @click="section_1_text.updateWithValidation"
-                    :disabled="section_1_text.isSubmitting.value"/>
+                    @click="section_2_16_text.updateWithValidation"
+                    :disabled="section_2_16_text.isSubmitting.value"/>
                 </div>
                 <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
-                  <div v-html="formOperatingPlanFirstTemplate.section_1_guide"></div>
+                  <div v-html="formOperatingPlanFirstTemplate.section_2_16_guide"></div>
                 </Message>
-                <Editor editorStyle="height: 320px" v-model="section_1_text.field.value"
-                  v-bind="section_1_text.fieldProps" autofocus >
+                <Editor editorStyle="height: 320px" v-model="section_2_16_text.field.value"
+                  v-bind="section_2_16_text.fieldProps" autofocus >
                   <template v-slot:toolbar>
                     <span class="ql-formats">
                       <button v-tooltip.bottom="'Bold'" class="ql-bold"></button>
@@ -698,7 +647,7 @@ operatingPlanId as unknown as number);
                   </template>
                 </Editor>
               </div>
-              <!-- Denominacion del Grado -->
+              <!-- Malla Curricular -->
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
@@ -710,20 +659,17 @@ operatingPlanId as unknown as number);
                 <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
                   <div v-html="formOperatingPlanFirstTemplate.section_1_guide"></div>
                 </Message>
-                <Editor editorStyle="height: 320px" v-model="section_1_text.field.value"
-                  v-bind="section_1_text.fieldProps" autofocus >
-                  <template v-slot:toolbar>
-                    <span class="ql-formats">
-                      <button v-tooltip.bottom="'Bold'" class="ql-bold"></button>
-                      <button v-tooltip.bottom="'Italic'" class="ql-italic"></button>
-                      <button v-tooltip.bottom="'Underline'" class="ql-underline"></button>
-                      <button v-tooltip.bottom="'Bullet List'" class="ql-list" value="bullet"></button>
-                      <button v-tooltip.bottom="'Numbered List'" class="ql-list" value="ordered"></button>
-                    </span>
+                <label for="name" class="block font-bold mt-4 mb-2">Subir Malla Curricular</label>
+                <FileUpload ref="imporFileUploadRef" name="file"
+                  :url="`http://localhost:8000/api/program/${unitId}/import`"
+                  @before-send="beforeSend" @upload="upload"
+                  :multiple="false" accept=".xlsx, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" :maxFileSize="1000000">
+                  <template #empty>
+                    <span>Drag and drop files to here to upload.</span>
                   </template>
-                </Editor>
+                </FileUpload>
               </div>
-              <!-- Resolucion de Creacion y fecha de creacion del programa -->
+              <!-- Sumillas -->
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
@@ -735,18 +681,7 @@ operatingPlanId as unknown as number);
                 <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
                   <div v-html="formOperatingPlanFirstTemplate.section_1_guide"></div>
                 </Message>
-                <Editor editorStyle="height: 320px" v-model="section_1_text.field.value"
-                  v-bind="section_1_text.fieldProps" autofocus >
-                  <template v-slot:toolbar>
-                    <span class="ql-formats">
-                      <button v-tooltip.bottom="'Bold'" class="ql-bold"></button>
-                      <button v-tooltip.bottom="'Italic'" class="ql-italic"></button>
-                      <button v-tooltip.bottom="'Underline'" class="ql-underline"></button>
-                      <button v-tooltip.bottom="'Bullet List'" class="ql-list" value="bullet"></button>
-                      <button v-tooltip.bottom="'Numbered List'" class="ql-list" value="ordered"></button>
-                    </span>
-                  </template>
-                </Editor>
+                <ArraySumillaForm v-model="section_2_16_2_sumillas.field.value" />
               </div>
             </div>
             <div class="flex pt-6 justify-between">
@@ -768,20 +703,12 @@ operatingPlanId as unknown as number);
                     :disabled="section_1_text.isSubmitting.value"/>
                 </div>
                 <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
-                  <div v-html="formOperatingPlanFirstTemplate.section_1_guide"></div>
+                  <div v-html="formOperatingPlanFirstTemplate.section_3_guide"></div>
                 </Message>
-                <Editor editorStyle="height: 320px" v-model="section_1_text.field.value"
-                  v-bind="section_1_text.fieldProps" autofocus >
-                  <template v-slot:toolbar>
-                    <span class="ql-formats">
-                      <button v-tooltip.bottom="'Bold'" class="ql-bold"></button>
-                      <button v-tooltip.bottom="'Italic'" class="ql-italic"></button>
-                      <button v-tooltip.bottom="'Underline'" class="ql-underline"></button>
-                      <button v-tooltip.bottom="'Bullet List'" class="ql-list" value="bullet"></button>
-                      <button v-tooltip.bottom="'Numbered List'" class="ql-list" value="ordered"></button>
-                    </span>
-                  </template>
-                </Editor>
+                <ArrayInput label="Lineas de Investigacion"
+                  v-model="section_3_linea_investigaciones.field.value" />
+                <ArrayLineaInvestigacionWithDocenteForm
+                  v-model="section_3_linea_investigacion_with_docente.field.value" />
               </div>
             </div>
             <div class="pt-6">

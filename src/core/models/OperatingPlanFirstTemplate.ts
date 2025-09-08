@@ -27,7 +27,7 @@ class Beneficios {
   @Expose()
   public laboral: string[] = [];
   @Expose()
-  public formacionDocente: string[] = [];
+  public formacion_docente: string[] = [];
 }
 
 //2.1 codigo: string, nombre: string, facultad: string, local: string
@@ -66,9 +66,9 @@ class Funcionamiento {
 //2.6 objetivosGenerales: string[], objetivosEspecificos: string[]
 class Objetivos {
   @Expose()
-  public objetivosGenerales: string[] = [];
+  public objetivos_generales: string[] = [];
   @Expose()
-  public objetivosEspecificos: string[] = [];
+  public objetivos_especificos: string[] = [];
 }
 
 //2.7 competencias [ competencia: { codigo: string, descripcion: string } ]
@@ -92,27 +92,27 @@ export class AsignaturaWithCompetencias {
 //2.11 [codigo: string, docente: string, fecha_inicio, fecha_fin]
 export class Estudio {
   @Expose()
-  public codigoAsignatura: string = '';
+  public codigo_asignatura: string = '';
   @Expose()
-  public nombreAsignatura: string = '';
+  public nombre_asignatura: string = '';
   @Expose()
-  public semestreAsignatura: number = 0;
+  public semestre_asignatura: number = 0;
   @Expose()
-  public nombreDocente: string = '';
-  @Expose()
-  @Type(() => Date)
-  public fechaInicio: Date = new Date();
+  public nombre_docente: string = '';
   @Expose()
   @Type(() => Date)
-  public fechaFin: Date = new Date();;
+  public fecha_inicio: Date = new Date();
+  @Expose()
+  @Type(() => Date)
+  public fecha_fin: Date = new Date();;
 }
 
 //2.12 nombrePrograma: string, denominacionGrado: string
 class ProgramaGrado {
   @Expose()
-  public nombrePrograma: string = '';
+  public nombre_programa: string = '';
   @Expose()
-  public denominacionGrado: string = '';
+  public denominacion_grado: string = '';
 }
 
 //2.12 [codigo: string, nombreCurso: string, tipo: string, prerequisitos: string[], creditos: number, totalHrs: number, presencialHrs: number, virtualHrs: number]
@@ -120,19 +120,19 @@ class PlanEstudio {
   @Expose()
   public codigo: string = '';
   @Expose()
-  public asignaturaNombre: string = '';
+  public asignatura_nombre: string = '';
   @Expose()
   public prerequisitos: string[] = [];
   @Expose()
-  public asignaturaTipo: string = '';
+  public asignatura_tipo: string = '';
   @Expose()
   public creditos: number = 0;
   @Expose()
-  public totalHrs: number = 0;
+  public total_hrs: number = 0;
   @Expose()
-  public presencialHrs: number = 0;
+  public presencial_hrs: number = 0;
   @Expose()
-  public virtualHrs: number = 0;
+  public virtual_hrs: number = 0;
 }
 
 //2.13 [estrategia: string, instrumentos: string[]]
@@ -155,11 +155,11 @@ class Sumilla{
 //3 [lineaInvestigaciones: string[]]
 class LineaInvestigacionWithDocente {
   @Expose()
-  public docenteNombre: string = '';
+  public docente_nombre: string = '';
   @Expose()
-  public perfilDocente: string = '';
+  public perfil_docente: string = '';
   @Expose()
-  public lineaInvestigacion: string = '';
+  public linea_investigacion: string = '';
 }
 
 //3 [docente, perfil, linea Investigacion]
