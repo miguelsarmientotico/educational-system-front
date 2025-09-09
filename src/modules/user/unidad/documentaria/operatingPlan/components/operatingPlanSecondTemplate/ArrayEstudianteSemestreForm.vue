@@ -40,9 +40,9 @@ const options = ref([
   { label: "6 Semestres", value: 6},
 ]);
 
-const value = ref(4);
+const semestres = ref(4);
 
-watch(value, (newValue) => {
+watch(semestres, (newValue) => {
   if (newValue === 4) {
     const newItems = props.modelValue.slice(0, -2);
     emit('update:modelValue', newItems);
@@ -65,9 +65,9 @@ const updateItem = (index: number, value: EstudianteSemestre) => {
 </script>
 <template>
   <div class="flex flex-row justify-start items-center gap-4 mt-2">
-    <SelectButton v-model="value" :options="options" option-label="label" option-value="value" />
+    <SelectButton v-model="semestres" :options="options" option-label="label" option-value="value" />
   </div>
-  <div class="container-table">
+  <div class="container-table" :class="semestres === 4 ?`four-column`: `six-column`">
     <InputText type="text" value="Anio" disabled />
     <InputText type="text" value="Porcentaje" disabled />
     <InputText type="text" value="Semestre (1 o 2)" disabled />
@@ -85,10 +85,18 @@ const updateItem = (index: number, value: EstudianteSemestre) => {
 <style lang="css" scoped>
 .container-table {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
   grid-template-rows: 1fr 1fr 1fr 1fr;
   grid-auto-flow: column;
 }
+
+.container-table.four-column {
+  grid-template-columns: 132px repeat(4, 120px);
+}
+
+.container-table.six-column {
+  grid-template-columns: 132px repeat(6, 120px);
+}
+
 .container-table__item-a {
   grid-column-start: 1;
   grid-column-end: span 1;

@@ -1,5 +1,8 @@
 <script setup lang="ts">
-import FlujoIngresoInput from './FlujoIngresoInput.vue';
+import { onMounted, ref } from 'vue';
+import ArrayIngreso from './ArrayIngreso.vue';
+import { computed } from '@vue/reactivity';
+import * as _ from 'lodash';
 
 interface Ingreso {
   anio: string;
@@ -18,7 +21,13 @@ const initialFlujoIngreso = {
   concepto: '',
   cantidad: 0,
   monto_personal: 0,
-  instrumentos: [],
+  ingresos: [],
+}
+
+const initialIngreso = {
+  anio: '',
+  semestre: '',
+  monto: 0,
 }
 
 const props = defineProps<{
@@ -30,7 +39,12 @@ const emit = defineEmits<{
 }>();
 
 const addItem = () => {
-  const newItems = [...props.modelValue, initialFlujoIngreso];
+  const ingresos: Ingreso[] = _.times(semestres.value, () => ({ ...initialIngreso }));
+  const newItems = [...props.modelValue, {
+    ...initialFlujoIngreso,
+    ingresos: ingresos
+  }];
+  console.log('init', newItems);
   emit('update:modelValue', newItems);
 }
 
@@ -44,25 +58,84 @@ const removeItem = (index: number) => {
   const newItems = props.modelValue.filter((_, i) => i !== index);
   emit('update:modelValue', newItems);
 }
-</script>
 
+const semestres = ref(0);
+
+onMounted(() => {
+  if(props.modelValue.length === 0 ){
+    semestres.value = 4;
+  }
+  else if (props.modelValue[0].ingresos.length === 4 || props.modelValue[0].ingresos.length === 6){
+    semestres.value = props.modelValue[0].ingresos.length;
+  }
+  else {
+    semestres.value = 4;
+  }
+})
+
+const isValidate = computed(() => {
+  return semestres.value === 4 || semestres.value === 6;
+});
+
+const options = ref([
+  { label: "4 Semestres", value: 4},
+  { label: "6 Semestres", value: 6},
+]);
+
+
+</script>
 <template>
   <div class="flex flex-row justify-start items-center gap-4 mt-2">
-    <Button label="Agregar" icon="pi pi-plus" iconPos="right" @click="addItem"/>
+    <SelectButton v-model="semestres" :options="options" option-label="label" option-value="value" />
   </div>
-  <div v-for="(item, index) in modelValue" :key="index">
-    <div class="flex flex-row items-center gap-2 mt-2 ">
-      <FlujoIngresoInput
-        class="grow"
-        type="text"
-        :modelValue="item"
-        @update:modelValue="(value) => updateItem(index, value as FlujoIngreso)"
-      />
-      <Button
-        icon="pi pi-times"
-        class="flex-none p-button-danger p-button-text"
-        @click="removeItem(index)"
-      />
+  <div v-if="isValidate">
+    <div class="flex flex-row justify-start items-center gap-4 mt-2">
+      <Button label="Agregar" icon="pi pi-plus" iconPos="right" @click="addItem"/>
+    </div>
+    <div v-for="(item, index) in modelValue" :key="index" class="mt-4">
+      <div class="container-table" :class="semestres === 4 ?`four-column`: `six-column`">
+        <InputText type="text" value="Concepto" disabled />
+        <InputText type="text" value="Cantidad" disabled />
+        <InputText type="text" value="Monto Personal" disabled />
+        <InputText type="text" v-model="item.concepto" />
+        <InputNumber fluid v-model="item.cantidad" />
+        <InputNumber fluid v-model="item.monto_personal" />
+        <InputText type="text" value="Anio" disabled />
+        <InputText type="text" value="Semestre" disabled />
+        <InputText type="text" value="Monto" disabled />
+        <ArrayIngreso
+          :semestres="semestres"
+          v-model="item.ingresos"
+        />
+        <Button
+          icon="pi pi-times"
+          class="container-table__button-remove"
+          severity="danger"
+          @click="removeItem(index)"
+        />
+      </div>
     </div>
   </div>
 </template>
+<style lang="css" scoped>
+.container-table {
+  display: grid;
+  grid-template-rows: 1fr 1fr 1fr;
+  grid-auto-flow: column;
+  background-color: blue;
+}
+
+.container-table.four-column {
+  grid-template-columns: 132px minmax(240px, 1fr) 120px repeat(4, 120px) auto;
+}
+
+.container-table.six-column {
+  grid-template-columns: 132px minmax(240px, 1fr) 120px repeat(6, 120px) auto;
+}
+
+.container-table__button-remove {
+  grid-row-start: 1;
+  grid-row-end: span 3;
+}
+
+</style>

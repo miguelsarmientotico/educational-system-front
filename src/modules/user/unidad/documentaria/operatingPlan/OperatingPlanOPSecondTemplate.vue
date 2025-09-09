@@ -7,6 +7,15 @@ import { useOperatingPlanSecondTemplateService } from '@/core/services/operating
 import { useOperatingPlanSecondTemplateForm } from './composables/useOperatingPlanSecondTemplateForm';
 import ArrayTemplate from './components/operatingPlanSecondTemplate/ArrayTemplate.vue';
 import ArrayEstudianteSemestreForm from './components/operatingPlanSecondTemplate/ArrayEstudianteSemestreForm.vue';
+import ArrayFlujoIngresoForm from './components/operatingPlanSecondTemplate/ArrayFlujoIngresoForm.vue';
+import ArrayFlujoEgresoForm from './components/operatingPlanSecondTemplate/ArrayFlujoEgresoForm.vue';
+import ArrayDistribucionIngresoForm from './components/operatingPlanSecondTemplate/ArrayDistribucionIngresoForm.vue';
+import ArrayNecesidadAulaForm from './components/operatingPlanSecondTemplate/ArrayNecesidadAulaForm.vue';
+import ArrayRatioSemestreForm from './components/operatingPlanSecondTemplate/ArrayRatioSemestreForm.vue';
+import ArrayAmbienteForm from './components/operatingPlanSecondTemplate/ArrayAmbienteForm.vue';
+import ArrayAmbienteDestinadoForm from './components/operatingPlanSecondTemplate/ArrayAmbienteDestinadoForm.vue';
+import ArrayPerfilDocenteForm from './components/operatingPlanSecondTemplate/ArrayPerfilDocenteForm.vue';
+import ArrayRequerimientoForm from './components/operatingPlanSecondTemplate/ArrayRequerimientoForm.vue';
 
 const {
   // Estado
@@ -58,6 +67,24 @@ const section_4_2_text = createFieldWithAutoSave('section_4_2_text',
   operatingPlanId as unknown as number);
 const section_4_2_estudiantes_semestre = createFieldWithAutoSave('section_4_2_estudiantes_semestre',
   operatingPlanId as unknown as number);
+const section_4_2_flujo_ingresos = createFieldWithAutoSave('section_4_2_flujo_ingresos',
+  operatingPlanId as unknown as number);
+const section_4_2_flujo_egresos = createFieldWithAutoSave('section_4_2_flujo_egresos',
+  operatingPlanId as unknown as number);
+const section_4_2_distribucion_ingresos = createFieldWithAutoSave('section_4_2_distribucion_ingresos',
+  operatingPlanId as unknown as number);
+const section_5_necesidades_aula = createFieldWithAutoSave('section_5_necesidades_aula',
+  operatingPlanId as unknown as number);
+const section_5_ratio_estudiantes = createFieldWithAutoSave('section_5_ratio_estudiantes',
+  operatingPlanId as unknown as number);
+const section_5_ambientes = createFieldWithAutoSave('section_5_ambientes',
+  operatingPlanId as unknown as number);
+const section_5_ambientes_destinados = createFieldWithAutoSave('section_5_ambientes_destinados',
+  operatingPlanId as unknown as number);
+const section_6_listado_docentes = createFieldWithAutoSave('section_6_listado_docentes',
+  operatingPlanId as unknown as number);
+const section_6_requerimientos = createFieldWithAutoSave('section_6_requerimientos',
+  operatingPlanId as unknown as number);
 
 </script>
 <template>
@@ -67,9 +94,9 @@ const section_4_2_estudiantes_semestre = createFieldWithAutoSave('section_4_2_es
       <Stepper value="1">
         <StepList>
           <Step value="1">Presentacion</Step>
-          <Step value="2">Plan de Estudios I</Step>
-          <Step value="3">Plan de Estudios II</Step>
-          <Step value="4">Plan de Estudios III</Step>
+          <Step value="2">Plan de Financiamiento Economico</Step>
+          <Step value="3">Infraestructura y Equipamiento</Step>
+          <Step value="4">Verificacion Personal Docente</Step>
           <Step value="5">Plan de Estudios IV</Step>
           <Step value="6">Linea de Investigacion del Programa</Step>
         </StepList>
@@ -183,7 +210,7 @@ const section_4_2_estudiantes_semestre = createFieldWithAutoSave('section_4_2_es
           </StepPanel>
           <StepPanel v-slot="{ activateCallback }" value="2">
             <div class="flex flex-col w-full gap-4">
-              <!-- Justificacion y necesidad del Programa y Modalidad -->
+              <!-- Plan de Financiamiento Economico -->
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
@@ -208,8 +235,61 @@ const section_4_2_estudiantes_semestre = createFieldWithAutoSave('section_4_2_es
                   </template>
                 </Editor>
               </div>
-              <ArrayEstudianteSemestreForm v-model="section_4_2_estudiantes_semestre.field.value" />
-              <div>
+              <!-- Resumen Estudiantes por Semestre -->
+              <div class="flex flex-col border-2 border-dashed border-surface-200
+                dark:border-surface-700 rounded p-4 w-full">
+                <div class="flex flex-row justify-between items-center">
+                  <div class="font-semibold text-xl">Resumen Estudiantes por Semestre</div>
+                  <Button label="Guardar" icon="pi pi-save" iconPos="top"
+                    @click="section_4_2_text.updateWithValidation"
+                    :disabled="section_4_2_text.isSubmitting.value"/>
+                </div>
+                <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
+                  Complete el Resumen de Estudiantes por Semestre
+                </Message>
+                <ArrayEstudianteSemestreForm v-model="section_4_2_estudiantes_semestre.field.value" />
+              </div>
+              <!-- Flujo de Ingresos -->
+              <div class="flex flex-col border-2 border-dashed border-surface-200
+                dark:border-surface-700 rounded p-4 w-full">
+                <div class="flex flex-row justify-between items-center">
+                  <div class="font-semibold text-xl">Flujo de Ingresos</div>
+                  <Button label="Guardar" icon="pi pi-save" iconPos="top"
+                    @click="section_4_2_text.updateWithValidation"
+                    :disabled="section_4_2_text.isSubmitting.value"/>
+                </div>
+                <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
+                  Complete el Flujo de Ingresos
+                </Message>
+                <ArrayFlujoIngresoForm v-model="section_4_2_flujo_ingresos.field.value" />
+              </div>
+              <!-- Flujo de Egresos -->
+              <div class="flex flex-col border-2 border-dashed border-surface-200
+                dark:border-surface-700 rounded p-4 w-full">
+                <div class="flex flex-row justify-between items-center">
+                  <div class="font-semibold text-xl">Flujo de Egresos</div>
+                  <Button label="Guardar" icon="pi pi-save" iconPos="top"
+                    @click="section_4_2_text.updateWithValidation"
+                    :disabled="section_4_2_text.isSubmitting.value"/>
+                </div>
+                <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
+                  Complete el Flujo de Ingresos
+                </Message>
+                <ArrayFlujoEgresoForm v-model="section_4_2_flujo_egresos.field.value" />
+              </div>
+              <!-- Distribucion de Ingresos -->
+              <div class="flex flex-col border-2 border-dashed border-surface-200
+                dark:border-surface-700 rounded p-4 w-full">
+                <div class="flex flex-row justify-between items-center">
+                  <div class="font-semibold text-xl">Distribucion de Ingresos</div>
+                  <Button label="Guardar" icon="pi pi-save" iconPos="top"
+                    @click="section_4_2_text.updateWithValidation"
+                    :disabled="section_4_2_text.isSubmitting.value"/>
+                </div>
+                <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
+                  Complete la Distribucion de Ingresos
+                </Message>
+                <ArrayDistribucionIngresoForm v-model="section_4_2_distribucion_ingresos.field.value" />
               </div>
             </div>
             <div class="flex pt-6 justify-between">
@@ -219,6 +299,65 @@ const section_4_2_estudiantes_semestre = createFieldWithAutoSave('section_4_2_es
           </StepPanel>
           <StepPanel v-slot="{ activateCallback }" value="3">
             <div class="flex flex-col w-full gap-4">
+              <!-- Necesidad de Aula -->
+              <div class="flex flex-col border-2 border-dashed border-surface-200
+                dark:border-surface-700 rounded p-4 w-full">
+                <div class="flex flex-row justify-between items-center">
+                  <div class="font-semibold text-xl">Necesida de Aula</div>
+                  <Button label="Guardar" icon="pi pi-save" iconPos="top"
+                    @click="section_4_2_text.updateWithValidation"
+                    :disabled="section_4_2_text.isSubmitting.value"/>
+                </div>
+                <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
+                  Complete la Necesidad del Aula
+                </Message>
+                <ArrayNecesidadAulaForm v-model="section_5_necesidades_aula.field.value" />
+              </div>
+              <!-- Ratio Estudiantes -->
+              <div class="flex flex-col border-2 border-dashed border-surface-200
+                dark:border-surface-700 rounded p-4 w-full">
+                <div class="flex flex-row justify-between items-center">
+                  <div class="font-semibold text-xl">Ratio Estudiantes</div>
+                  <Button label="Guardar" icon="pi pi-save" iconPos="top"
+                    @click="section_4_2_text.updateWithValidation"
+                    :disabled="section_4_2_text.isSubmitting.value"/>
+                </div>
+                <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
+                  Complete la Necesidad del Aula
+                </Message>
+                <ArrayRatioSemestreForm v-model="section_5_ratio_estudiantes.field.value" />
+              </div>
+              <!-- Ambientes a utilizar -->
+              <div class="flex flex-col border-2 border-dashed border-surface-200
+                dark:border-surface-700 rounded p-4 w-full">
+                <div class="flex flex-row justify-between items-center">
+                  <div class="font-semibold text-xl">Ambientes a utilizar</div>
+                  <Button label="Guardar" icon="pi pi-save" iconPos="top"
+                    @click="section_4_2_text.updateWithValidation"
+                    :disabled="section_4_2_text.isSubmitting.value"/>
+                </div>
+                <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
+                  Complete la Necesidad del Aula
+                </Message>
+                <ArrayAmbienteForm v-model="section_5_ambientes.field.value" />
+              </div>
+              <!-- Ambientes destinados por el uso del Programa -->
+              <div class="flex flex-col border-2 border-dashed border-surface-200
+                dark:border-surface-700 rounded p-4 w-full">
+                <div class="flex flex-row justify-between items-center">
+                  <div class="font-semibold text-xl">Ambientes Destinados para el uso del Programa</div>
+                  <Button label="Guardar" icon="pi pi-save" iconPos="top"
+                    @click="section_4_2_text.updateWithValidation"
+                    :disabled="section_4_2_text.isSubmitting.value"/>
+                </div>
+                <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
+                  Complete la Necesidad del Aula
+                </Message>
+                <ArrayAmbienteDestinadoForm v-model="section_5_ambientes_destinados.field.value" />
+              </div>
+
+
+
             </div>
             <div class="flex pt-6 justify-between">
               <Button label="Back" severity="secondary" icon="pi pi-arrow-left"
@@ -229,6 +368,34 @@ const section_4_2_estudiantes_semestre = createFieldWithAutoSave('section_4_2_es
           </StepPanel>
           <StepPanel v-slot="{ activateCallback }" value="4">
             <div class="flex flex-col w-full gap-4">
+              <!-- Listado de Docentes -->
+              <div class="flex flex-col border-2 border-dashed border-surface-200
+                dark:border-surface-700 rounded p-4 w-full">
+                <div class="flex flex-row justify-between items-center">
+                  <div class="font-semibold text-xl">Listado de Docentes</div>
+                  <Button label="Guardar" icon="pi pi-save" iconPos="top"
+                    @click="section_4_2_text.updateWithValidation"
+                    :disabled="section_4_2_text.isSubmitting.value"/>
+                </div>
+                <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
+                  Complete la Necesidad del Aula
+                </Message>
+                <ArrayPerfilDocenteForm v-model="section_6_listado_docentes.field.value" />
+              </div>
+              <!-- Requerimientos -->
+              <div class="flex flex-col border-2 border-dashed border-surface-200
+                dark:border-surface-700 rounded p-4 w-full">
+                <div class="flex flex-row justify-between items-center">
+                  <div class="font-semibold text-xl">Requerimietnos</div>
+                  <Button label="Guardar" icon="pi pi-save" iconPos="top"
+                    @click="section_4_2_text.updateWithValidation"
+                    :disabled="section_4_2_text.isSubmitting.value"/>
+                </div>
+                <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
+                  Complete la Necesidad del Aula
+                </Message>
+                <ArrayRequerimientoForm v-model="section_6_requerimientos.field.value" />
+              </div>
             </div>
             <div class="flex pt-6 justify-between">
               <Button label="Back" severity="secondary" icon="pi pi-arrow-left"

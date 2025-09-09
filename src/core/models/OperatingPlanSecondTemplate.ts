@@ -106,9 +106,9 @@ class RatioSemestre {
   @Expose()
   public semestre: string = '';
   @Expose()
-  public numeroEstudiantes: number = 0;
+  public numero_estudiantes: number = 0;
   @Expose()
-  public numeroDocentes: number = 0;
+  public numero_docentes: number = 0;
   @Expose()
   public ratio: number = 0;
 }
