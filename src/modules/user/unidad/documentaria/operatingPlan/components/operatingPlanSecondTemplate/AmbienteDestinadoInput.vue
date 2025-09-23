@@ -16,7 +16,7 @@ const model = defineModel<AmbienteDestinado>();
     <InputText type="text" v-model="model!.ambiente" />
     <InputText type="text" v-model="model!.facultad" />
     <InputText type="text" v-model="model!.pabellon" />
-    <InputText type="text" v-model="model!.codigo" />
-    <InputNumber fluid v-model="model!.aforo" />
+    <InputText type="text" v-model="model!.codigo" class="w-24 min-w-24 max-w-24" />
+    <InputNumber fluid v-model="model!.aforo" class="w-24 min-w-24 max-w-24" />
   </div>
 </template>

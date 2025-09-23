@@ -1,11 +1,5 @@
 import * as yup from 'yup';
 
-// Schema para Organigrama (1.2)
-export const organigramaSchema = yup.object({
-  nivel1: yup.string().optional(),
-  nivel2: yup.array().of(yup.string().optional()).optional()
-}).optional();
-
 // Schema para Foda (1.3)
 export const fodaSchema = yup.object({
   fortalezas: yup.array().of(yup.string().optional()).optional(),

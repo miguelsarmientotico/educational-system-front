@@ -219,25 +219,37 @@ function exportCSV() {
       >
         <template #header>
           <div class="flex flex-wrap gap-2 items-center justify-between">
-            <h4 class="m-0">Manage Items</h4>
+            <h4 class="m-0">Programas</h4>
             <!-- Search -->
             <IconField>
               <InputIcon>
                 <i class="pi pi-search" />
               </InputIcon>
-              <InputText v-model="filters['global'].value" placeholder="Search..." />
+              <InputText v-model="filters['global'].value" placeholder="Buscar..." />
             </IconField>
           </div>
         </template>
         <!--
         <Column selectionMode="multiple" style="width: 3rem" :exportable="false"></Column>
         -->
-        <Column field="code" header="Codigo" sortable style="min-width: 4rem"></Column>
-        <Column field="plan_year" header="Anio" sortable style="min-width: 4rem"></Column>
-        <Column field="name" header="Programa" sortable style="min-width: 16rem"></Column>
-        <Column field="type" header="Tipo" sortable style="min-width: 16rem"></Column>
-        <Column field="state" header="Estado" sortable style="min-width: 16rem"></Column>
-        <Column :exportable="false" style="min-width: 12rem">
+        <Column field="code" header="Codigo" sortable
+          style="width: 6rem; min-width: 6rem; max-width: 6rem;"
+        ></Column>
+        <Column field="plan_year" header="Anio" sortable
+          style="width: 5rem; min-width: 5rem; max-width: 5rem;"
+        ></Column>
+        <Column field="name" header="Programa" sortable
+          style="min-width: 12rem"
+        ></Column>
+        <Column field="type" header="Tipo" sortable
+          style="width: 7.5rem; min-width: 7.5rem; max-width: 7.5rem;"
+        ></Column>
+        <Column field="state" header="Estado" sortable
+          style="width: 8rem; min-width: 8rem; max-width: 8rem;"
+        ></Column>
+        <Column :exportable="false"
+          style="width: 4.5rem; min-width: 4.5rem; max-width: 4.5rem;"
+        >
           <template #body="slotProps">
             <!--
             <Button icon="pi pi-pencil" outlined rounded class="mr-2" @click="editItem(slotProps.data)" />

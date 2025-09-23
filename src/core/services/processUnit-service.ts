@@ -38,6 +38,17 @@ export const useProcessUnitService = defineStore('processUnit-service', {
         },
       );
     },
+    async getProcessUnitsByProcessId(processId: number = 0) {
+      await posgradoFetch(`/process-unit/process/${processId}`,
+        {
+          method: 'GET',
+          async onRequestError(){},
+          onResponse: async ({ request, options, response }) => {
+            this.processUnits = response._data;
+          },
+        },
+      );
+    },
     async getProcessUnit(id: number) {
       //const processUnit = this.processUnits.find(p => p.id === id)
       const processUnit = await posgradoFetch(`processUnit/${id}`,

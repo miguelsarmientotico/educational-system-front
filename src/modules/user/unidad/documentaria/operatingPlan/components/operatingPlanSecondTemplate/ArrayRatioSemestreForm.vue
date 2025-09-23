@@ -68,6 +68,7 @@ const updateItem = (index: number, value: RatioSemestre) => {
   <div class="flex flex-row justify-start items-center gap-4 mt-2">
     <SelectButton v-model="semestres" :options="options" option-label="label" option-value="value" />
   </div>
+  <div class="flex flex-col overflow-x-auto">
   <div class="container-table" :class="semestres === 4 ?`four-column`: `six-column`">
     <InputText type="text" value="Anio" disabled />
     <InputText type="text" value="Semestre" disabled />
@@ -82,6 +83,7 @@ const updateItem = (index: number, value: RatioSemestre) => {
       <InputNumber fluid  v-model="item.ratio"/>
     </template>
   </div>
+  </div>
 </template>
 <style lang="css" scoped>
 .container-table {
@@ -91,11 +93,11 @@ const updateItem = (index: number, value: RatioSemestre) => {
 }
 
 .container-table.four-column {
-  grid-template-columns: 132px repeat(4, 120px);
+  grid-template-columns: 132px repeat(4, 92px);
 }
 
 .container-table.six-column {
-  grid-template-columns: 132px repeat(6, 120px);
+  grid-template-columns: 132px repeat(6, 92px);
 }
 
 .container-table__item-a {

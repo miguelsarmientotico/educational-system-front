@@ -2,14 +2,22 @@ import type { RouteRecordRaw } from "vue-router"
 
 const ProcessUnitRoutes:Array<RouteRecordRaw> = [
   {
-    path: 'processes/:processId',
+    path: 'processes/:processId/units/:processUnitId',
     name: 'EscuelaDocProcessUnit',
     component: () => import ('./layouts/EscuelaDocProcessUnitTemplate.vue'),
     meta: {
       routeParentHistory: [
         {
-          name: 'Iniciow',
-          url: 'programs',
+          label: 'Inicio',
+          name: 'EscuelaDocMainRedirect',
+        },
+        {
+          label: 'Procesos',
+          name: 'EscuelaDocMainProcesses',
+        },
+        {
+          label: 'Unidades',
+          name: 'EscuelaDocProcessUnits',
         }
       ]
     },
@@ -17,12 +25,19 @@ const ProcessUnitRoutes:Array<RouteRecordRaw> = [
       {
         path: '',
         name: 'EscuelaDocProcessUnitRedirect',
-        redirect: { name: 'EscuelaDocProcessUnitUnits' },
+        redirect: { name: 'EscuelaDocProcessUnitOperatingPlans' },
       },
       {
-        path: 'operating-plan',
-        name: 'EscuelaDocProcessUnitOperatingPlan',
+        path: 'operating-plans',
+        name: 'EscuelaDocProcessUnitOperatingPlans',
         component: () => import ('./ProcessUnitOperatingPlans.vue'),
+        meta: {
+          routeChildrenHistory: [
+            {
+              label: 'Planes de Funcionamiento',
+            }
+          ]
+        },
       },
     ]
   }

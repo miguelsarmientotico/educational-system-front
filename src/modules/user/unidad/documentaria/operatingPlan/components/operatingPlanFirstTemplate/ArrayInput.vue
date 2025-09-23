@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const props = defineProps<{
-  label: string,
+  label?: string,
   modelValue: string[],
 }>();
 
@@ -27,7 +27,7 @@ const removeItem = (index: number) => {
 
 <template>
   <div class="flex flex-row justify-start items-center gap-4 mt-2">
-    <div class="font-semibold text-lg">{{ label }}</div>
+    <div v-if="label" class="font-semibold text-lg">{{ label }}</div>
     <Button label="Agregar" icon="pi pi-plus" iconPos="right" @click="addItem"/>
   </div>
   <div v-for="(item, index) in modelValue" :key="index">

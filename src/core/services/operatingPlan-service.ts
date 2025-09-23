@@ -20,7 +20,7 @@ export const useOperatingPlanService = defineStore('operatingPlan-service', {
       );
     },
     async getOperatingPlansByProcessUnitId(processUnitId: number = 0) {
-      await posgradoFetch(`/operating-plan?process_unit_id=${processUnitId}`,
+      await posgradoFetch(`/operating-plan/process-unit/${processUnitId}`,
         {
           method: 'GET',
           async onRequestError(){},

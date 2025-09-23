@@ -205,10 +205,9 @@ export class OperatingPlanFirstTemplate {
   @Expose()
   public section_1_2_title?: string;
   @Expose()
-  @Type(() => Organigrama)
-  public section_1_2_diagram?: Organigrama = new Organigrama();
-  @Expose()
   public section_1_2_text?: string;
+  @Expose()
+  public section_1_2_path?: string;
 
   //Section 1.3
   @Expose()

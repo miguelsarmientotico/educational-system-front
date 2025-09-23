@@ -7,9 +7,9 @@ const MainRoutes:Array<RouteRecordRaw> = [
     meta: {
       routeParentHistory: [
         {
-          name: 'Inicio',
-          url: 'units',
-        }
+          label: 'Inicio',
+          name: 'SuperadminMain',
+        },
       ]
     },
     children: [
@@ -22,6 +22,13 @@ const MainRoutes:Array<RouteRecordRaw> = [
         path: 'users',
         name: 'SuperadminMainUsers',
         component: () => import ('./MainUsers.vue'),
+        meta: {
+          routeChildrenHistory: [
+            {
+              label: 'Usuarios',
+            }
+          ]
+        },
       },
     ]
   }

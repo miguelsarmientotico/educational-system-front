@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import { useOperatingPlanFirstTemplateService } from '@/core/services/operatingPlanFirstTemplate-service';
+import { computed } from 'vue';
+
+const operatingPlanFirstTemplateService = useOperatingPlanFirstTemplateService();
 
 interface AsignaturaWithCompetencias {
   semestre: string;
@@ -6,14 +10,29 @@ interface AsignaturaWithCompetencias {
   competencias: string[];
 }
 
+const competencias = computed(() => {
+  if(operatingPlanFirstTemplateService.operatingPlanFirstTemplate.section_2_7_competencias){
+    console.log('opciones', operatingPlanFirstTemplateService.operatingPlanFirstTemplate.section_2_7_competencias);
+    return operatingPlanFirstTemplateService.operatingPlanFirstTemplate.section_2_7_competencias;
+  }
+  else {
+    return [];
+  }
+});
+
 const model = defineModel<AsignaturaWithCompetencias>();
 
 </script>
 <template>
   <div class="flex flex-row gap-1">
-    <InputText type="text" v-model="model!.semestre" />
-    <InputText type="text" v-model="model!.nombre" />
-    <MultiSelect v-model="model!.competencias" display="chip" :options="cities" optionLabel="name" filter placeholder="Select Cities"
-      :maxSelectedLabels="3" class="w-full md:w-80" />
+    <InputText type="text" v-model="model!.semestre" class="w-24 min-w-24 max-w-24" />
+    <InputText type="text" v-model="model!.nombre" class="w-92 min-w-92 max-w-92" />
+    <MultiSelect v-model="model!.competencias" display="chip" filter
+      placeholder="Select Competencias"
+      :maxSelectedLabels="5" class="w-92 min-w-92 max-w-92"
+      :options="competencias"
+      optionLabel="codigo"
+      optionValue="codigo"
+    />
   </div>
 </template>

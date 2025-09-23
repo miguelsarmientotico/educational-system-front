@@ -15,7 +15,7 @@ const model = ref([
     label: 'Opciones',
     items: [
       { label: 'Planes de Funcionamiento', icon: 'pi pi-fw pi-building', to: append(parentRoute,
-        'operating-plan'), class: 'rotated-icon' },
+        'operating-plans'), class: 'rotated-icon' },
     ]
   },
   {separator: true},

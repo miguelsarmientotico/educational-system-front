@@ -64,22 +64,24 @@ const updateItem = (index: number, value: EstudianteSemestre) => {
 
 </script>
 <template>
-  <div class="flex flex-row justify-start items-center gap-4 mt-2">
+  <div class="flex flex-row justify-start items-center gap-4 mt-2 mb-2">
     <SelectButton v-model="semestres" :options="options" option-label="label" option-value="value" />
   </div>
-  <div class="container-table" :class="semestres === 4 ?`four-column`: `six-column`">
-    <InputText type="text" value="Anio" disabled />
-    <InputText type="text" value="Porcentaje" disabled />
-    <InputText type="text" value="Semestre (1 o 2)" disabled />
-    <InputText type="text" value="Estudiantes" disabled />
-    <template v-for="(item, index) in modelValue" :key="index">
-      <EstudianteSemestreInput
-        class="grow"
-        type="text"
-        :modelValue="item"
-        @update:modelValue="(value) => updateItem(index, value as EstudianteSemestre)"
-      />
-    </template>
+  <div class="flex flex-col overflow-x-auto">
+    <div class="container-table" :class="semestres === 4 ?`four-column`: `six-column`">
+      <InputText type="text" value="Anio" disabled />
+      <InputText type="text" value="Porcentaje" disabled />
+      <InputText type="text" value="Semestre (1 o 2)" disabled />
+      <InputText type="text" value="Estudiantes" disabled />
+      <template v-for="(item, index) in modelValue" :key="index">
+        <EstudianteSemestreInput
+          class="grow"
+          type="text"
+          :modelValue="item"
+          @update:modelValue="(value) => updateItem(index, value as EstudianteSemestre)"
+        />
+      </template>
+    </div>
   </div>
 </template>
 <style lang="css" scoped>
@@ -90,11 +92,11 @@ const updateItem = (index: number, value: EstudianteSemestre) => {
 }
 
 .container-table.four-column {
-  grid-template-columns: 132px repeat(4, 120px);
+  grid-template-columns: 132px repeat(4, 96px);
 }
 
 .container-table.six-column {
-  grid-template-columns: 132px repeat(6, 120px);
+  grid-template-columns: 132px repeat(6, 96px);
 }
 
 .container-table__item-a {

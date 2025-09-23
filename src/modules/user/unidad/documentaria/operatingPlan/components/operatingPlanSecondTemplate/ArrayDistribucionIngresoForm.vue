@@ -92,14 +92,16 @@ const options = ref([
     <div class="flex flex-row justify-start items-center gap-4 mt-2">
       <Button label="Agregar" icon="pi pi-plus" iconPos="right" @click="addItem"/>
     </div>
+
+  <div class="flex flex-col overflow-x-auto">
     <div v-for="(item, index) in modelValue" :key="index" class="mt-4">
       <div class="container-table" :class="semestres === 4 ?`four-column`: `six-column`">
         <InputText type="text" value="Concepto" disabled />
         <InputText type="text" value="Porcentaje" disabled />
         <InputText type="text" value="Cantidad" disabled />
         <InputText type="text" v-model="item.concepto" />
-        <InputNumber fluid v-model="item.porcentaje" />
-        <InputNumber fluid v-model="item.cantidad" />
+        <InputNumber fluid :minFractionDigits="2" :maxFractionDigits="2" v-model="item.porcentaje" />
+        <InputNumber fluid :minFractionDigits="2" :maxFractionDigits="2" v-model="item.cantidad" />
         <InputText type="text" value="Anio" disabled />
         <InputText type="text" value="Semestre" disabled />
         <InputText type="text" value="Monto" disabled />
@@ -116,21 +118,21 @@ const options = ref([
       </div>
     </div>
   </div>
+  </div>
 </template>
 <style lang="css" scoped>
 .container-table {
   display: grid;
   grid-template-rows: 1fr 1fr 1fr;
   grid-auto-flow: column;
-  background-color: blue;
 }
 
 .container-table.four-column {
-  grid-template-columns: 132px minmax(240px, 1fr) 120px repeat(4, 120px) auto;
+  grid-template-columns: 132px minmax(120px, 1fr) 120px repeat(4, 64px) auto;
 }
 
 .container-table.six-column {
-  grid-template-columns: 132px minmax(240px, 1fr) 120px repeat(6, 120px) auto;
+  grid-template-columns: 132px minmax(120px, 1fr) 120px repeat(6, 64px) auto;
 }
 
 .container-table__button-remove {

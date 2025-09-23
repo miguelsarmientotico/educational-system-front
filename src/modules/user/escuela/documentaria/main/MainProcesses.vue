@@ -154,11 +154,11 @@ function exportCSV() {
       <!-- Buttons -->
       <Toolbar class="mb-6">
         <template #start>
-          <Button label="New" icon="pi pi-plus" severity="secondary" class="mr-2" @click="openNew" />
-          <Button label="Delete" icon="pi pi-trash" severity="secondary" @click="confirmDeleteSelected" :disabled="!selectedProducts || !selectedProducts.length" />
+          <Button label="Nuevo" icon="pi pi-plus" severity="secondary" class="mr-2" @click="openNew" />
+          <Button label="Eliminar" icon="pi pi-trash" severity="secondary" @click="confirmDeleteSelected" :disabled="!selectedProducts || !selectedProducts.length" />
         </template>
         <template #end>
-          <Button label="Export" icon="pi pi-upload" severity="secondary" @click="exportCSV" />
+          <Button label="Exportar" icon="pi pi-upload" severity="secondary" @click="exportCSV" />
         </template>
       </Toolbar>
       <!-- Table -->
@@ -172,34 +172,46 @@ function exportCSV() {
         :filters="filters"
         paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink CurrentPageReport RowsPerPageDropdown"
         :rowsPerPageOptions="[5, 10, 25]"
-        currentPageReportTemplate="Showing {first} to {last} of {totalRecords} items"
+        currentPageReportTemplate="Mostrando del {first} al {last} de {totalRecords} procesos"
       >
         <template #header>
           <div class="flex flex-wrap gap-2 items-center justify-between">
-            <h4 class="m-0">Manage Products</h4>
+            <h4 class="m-0">Procesos</h4>
             <!-- Search -->
             <IconField>
               <InputIcon>
                 <i class="pi pi-search" />
               </InputIcon>
-              <InputText v-model="filters['global'].value" placeholder="Search..." />
+              <InputText v-model="filters['global'].value" placeholder="Buscar..." />
             </IconField>
           </div>
         </template>
-        <Column selectionMode="multiple" style="width: 3rem" :exportable="false"></Column>
-        <Column field="phase" header="Fase" sortable style="min-width: 16rem"></Column>
-        <Column field="year" header="Anio" sortable style="min-width: 16rem"></Column>
-        <Column field="opening_date" header="Apertura" sortable style="min-width: 16rem">
+        <Column selectionMode="multiple" :exportable="false"
+          style="width: 3.5rem; min-width: 3.5rem; max-width: 3.5rem;"
+        ></Column>
+        <Column field="phase" header="Fase" sortable
+          style="min-width: 8rem;"
+        ></Column>
+        <Column field="year" header="Anio" sortable
+          style="width: 5.5rem; min-width: 5.5rem; max-width: 5.5rem;"
+        ></Column>
+        <Column field="opening_date" header="Apertura" sortable
+          style="width: 7.5rem; min-width: 7.5rem; max-width: 7.5rem;"
+        >
           <template #body="slotProps">
             {{useDateFormat(slotProps.data.opening_date, 'DD-MM-YYYY')}}
           </template>
         </Column>
-        <Column field="closing_date" header="Cierre" sortable style="min-width: 16rem">
+        <Column field="closing_date" header="Cierre" sortable
+          style="width: 7.5rem; min-width: 7.5rem; max-width: 7.5rem;"
+        >
           <template #body="slotProps">
             {{useDateFormat(slotProps.data.closing_date, 'DD-MM-YYYY')}}
           </template>
         </Column>
-        <Column :exportable="false" style="min-width: 12rem">
+        <Column :exportable="false"
+          style="width: 10.5rem; min-width: 10.5rem; max-width: 10.5rem;"
+        >
           <!-- TableOptions -->
           <template #body="slotProps">
             <Button icon="pi pi-pencil" outlined rounded class="mr-2" severity="success" @click="editProduct(slotProps.data)" />
@@ -212,7 +224,7 @@ function exportCSV() {
       </DataTable>
     </div>
     <!-- CreateOrUpdate -->
-    <Dialog v-model:visible="itemDialog" :style="{ width: '450px' }" header="Process Details" :modal="true">
+    <Dialog v-model:visible="itemDialog" :style="{ width: '450px' }" header="Proceso" :modal="true">
       <div class="flex flex-col gap-6">
         <div>
           <label for="phase" class="block font-bold mb-3">Fase</label>
@@ -248,8 +260,8 @@ function exportCSV() {
         </div>
       </div>
       <template #footer>
-        <Button label="Cancel" icon="pi pi-times" text @click="hideDialog" />
-        <Button label="Save" :disabled="isSubmitting" icon="pi pi-check" @click="onSubmit()" />
+        <Button label="Cancelar" icon="pi pi-times" text @click="hideDialog" />
+        <Button label="Guardar" :disabled="isSubmitting" icon="pi pi-check" @click="onSubmit()" />
       </template>
     </Dialog>
     <!-- DeleteOneDialog -->
@@ -257,24 +269,24 @@ function exportCSV() {
       <div class="flex items-center gap-4">
         <i class="pi pi-exclamation-triangle !text-3xl" />
         <span v-if="item"
-        >Are you sure you want to delete <b>{{ item.name }}</b
+        >¿Estás seguro de que deseas eliminar <b>{{ item.phase }}</b
           >?</span
         >
       </div>
       <template #footer>
         <Button label="No" icon="pi pi-times" text @click="deleteProductDialog = false" />
-        <Button label="Yes" icon="pi pi-check" @click="deleteProduct" />
+        <Button label="Si" icon="pi pi-check" @click="deleteProduct" />
       </template>
     </Dialog>
     <!-- DeleteMultipleDialog -->
-    <Dialog v-model:visible="deleteProductsDialog" :style="{ width: '450px' }" header="Confirm" :modal="true">
+    <Dialog v-model:visible="deleteProductsDialog" :style="{ width: '450px' }" header="Confirmar" :modal="true">
       <div class="flex items-center gap-4">
         <i class="pi pi-exclamation-triangle !text-3xl" />
-        <span v-if="item">Are you sure you want to delete the selected items?</span>
+        <span v-if="item">¿Está seguro de que desea eliminar los procesos seleccionados?</span>
       </div>
       <template #footer>
         <Button label="No" icon="pi pi-times" text @click="deleteProductsDialog = false" />
-        <Button label="Yes" icon="pi pi-check" text @click="deleteSelectedProducts" />
+        <Button label="Si" icon="pi pi-check" text @click="deleteSelectedProducts" />
       </template>
     </Dialog>
   </div>

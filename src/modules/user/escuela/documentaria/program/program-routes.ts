@@ -8,8 +8,16 @@ const ProgramRoutes:Array<RouteRecordRaw> = [
     meta: {
       routeParentHistory: [
         {
-          name: 'Iniciow',
-          url: 'courses',
+          label: 'Inicio',
+          name: 'EscuelaDocMainRedirect',
+        },
+        {
+          label: 'Unidades',
+          name: 'EscuelaDocMainUnits',
+        },
+        {
+          label: 'Programas',
+          name: 'EscuelaDocUnitPrograms',
         }
       ]
     },
@@ -23,6 +31,13 @@ const ProgramRoutes:Array<RouteRecordRaw> = [
         path: 'courses',
         name: 'EscuelaDocProgramPrograms',
         component: () => import ('./ProgramCourses.vue'),
+        meta: {
+          routeChildrenHistory: [
+            {
+              label: 'Cursos',
+            },
+          ]
+        },
       },
     ]
   }

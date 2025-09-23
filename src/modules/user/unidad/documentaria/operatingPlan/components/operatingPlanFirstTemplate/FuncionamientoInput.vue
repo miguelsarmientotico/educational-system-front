@@ -13,10 +13,10 @@ const model = defineModel<Funcionamiento>();
 </script>
 <template>
   <div class="flex flex-row gap-1">
-    <InputText type="text" v-model="model!.anio" />
-    <InputText type="text" v-model="model!.ingresantes" />
-    <InputText type="text" v-model="model!.matriculados" />
-    <InputText type="text" v-model="model!.egresados" />
-    <InputText type="text" v-model="model!.graduados" />
+    <InputText type="text" v-model="model!.anio" class="w-32 min-w-32 max-w-32" />
+    <InputText type="text" v-model="model!.ingresantes" class="w-32 min-w-32 max-w-32" />
+    <InputText type="text" v-model="model!.matriculados" class="w-32 min-w-32 max-w-32" />
+    <InputText type="text" v-model="model!.egresados" class="w-32 min-w-32 max-w-32" />
+    <InputText type="text" v-model="model!.graduados" class="w-32 min-w-32 max-w-32" />
   </div>
 </template>

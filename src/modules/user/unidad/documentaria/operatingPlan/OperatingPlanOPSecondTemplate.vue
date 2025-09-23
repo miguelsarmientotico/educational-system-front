@@ -97,8 +97,6 @@ const section_6_requerimientos = createFieldWithAutoSave('section_6_requerimient
           <Step value="2">Plan de Financiamiento Economico</Step>
           <Step value="3">Infraestructura y Equipamiento</Step>
           <Step value="4">Verificacion Personal Docente</Step>
-          <Step value="5">Plan de Estudios IV</Step>
-          <Step value="6">Linea de Investigacion del Programa</Step>
         </StepList>
         <StepPanels>
           <StepPanel v-slot="{ activateCallback }" value="1">
@@ -241,8 +239,8 @@ const section_6_requerimientos = createFieldWithAutoSave('section_6_requerimient
                 <div class="flex flex-row justify-between items-center">
                   <div class="font-semibold text-xl">Resumen Estudiantes por Semestre</div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
-                    @click="section_4_2_text.updateWithValidation"
-                    :disabled="section_4_2_text.isSubmitting.value"/>
+                    @click="section_4_2_estudiantes_semestre.updateWithValidation"
+                    :disabled="section_4_2_estudiantes_semestre.isSubmitting.value"/>
                 </div>
                 <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
                   Complete el Resumen de Estudiantes por Semestre
@@ -255,8 +253,8 @@ const section_6_requerimientos = createFieldWithAutoSave('section_6_requerimient
                 <div class="flex flex-row justify-between items-center">
                   <div class="font-semibold text-xl">Flujo de Ingresos</div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
-                    @click="section_4_2_text.updateWithValidation"
-                    :disabled="section_4_2_text.isSubmitting.value"/>
+                    @click="section_4_2_flujo_ingresos.updateWithValidation"
+                    :disabled="section_4_2_flujo_ingresos.isSubmitting.value"/>
                 </div>
                 <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
                   Complete el Flujo de Ingresos
@@ -269,8 +267,8 @@ const section_6_requerimientos = createFieldWithAutoSave('section_6_requerimient
                 <div class="flex flex-row justify-between items-center">
                   <div class="font-semibold text-xl">Flujo de Egresos</div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
-                    @click="section_4_2_text.updateWithValidation"
-                    :disabled="section_4_2_text.isSubmitting.value"/>
+                    @click="section_4_2_flujo_egresos.updateWithValidation"
+                    :disabled="section_4_2_flujo_egresos.isSubmitting.value"/>
                 </div>
                 <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
                   Complete el Flujo de Ingresos
@@ -283,8 +281,8 @@ const section_6_requerimientos = createFieldWithAutoSave('section_6_requerimient
                 <div class="flex flex-row justify-between items-center">
                   <div class="font-semibold text-xl">Distribucion de Ingresos</div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
-                    @click="section_4_2_text.updateWithValidation"
-                    :disabled="section_4_2_text.isSubmitting.value"/>
+                    @click="section_4_2_distribucion_ingresos.updateWithValidation"
+                    :disabled="section_4_2_distribucion_ingresos.isSubmitting.value"/>
                 </div>
                 <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
                   Complete la Distribucion de Ingresos
@@ -400,27 +398,6 @@ const section_6_requerimientos = createFieldWithAutoSave('section_6_requerimient
             <div class="flex pt-6 justify-between">
               <Button label="Back" severity="secondary" icon="pi pi-arrow-left"
                 @click="activateCallback('3')" />
-              <Button label="Next" icon="pi pi-arrow-right" iconPos="right"
-                @click="activateCallback('5')" />
-            </div>
-          </StepPanel>
-          <StepPanel v-slot="{ activateCallback }" value="5">
-            <div class="flex flex-col w-full gap-4">
-            </div>
-            <div class="flex pt-6 justify-between">
-              <Button label="Back" severity="secondary" icon="pi pi-arrow-left"
-                @click="activateCallback('4')" />
-              <Button label="Next" icon="pi pi-arrow-right" iconPos="right"
-                @click="activateCallback('6')" />
-            </div>
-          </StepPanel>
-          <StepPanel v-slot="{ activateCallback }" value="6">
-            <div class="flex flex-col w-full gap-4">
-              <!-- Denominacion del Programa de Maestria -->
-            </div>
-            <div class="pt-6">
-              <Button label="Back" severity="secondary" icon="pi pi-arrow-left"
-                @click="activateCallback('5')" />
             </div>
           </StepPanel>
         </StepPanels>

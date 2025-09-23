@@ -1,5 +1,6 @@
 import { Expose } from 'class-transformer';
 import type { OperatingPlanState, OperatingPlanUpdateState } from '../enums/operatingPlan';
+import type { Program } from './Program';
 
 export class OperatingPlan {
   @Expose()
@@ -18,6 +19,8 @@ export class OperatingPlan {
   public readonly created_at?: Date;
   @Expose()
   public readonly updated_at?: Date;
+  @Expose()
+  public readonly program?: Program;
   constructor(partial: Partial<OperatingPlan>) {
     Object.assign(this, partial);
   }

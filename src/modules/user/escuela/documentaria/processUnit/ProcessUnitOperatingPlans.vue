@@ -1,5 +1,5 @@
 <script setup lang="ts">
-//import { ProductService } from '@demo/service/ProductService';
+import { useOperatingPlanService } from '@/core/services/operatingPlan-service';
 import { FilterMatchMode } from '@primevue/core/api';
 import { useToast } from 'primevue/usetoast';
 import { onMounted, ref } from 'vue';
@@ -8,15 +8,39 @@ import { useForm } from 'vee-validate';
 import { toTypedSchema } from '@vee-validate/yup'
 import * as yup from 'yup';
 import * as _ from 'lodash';
-import type { Program } from '@/core/models/Program';
-import { GradeType, ProgramState, ProgramType } from '@/core/enums/program';
-import { useProgramService } from '@/core/services/program-service';
 import { useRoute, useRouter } from 'vue-router';
+import type { FileUploadBeforeSendEvent, FileUploadUploadEvent } from "primevue";
+import { useSessionStore } from '@/core/store/session';
+import type { OperatingPlan } from '@/core/models/OperatingPlan';
 
-const programService = useProgramService();
-const route = useRoute();
+const sessionStore = useSessionStore();
+const token = sessionStore.token;
+const operatingPlanService = useOperatingPlanService();
 const router = useRouter();
+const route = useRoute();
+const toast = useToast();
+const dt = ref();
+const items = ref<OperatingPlan[]>();
+const itemDialog = ref(false);
+const importProductDialog = ref(false);
+const deleteProductDialog = ref(false);
+const deleteProductsDialog = ref(false);
+const item = ref<Partial<OperatingPlan>>({});
+const selectedProducts = ref([]);
+const submitted = ref(false);
+const filters = ref({
+  global: { value: null, matchMode: FilterMatchMode.CONTAINS }
+});
 
+const { processUnitId } = route.params;
+
+// Init
+onMounted(async() => {
+  await operatingPlanService.getOperatingPlansByProcessUnitId(processUnitId as unknown as number);
+  items.value = operatingPlanService.operatingPlans;
+});
+
+// Form OperatingPlan
 const {
   setValues,
   handleSubmit,
@@ -24,234 +48,229 @@ const {
   defineField,
   resetForm,
   errors,
-} = useForm<Program>({
+} = useForm<OperatingPlan>({
   initialValues: {
-    code: '',
-    plan_year: '2025',
     name: '',
-    grade_name: '',
-    grade_type: GradeType.MAESTRIA,
-    type: ProgramType.PRESENCIAL,
   },
   validationSchema: toTypedSchema(
     yup.object({
       id: yup.number().optional(),
-      plan_year: yup.string().required('El Campo es requerido'),
       name: yup.string().required('El Campo es requerido'),
-      grade_name: yup.string().optional(),
-      grade_type: yup.string().oneOf(Object.values(GradeType)).required('El Campo es requerido'),
-      type: yup.string().oneOf(Object.values(ProgramType)).required('El Campo es requerido'),
     }),
   )
-});
-const [code, codeProps] = defineField('code', {
-  validateOnModelUpdate: false,
-});
-const [planYear, planYearProps] = defineField('plan_year', {
-  validateOnModelUpdate: false,
 });
 const [name, nameProps] = defineField('name', {
   validateOnModelUpdate: false,
 });
-const [gradeName, gradeNameProps] = defineField('grade_name', {
-  validateOnModelUpdate: false,
-});
-const [gradeType, gradeTypeProps] = defineField('grade_type', {
-  validateOnModelUpdate: false,
-});
-const [type, typeProps] = defineField('type', {
-  validateOnModelUpdate: false,
-});
 
+// NewOrUpdate-view
+function openNew() {
+  item.value = {};
+  submitted.value = false;
+  itemDialog.value = true;
+}
+function editProduct(itemSelected: OperatingPlan) {
+  setValues({
+    id: itemSelected.id,
+    name: itemSelected.name,
+  });
+  itemDialog.value = true;
+}
+
+// NewOrUpdate-function
 const onSubmit = handleSubmit.withControlled(async values => {
   const {id, ...newValues} = values;
-  console.log(values);
   if(!id) {
-    //await programService.addProgram(newValues);
+    await operatingPlanService.addOperatingPlan(newValues);
   }
   else {
-    //await programService.updateProgram(id, newValues);
+    await operatingPlanService.updateOperatingPlan(id, newValues);
   }
-  //resetForm();
-  //productDialog.value = false;
+  resetForm();
+  itemDialog.value = false;
 })
 
-onMounted(async() => {
-  const {unitId} = route.params;
-  await programService.getProgramsByUnitId(unitId as unknown as number);
-  products.value = programService.programs;
-});
 
-const toast = useToast();
-const dt = ref();
-const products = ref();
-const productDialog = ref(false);
-const deleteProductDialog = ref(false);
-const deleteProductsDialog = ref(false);
-const product = ref({});
-const selectedProducts = ref([]);
-const filters = ref({
-  global: { value: null, matchMode: FilterMatchMode.CONTAINS }
-});
-const submitted = ref(false);
-
-function openNew() {
-  product.value = {};
-  submitted.value = false;
-  productDialog.value = true;
-}
-
+// NewOrUpdateHide-view
 function hideDialog() {
   resetForm();
-  productDialog.value = false;
+  itemDialog.value = false;
   submitted.value = false;
 }
 
-function editProduct(prod) {
-  setValues({
-    id: prod.id,
-    name: prod.name,
-  });
-  productDialog.value = true;
+// FileUpload
+function beforeSend(event: FileUploadBeforeSendEvent) {
+  event.xhr.setRequestHeader('Authorization', `Bearer ${token}`);
+  event.xhr.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
 }
 
-function confirmDeleteProduct(prod) {
-  product.value = prod;
+const upload = (event: FileUploadUploadEvent) => {
+  console.log('event', event);
+  toast.add({ severity: 'info', summary: 'Success', detail: 'File Uploaded', life: 3000 });
+};
+
+const importFileUploadRef = ref();
+async function importProduct() {
+  importProductDialog.value = true;
+}
+
+async function hideImportProduct() {
+  if (importFileUploadRef.value) {
+    importFileUploadRef.value.clear(); // Método interno de PrimeVue
+  }
+  importProductDialog.value = false;
+}
+
+// DeleteOne
+function confirmDeleteProduct(itemSelected: OperatingPlan) {
+  item.value = itemSelected;
   deleteProductDialog.value = true;
 }
-
 async function deleteProduct() {
-  await programService.deleteProgram(product.value.id)
+  await operatingPlanService.deleteOperatingPlan(item.value.id!)
   deleteProductDialog.value = false;
-  product.value = {};
+  item.value = {};
   toast.add({ severity: 'success', summary: 'Successful', detail: 'Product Deleted', life: 3000 });
 }
 
-function exportCSV() {
-  dt.value.exportCSV();
-}
-
+// DeleteMultiple
 function confirmDeleteSelected() {
   deleteProductsDialog.value = true;
 }
-
 async function deleteSelectedProducts() {
   const ids: number[] = _.map(selectedProducts.value, 'id');
-  await programService.deleteMultipleProgram(ids);
+  await operatingPlanService.deleteMultipleOperatingPlan(ids);
   deleteProductsDialog.value = false;
   selectedProducts.value = [];
   toast.add({ severity: 'success', summary: 'Successful', detail: 'Products Deleted', life: 3000 });
 }
 
-</script>
+// Export
+function exportCSV() {
+  dt.value.exportCSV();
+}
 
+</script>
 <template>
   <div>
     <div class="card">
+      <!-- Buttons -->
+      <!--
       <Toolbar class="mb-6">
         <template #start>
           <Button label="New" icon="pi pi-plus" severity="secondary" class="mr-2" @click="openNew" />
+          <Button label="Import" icon="pi pi-download" severity="secondary" @click="importProduct()" />
           <Button label="Delete" icon="pi pi-trash" severity="secondary" @click="confirmDeleteSelected" :disabled="!selectedProducts || !selectedProducts.length" />
         </template>
-
         <template #end>
-          <Button label="Export" icon="pi pi-upload" severity="secondary" @click="exportCSV($event)" />
+          <Button label="Export" icon="pi pi-upload" severity="secondary" @click="exportCSV" />
         </template>
       </Toolbar>
-
+      -->
+      <!-- Table -->
       <DataTable
         ref="dt"
         v-model:selection="selectedProducts"
-        :value="products"
+        :value="items"
         dataKey="id"
         :paginator="true"
         :rows="10"
         :filters="filters"
         paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink CurrentPageReport RowsPerPageDropdown"
         :rowsPerPageOptions="[5, 10, 25]"
-        currentPageReportTemplate="Showing {first} to {last} of {totalRecords} products"
+        currentPageReportTemplate="Showing {first} to {last} of {totalRecords} items"
       >
         <template #header>
           <div class="flex flex-wrap gap-2 items-center justify-between">
-            <h4 class="m-0">Programas</h4>
+            <h4 class="m-0">Planes de Funcionamiento</h4>
+            <!-- Search -->
             <IconField>
               <InputIcon>
                 <i class="pi pi-search" />
               </InputIcon>
-              <InputText v-model="filters['global'].value" placeholder="Search..." />
+              <InputText v-model="filters['global'].value" placeholder="Buscar..." />
             </IconField>
           </div>
         </template>
-
-        <Column selectionMode="multiple" style="width: 3rem" :exportable="false"></Column>
-        <Column field="code" header="Codigo" sortable style="min-width: 4rem"></Column>
-        <Column field="plan_year" header="Anio" sortable style="min-width: 4rem"></Column>
-        <Column field="name" header="Nombre" sortable style="min-width: 16rem"></Column>
-        <Column field="type" header="Tipo" sortable style="min-width: 16rem"></Column>
-        <Column field="state" header="Estado" sortable style="min-width: 16rem"></Column>
-        <Column :exportable="false" style="min-width: 12rem">
+        <Column field="program" header="Programa" sortable
+          style="width: 12rem; min-width: 12rem; max-width: 24rem;"
+        >
           <template #body="slotProps">
-            <Button icon="pi pi-pencil" outlined rounded class="mr-2" @click="editProduct(slotProps.data)" />
-            <Button icon="pi pi-trash" outlined rounded class="mr-2" severity="danger"
-              @click="confirmDeleteProduct(slotProps.data)" />
+            {{!!slotProps.data.program?slotProps.data.program.name:'Programa no creado'}}
+          </template>
+        </Column>
+        <Column field="details" header="Detalles" sortable
+          style="min-width: 12rem;"
+        >
+        </Column>
+        <Column header="Anio" sortable
+          style="width: 5rem; min-width: 5rem; max-width: 5rem;"
+        >
+          <template #body="slotProps">
+            {{!!slotProps.data.program?slotProps.data.program.plan_year:''}}
+          </template>
+        </Column>
+        <Column header="Tipo" sortable
+          style="width: 7.5rem; min-width: 7.5rem; max-width: 7.5rem;"
+        >
+          <template #body="slotProps">
+            {{!!slotProps.data.program?slotProps.data.program.type:''}}
+          </template>
+        </Column>
+        <Column field="state" header="Estado" sortable
+          style="width: 8rem; min-width: 8rem; max-width: 8rem;"
+        >
+        </Column>
+        <Column :exportable="false" style="width: 4.5rem; min-width: 4.5rem; max-width: 4.5rem;"
+        >
+          <!-- TableOptions -->
+          <template #body="slotProps">
             <Button icon="pi pi-chevron-right" outlined rounded severity="info"
-              @click="()=>router.push({name: 'EscuelaDocProgramRedirect', params: { programId: slotProps.data.id}})" />
+              @click="()=>router.push({name: 'EscuelaDocOperatingPlanRedirect', params: { operatingPlanId: slotProps.data.id}})" />
           </template>
         </Column>
       </DataTable>
     </div>
-
-    <Dialog v-model:visible="productDialog" :style="{ width: '450px' }" header="Program Details" :modal="true">
+    <!-- CreateOrUpdate -->
+    <Dialog v-model:visible="itemDialog" :style="{ width: '450px' }" header="OperatingPlan Details" :modal="true">
       <div class="flex flex-col gap-6">
         <div>
-          <label for="code" class="block font-bold mb-3">Codigo</label>
-          <InputText id="code" v-model="code" v-bind="codeProps" required="true" autofocus
-            :invalid="!!errors.code" fluid />
-          <small  class="text-red-500">{{errors.code}}</small>
-        </div>
-        <div>
-          <label for="planYear" class="block font-bold mb-3">Codigo</label>
-          <InputText id="planYear" v-model="planYear" v-bind="planYearProps" required="true" autofocus
-            :invalid="!!errors.plan_year" fluid />
-          <small  class="text-red-500">{{errors.plan_year}}</small>
-        </div>
-        <div>
-          <label for="name" class="block font-bold mb-3">Nombre</label>
+          <label for="name" class="block font-bold mb-3">Name</label>
           <InputText id="name" v-model="name" v-bind="nameProps" required="true" autofocus
             :invalid="!!errors.name" fluid />
           <small  class="text-red-500">{{errors.name}}</small>
         </div>
-        <div>
-          <label for="gradeName" class="block font-bold mb-3">Nombre del Grado</label>
-          <InputText id="gradeName" v-model="gradeName" v-bind="gradeNameProps" required="true" autofocus
-            :invalid="!!errors.grade_name" fluid />
-          <small  class="text-red-500">{{errors.grade_name}}</small>
-        </div>
-        <div>
-          <label for="gradeType" class="block font-bold mb-3">Tipo de Grado</label>
-          <InputText id="gradeType" v-model="gradeType" v-bind="gradeTypeProps" required="true" autofocus
-            :invalid="!!errors.grade_type" fluid />
-          <small  class="text-red-500">{{errors.grade_type}}</small>
-        </div>
-        <div>
-          <label for="type" class="block font-bold mb-3">Tipo de Programa</label>
-          <InputText id="type" v-model="type" v-bind="typeProps" required="true" autofocus
-            :invalid="!!errors.type" fluid />
-          <small  class="text-red-500">{{errors.type}}</small>
-        </div>
       </div>
-
       <template #footer>
         <Button label="Cancel" icon="pi pi-times" text @click="hideDialog" />
         <Button label="Save" :disabled="isSubmitting" icon="pi pi-check" @click="onSubmit()" />
       </template>
     </Dialog>
-
+    <!-- ImportDialog -->
+    <Dialog v-model:visible="importProductDialog" :style="{ width: '450px' }" header="OperatingPlan Details" :modal="true">
+      <div class="flex flex-col gap-6">
+        <div>
+          <label for="name" class="block font-bold mb-3">Documento Excel (XSLX)</label>
+          <FileUpload ref="imporFileUploadRef" name="file"
+            url="http://localhost:8000/api/operatingPlan/import"
+            @before-send="beforeSend" @upload="upload"
+            :multiple="false" accept=".xlsx, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" :maxFileSize="1000000">
+            <template #empty>
+              <span>Drag and drop files to here to upload.</span>
+            </template>
+          </FileUpload>
+        </div>
+      </div>
+      <template #footer>
+        <Button label="Cancel" icon="pi pi-times" text @click="hideImportProduct" />
+      </template>
+    </Dialog>
+    <!-- DeleteOneDialog -->
     <Dialog v-model:visible="deleteProductDialog" :style="{ width: '450px' }" header="Confirm" :modal="true">
       <div class="flex items-center gap-4">
         <i class="pi pi-exclamation-triangle !text-3xl" />
-        <span v-if="product"
-        >Are you sure you want to delete <b>{{ product.name }}</b
+        <span v-if="item"
+        >Are you sure you want to delete <b>{{ item.name }}</b
           >?</span
         >
       </div>
@@ -260,11 +279,11 @@ async function deleteSelectedProducts() {
         <Button label="Yes" icon="pi pi-check" @click="deleteProduct" />
       </template>
     </Dialog>
-
+    <!-- DeleteMultipleDialog -->
     <Dialog v-model:visible="deleteProductsDialog" :style="{ width: '450px' }" header="Confirm" :modal="true">
       <div class="flex items-center gap-4">
         <i class="pi pi-exclamation-triangle !text-3xl" />
-        <span v-if="product">Are you sure you want to delete the selected products?</span>
+        <span v-if="item">Are you sure you want to delete the selected items?</span>
       </div>
       <template #footer>
         <Button label="No" icon="pi pi-times" text @click="deleteProductsDialog = false" />

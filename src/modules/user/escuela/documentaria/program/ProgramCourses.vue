@@ -91,7 +91,11 @@ function openNew() {
 function editProduct(itemSelected: Course) {
   setValues({
     id: itemSelected.id,
+    code: itemSelected.code,
     name: itemSelected.name,
+    credits: itemSelected.credits,
+    total_hours: itemSelected.total_hours,
+    semester: itemSelected.semester,
   });
   itemDialog.value = true;
 }
@@ -183,12 +187,9 @@ function exportCSV() {
       <!-- Buttons -->
       <Toolbar class="mb-6">
         <template #start>
-          <Button label="New" icon="pi pi-plus" severity="secondary" class="mr-2" @click="openNew" />
-          <Button label="Import" icon="pi pi-download" severity="secondary" @click="importProduct()" />
-          <Button label="Delete" icon="pi pi-trash" severity="secondary" @click="confirmDeleteSelected" :disabled="!selectedProducts || !selectedProducts.length" />
         </template>
         <template #end>
-          <Button label="Export" icon="pi pi-upload" severity="secondary" @click="exportCSV" />
+          <Button label="Exportar" icon="pi pi-upload" severity="secondary" @click="exportCSV" />
         </template>
       </Toolbar>
       <!-- Table -->
@@ -202,37 +203,39 @@ function exportCSV() {
         :filters="filters"
         paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink CurrentPageReport RowsPerPageDropdown"
         :rowsPerPageOptions="[5, 10, 25]"
-        currentPageReportTemplate="Showing {first} to {last} of {totalRecords} items"
+        currentPageReportTemplate="Mostrando del {first} al {last} de {totalRecords} cursos"
       >
         <template #header>
           <div class="flex flex-wrap gap-2 items-center justify-between">
-            <h4 class="m-0">Manage Products</h4>
+            <h4 class="m-0">Cursos</h4>
             <!-- Search -->
             <IconField>
               <InputIcon>
                 <i class="pi pi-search" />
               </InputIcon>
-              <InputText v-model="filters['global'].value" placeholder="Search..." />
+              <InputText v-model="filters['global'].value" placeholder="Buscar..." />
             </IconField>
           </div>
         </template>
-        <Column selectionMode="multiple" style="width: 3rem" :exportable="false"></Column>
-        <Column field="code" header="Codigo" sortable style="min-width: 4rem"></Column>
-        <Column field="name" header="Nombre" sortable style="min-width: 16rem"></Column>
-        <Column field="credits" header="Creditos" sortable style="min-width: 16rem"></Column>
-        <Column field="total_hours" header="Horas" sortable style="min-width: 16rem"></Column>
-        <Column field="semester" header="Semestre" sortable style="min-width: 16rem"></Column>
-        <Column :exportable="false" style="min-width: 12rem">
-          <template #body="slotProps">
-            <Button icon="pi pi-pencil" outlined rounded class="mr-2" @click="editProduct(slotProps.data)" />
-            <Button icon="pi pi-trash" outlined rounded class="mr-2" severity="danger"
-              @click="confirmDeleteProduct(slotProps.data)" />
-          </template>
-        </Column>
+        <Column field="code" header="Codigo" sortable
+          style="width: 7rem; min-width: 7rem; max-width: 7rem;"
+        ></Column>
+        <Column field="name" header="Curso" sortable
+          style="min-width: 12rem;"
+        ></Column>
+        <Column field="credits" header="Creditos" sortable
+          style="width: 7.5rem; min-width: 7.5rem; max-width: 7.5rem;"
+        ></Column>
+        <Column field="total_hours" header="Horas" sortable
+          style="width: 6rem; min-width: 6rem; max-width: 6rem;"
+        ></Column>
+        <Column field="semester" header="Semestre" sortable
+          style="width: 8rem; min-width: 8rem; max-width: 8rem;"
+        ></Column>
       </DataTable>
     </div>
     <!-- CreateOrUpdate -->
-    <Dialog v-model:visible="itemDialog" :style="{ width: '450px' }" header="Course Details" :modal="true">
+    <Dialog v-model:visible="itemDialog" :style="{ width: '450px' }" header="Curso" :modal="true">
       <div class="flex flex-col gap-6">
         <div>
           <label for="code" class="block font-bold mb-3">Codigo</label>
@@ -269,8 +272,8 @@ function exportCSV() {
         </div>
       </div>
       <template #footer>
-        <Button label="Cancel" icon="pi pi-times" text @click="hideDialog" />
-        <Button label="Save" :disabled="isSubmitting" icon="pi pi-check" @click="onSubmit()" />
+        <Button label="Cancelar" icon="pi pi-times" text @click="hideDialog" />
+        <Button label="Guardar" :disabled="isSubmitting" icon="pi pi-check" @click="onSubmit()" />
       </template>
     </Dialog>
     <!-- ImportDialog -->

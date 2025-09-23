@@ -44,6 +44,6 @@ watch(
   <template v-for="(item, index) in modelValue" :key="index">
     <InputText type="text" v-model="item.anio" />
     <InputText type="text" v-model="item.semestre" />
-    <InputNumber fluid v-model="item.monto" />
+    <InputNumber fluid :minFractionDigits="2" :maxFractionDigits="2" v-model="item.monto" />
   </template>
 </template>

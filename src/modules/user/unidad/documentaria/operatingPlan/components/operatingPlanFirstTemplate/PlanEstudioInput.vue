@@ -16,13 +16,18 @@ const model = defineModel<PlanEstudio>();
 </script>
 <template>
   <div class="flex flex-row gap-1">
-    <InputText type="text" v-model="model!.codigo" />
-    <InputText type="text" v-model="model!.asignatura_nombre" />
-    <InputText type="text" v-model="model!.asignatura_nombre" />
-    <InputText type="text" v-model="model!.asignatura_tipo" />
-    <InputNumber v-model="model!.creditos" fluid />
-    <InputNumber v-model="model!.total_hrs" fluid />
-    <InputNumber v-model="model!.presencial_hrs" fluid />
-    <InputNumber v-model="model!.virtual_hrs" fluid />
+    <InputText type="text" v-model="model!.codigo" class="w-24 min-w-24 max-w-24" />
+    <InputText type="text" v-model="model!.asignatura_nombre" class="w-32 min-w-32 max-w-32" />
+    <Chips
+      v-model="model!.prerequisitos"
+      id="emails"
+      separator="," :addOnBlur="true" :allowDuplicate="false"
+      class="w-32 min-w-32 max-w-32"
+    />
+    <InputText type="text" v-model="model!.asignatura_tipo" class="w-32 min-w-32 max-w-32" />
+    <InputNumber v-model="model!.creditos" fluid class="w-16 min-w-16 max-w-16" />
+    <InputNumber v-model="model!.total_hrs" fluid class="w-16 min-w-16 max-w-16" />
+    <InputNumber v-model="model!.presencial_hrs" fluid class="w-24 min-w-24 max-w-24" />
+    <InputNumber v-model="model!.virtual_hrs" fluid class="w-24 min-w-24 max-w-24" />
   </div>
 </template>

@@ -1,15 +1,14 @@
 <script setup lang="ts">
 import { useUserService } from '@/core/services/user-service';
-//import { ProductService } from '@demo/service/ProductService';
 import { FilterMatchMode } from '@primevue/core/api';
 import { useToast } from 'primevue/usetoast';
 import { onMounted, ref } from 'vue';
-import { useDateFormat } from '@vueuse/core';
 import { useForm } from 'vee-validate';
 import { toTypedSchema } from '@vee-validate/yup'
 import * as yup from 'yup';
 import * as _ from 'lodash';
 import { Role } from '@/core/enums/role';
+import { User } from '@/core/models/User';
 
 const userService = useUserService();
 
@@ -20,7 +19,7 @@ const {
   defineField,
   resetForm,
   errors,
-} = useForm({
+} = useForm<User>({
   initialValues: {
     name: '',
     email: '',
@@ -66,7 +65,7 @@ const products = ref();
 const productDialog = ref(false);
 const deleteProductDialog = ref(false);
 const deleteProductsDialog = ref(false);
-const product = ref({});
+const product = ref<Partial<User>>({});
 const selectedProducts = ref([]);
 const filters = ref({
   global: { value: null, matchMode: FilterMatchMode.CONTAINS }
@@ -89,7 +88,7 @@ function editProduct(prod) {
   setValues({
     id: prod.id,
     name: prod.name,
-    name: prod.email,
+    email: prod.email,
   });
   productDialog.value = true;
 }
@@ -110,18 +109,6 @@ function exportCSV() {
   dt.value.exportCSV();
 }
 
-function confirmDeleteSelected() {
-  deleteProductsDialog.value = true;
-}
-
-async function deleteSelectedProducts() {
-  const ids: number[] = _.map(selectedProducts.value, 'id');
-  await userService.deleteMultipleUser(ids);
-  deleteProductsDialog.value = false;
-  selectedProducts.value = [];
-  toast.add({ severity: 'success', summary: 'Successful', detail: 'Products Deleted', life: 3000 });
-}
-
 </script>
 
 <template>
@@ -129,12 +116,14 @@ async function deleteSelectedProducts() {
     <div class="card">
       <Toolbar class="mb-6">
         <template #start>
-          <Button label="New" icon="pi pi-plus" severity="secondary" class="mr-2" @click="openNew" />
+          <Button label="Nuevo" icon="pi pi-plus" severity="secondary" class="mr-2" @click="openNew" />
+          <!--
           <Button label="Delete" icon="pi pi-trash" severity="secondary" @click="confirmDeleteSelected" :disabled="!selectedProducts || !selectedProducts.length" />
+          -->
         </template>
 
         <template #end>
-          <Button label="Export" icon="pi pi-upload" severity="secondary" @click="exportCSV($event)" />
+          <Button label="Exportar" icon="pi pi-upload" severity="secondary" @click="exportCSV($event)" />
         </template>
       </Toolbar>
 
@@ -148,11 +137,11 @@ async function deleteSelectedProducts() {
         :filters="filters"
         paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink CurrentPageReport RowsPerPageDropdown"
         :rowsPerPageOptions="[5, 10, 25]"
-        currentPageReportTemplate="Showing {first} to {last} of {totalRecords} products"
+        currentPageReportTemplate="Mostrando del {first} al {last} de {totalRecords} usuarios"
       >
         <template #header>
           <div class="flex flex-wrap gap-2 items-center justify-between">
-            <h4 class="m-0">Manage Products</h4>
+            <h4 class="m-0">Usuarios</h4>
             <IconField>
               <InputIcon>
                 <i class="pi pi-search" />
@@ -162,11 +151,10 @@ async function deleteSelectedProducts() {
           </div>
         </template>
 
-        <Column selectionMode="multiple" style="width: 3rem" :exportable="false"></Column>
-        <Column field="name" header="Name" sortable style="min-width: 16rem"></Column>
-        <Column field="email" header="Correo Electronico" sortable style="min-width: 16rem"></Column>
-        <Column field="role" header="Rol" sortable style="min-width: 16rem"></Column>
-        <Column :exportable="false" style="min-width: 12rem">
+        <Column field="name" header="Nombre" sortable style="width: 26rem; min-width: 18rem; max-width: 26rem;"></Column>
+        <Column field="email" header="Correo Electronico" sortable style="width: 16rem; min-width: 16rem; max-width: 16rem;"></Column>
+        <Column field="role" header="Rol" sortable style="width: 10rem; max-width: 10rem; min-width: 10rem;"></Column>
+        <Column :exportable="false" style="width: 7.5rem; min-width: 3rem; max-width: 7.5rem;">
           <template #body="slotProps">
             <Button icon="pi pi-pencil" outlined rounded class="mr-2" @click="editProduct(slotProps.data)" />
             <Button icon="pi pi-trash" outlined rounded severity="danger"
@@ -207,17 +195,6 @@ async function deleteSelectedProducts() {
       <template #footer>
         <Button label="No" icon="pi pi-times" text @click="deleteProductDialog = false" />
         <Button label="Yes" icon="pi pi-check" @click="deleteProduct" />
-      </template>
-    </Dialog>
-
-    <Dialog v-model:visible="deleteProductsDialog" :style="{ width: '450px' }" header="Confirm" :modal="true">
-      <div class="flex items-center gap-4">
-        <i class="pi pi-exclamation-triangle !text-3xl" />
-        <span v-if="product">Are you sure you want to delete the selected products?</span>
-      </div>
-      <template #footer>
-        <Button label="No" icon="pi pi-times" text @click="deleteProductsDialog = false" />
-        <Button label="Yes" icon="pi pi-check" text @click="deleteSelectedProducts" />
       </template>
     </Dialog>
   </div>

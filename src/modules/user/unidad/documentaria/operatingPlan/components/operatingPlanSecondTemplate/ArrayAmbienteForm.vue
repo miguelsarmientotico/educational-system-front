@@ -44,8 +44,9 @@ const removeItem = (index: number) => {
   <div class="flex flex-row justify-start items-center gap-4 mt-2">
     <Button label="Agregar" icon="pi pi-plus" iconPos="right" @click="addItem"/>
   </div>
+  <div class="flex flex-col overflow-x-auto">
   <div class="flex flex-row gap-1 mt-2">
-    <InputText type="text" value="Codigo" disabled />
+    <InputText type="text" value="Codigo" disabled class="w-32 min-w-32 max-w-32" />
     <InputText type="text" value="Programa" disabled />
     <InputText type="text" value="Facultad" disabled />
     <InputText type="text" value="Local" disabled />
@@ -64,5 +65,6 @@ const removeItem = (index: number) => {
         @click="removeItem(index)"
       />
     </div>
+  </div>
   </div>
 </template>

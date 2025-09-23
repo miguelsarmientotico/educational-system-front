@@ -36,7 +36,7 @@ function exportCSV() {
         <template #start>
         </template>
         <template #end>
-          <Button label="Export" icon="pi pi-upload" severity="secondary" @click="exportCSV" />
+          <Button label="Exportar" icon="pi pi-upload" severity="secondary" @click="exportCSV" />
         </template>
       </Toolbar>
       <!-- Table -->
@@ -53,29 +53,39 @@ function exportCSV() {
       >
         <template #header>
           <div class="flex flex-wrap gap-2 items-center justify-between">
-            <h4 class="m-0">Manage Products</h4>
+            <h4 class="m-0">Procesos</h4>
             <!-- Search -->
             <IconField>
               <InputIcon>
                 <i class="pi pi-search" />
               </InputIcon>
-              <InputText v-model="filters['global'].value" placeholder="Search..." />
+              <InputText v-model="filters['global'].value" placeholder="Buscar..." />
             </IconField>
           </div>
         </template>
-        <Column field="phase" header="Fase" sortable style="min-width: 16rem"></Column>
-        <Column field="year" header="Anio" sortable style="min-width: 16rem"></Column>
-        <Column field="opening_date" header="Apertura" sortable style="min-width: 16rem">
+        <Column field="phase" header="Fase" sortable
+          style="min-width: 12rem"
+        ></Column>
+        <Column field="year" header="Anio" sortable
+          style="width: 5.5rem; min-width: 5.5rem; max-width: 5.5rem;"
+        ></Column>
+        <Column field="opening_date" header="Apertura" sortable
+          style="width: 7.5rem; min-width: 7.5rem; max-width: 7.5rem;"
+        >
           <template #body="slotProps">
             {{useDateFormat(slotProps.data.opening_date, 'DD-MM-YYYY')}}
           </template>
         </Column>
-        <Column field="closing_date" header="Cierre" sortable style="min-width: 16rem">
+        <Column field="closing_date" header="Cierre" sortable
+          style="width: 7.5rem; min-width: 7.5rem; max-width: 7.5rem;"
+        >
           <template #body="slotProps">
             {{useDateFormat(slotProps.data.closing_date, 'DD-MM-YYYY')}}
           </template>
         </Column>
-        <Column :exportable="false" style="min-width: 12rem">
+        <Column :exportable="false"
+          style="width: 4.5rem; min-width: 4.5rem; max-width: 4.5rem;"
+        >
           <!-- TableOptions -->
           <template #body="slotProps">
             <Button icon="pi pi-chevron-right" outlined rounded severity="info"

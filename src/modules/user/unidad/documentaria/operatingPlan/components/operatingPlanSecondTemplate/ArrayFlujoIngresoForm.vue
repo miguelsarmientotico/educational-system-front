@@ -98,8 +98,8 @@ const options = ref([
         <InputText type="text" value="Cantidad" disabled />
         <InputText type="text" value="Monto Personal" disabled />
         <InputText type="text" v-model="item.concepto" />
-        <InputNumber fluid v-model="item.cantidad" />
-        <InputNumber fluid v-model="item.monto_personal" />
+        <InputNumber fluid :minFractionDigits="2" :maxFractionDigits="2" v-model="item.cantidad" />
+        <InputNumber fluid :minFractionDigits="2" :maxFractionDigits="2" v-model="item.monto_personal" />
         <InputText type="text" value="Anio" disabled />
         <InputText type="text" value="Semestre" disabled />
         <InputText type="text" value="Monto" disabled />
@@ -122,15 +122,14 @@ const options = ref([
   display: grid;
   grid-template-rows: 1fr 1fr 1fr;
   grid-auto-flow: column;
-  background-color: blue;
 }
 
 .container-table.four-column {
-  grid-template-columns: 132px minmax(240px, 1fr) 120px repeat(4, 120px) auto;
+  grid-template-columns: 132px minmax(120px, 1fr) 120px repeat(4, 64px) auto;
 }
 
 .container-table.six-column {
-  grid-template-columns: 132px minmax(240px, 1fr) 120px repeat(6, 120px) auto;
+  grid-template-columns: 132px minmax(120px, 1fr) 120px repeat(6, 64px) auto;
 }
 
 .container-table__button-remove {

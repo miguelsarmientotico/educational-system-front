@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import AsignaturaWithCompetencias from './AsignaturaWithCompetenciasInput.vue';
+import AsignaturaWithCompetenciasInput from './AsignaturaWithCompetenciasInput.vue';
 
 interface AsignaturaWithCompetencias {
   semestre: string;
@@ -43,8 +43,9 @@ const removeItem = (index: number) => {
     <Button label="Agregar" icon="pi pi-plus" iconPos="right" @click="addItem"/>
   </div>
   <div class="flex flex-row gap-1 mt-2">
-    <InputText type="text" value="Codigo" disabled />
-    <InputText type="text" value="Descripcion" disabled />
+    <InputText type="text" value="Semestre" disabled class="w-24 min-w-24 max-w-24" />
+    <InputText type="text" value="Asignatura" disabled class="w-92 min-w-92 max-w-92" />
+    <InputText type="text" value="Competencias" disabled class="w-92 min-w-92 max-w-92" />
   </div>
   <div v-for="(item, index) in modelValue" :key="index">
     <div class="flex flex-row items-center gap-2 mt-2">

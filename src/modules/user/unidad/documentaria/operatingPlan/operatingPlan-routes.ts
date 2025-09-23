@@ -8,8 +8,16 @@ const OperatingPlanRoutes:Array<RouteRecordRaw> = [
     meta: {
       routeParentHistory: [
         {
-          name: 'Iniciow',
-          url: 'programs',
+          label: 'Inicio',
+          name: 'UnidadDocMainRedirect',
+        },
+        {
+          label: 'Procesos',
+          name: 'UnidadDocMainProcesses',
+        },
+        {
+          label: 'Planes de Funcionamiento',
+          name: 'UnidadDocProcessOperatingPlans',
         }
       ]
     },
@@ -22,17 +30,38 @@ const OperatingPlanRoutes:Array<RouteRecordRaw> = [
       {
         path: 'courses',
         name: 'UnidadDocOperatingPlanCourses',
-        component: () => import ('./ProcessOperatingPlans.vue'),
+        component: () => import ('./OperatingPlanOPCourses.vue'),
+        meta: {
+          routeChildrenHistory: [
+            {
+              label: 'Cursos',
+            }
+          ]
+        }
       },
       {
         path: 'plan-funcionamiento',
         name: 'UnidadDocOperatingPlanPlanFuncionamiento',
         component: () => import ('./OperatingPlanOPFirstTemplate.vue'),
+        meta: {
+          routeChildrenHistory: [
+            {
+              label: 'Plan de Funcionamiento',
+            }
+          ]
+        }
       },
       {
         path: 'proceso-admision',
         name: 'UnidadDocOperatingPlanProcesoAdmision',
         component: () => import ('./OperatingPlanOPSecondTemplate.vue'),
+        meta: {
+          routeChildrenHistory: [
+            {
+              label: 'Proceso de Admision',
+            }
+          ]
+        }
       },
     ]
   }

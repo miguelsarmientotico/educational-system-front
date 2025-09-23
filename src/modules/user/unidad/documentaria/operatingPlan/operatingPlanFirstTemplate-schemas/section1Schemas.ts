@@ -1,6 +1,5 @@
 import * as yup from 'yup';
 import {
-  organigramaSchema,
   fodaSchema,
   beneficiosSchema
 } from './baseSchemas';
@@ -12,7 +11,7 @@ export const section1Schema = yup.object({
   section_1_1_text: yup.string().optional(),
 
   // Section 1.2
-  section_1_2_diagram: organigramaSchema,
+  section_1_2_path: yup.string().optional(),
   section_1_2_text: yup.string().optional(),
 
   // Section 1.3

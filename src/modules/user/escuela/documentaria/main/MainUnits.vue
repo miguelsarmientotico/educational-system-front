@@ -154,12 +154,12 @@ function exportCSV() {
       <!-- Buttons -->
       <Toolbar class="mb-6">
         <template #start>
-          <Button label="New" icon="pi pi-plus" severity="secondary" class="mr-2" @click="openNew" />
-          <Button label="Import" icon="pi pi-download" severity="secondary" @click="importProduct()" />
-          <Button label="Delete" icon="pi pi-trash" severity="secondary" @click="confirmDeleteSelected" :disabled="!selectedProducts || !selectedProducts.length" />
+          <Button label="Nuevo" icon="pi pi-plus" severity="secondary" class="mr-2" @click="openNew" />
+          <Button label="Importar" icon="pi pi-download" severity="secondary" class="mr-2" @click="importProduct()" />
+          <Button label="Eliminar" icon="pi pi-trash" severity="secondary" @click="confirmDeleteSelected" :disabled="!selectedProducts || !selectedProducts.length" />
         </template>
         <template #end>
-          <Button label="Export" icon="pi pi-upload" severity="secondary" @click="exportCSV" />
+          <Button label="Exportar" icon="pi pi-upload" severity="secondary" @click="exportCSV" />
         </template>
       </Toolbar>
       <!-- Table -->
@@ -173,36 +173,30 @@ function exportCSV() {
         :filters="filters"
         paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink CurrentPageReport RowsPerPageDropdown"
         :rowsPerPageOptions="[5, 10, 25]"
-        currentPageReportTemplate="Showing {first} to {last} of {totalRecords} items"
+        currentPageReportTemplate="Mostrando del {first} al {last} de {totalRecords} unidades"
       >
         <template #header>
           <div class="flex flex-wrap gap-2 items-center justify-between">
-            <h4 class="m-0">Manage Products</h4>
+            <h4 class="m-0">Unidades de Posgrado</h4>
             <!-- Search -->
             <IconField>
               <InputIcon>
                 <i class="pi pi-search" />
               </InputIcon>
-              <InputText v-model="filters['global'].value" placeholder="Search..." />
+              <InputText v-model="filters['global'].value" placeholder="Buscar..." />
             </IconField>
           </div>
         </template>
-        <Column selectionMode="multiple" style="width: 3rem" :exportable="false"></Column>
-        <Column field="name" header="Name" sortable style="min-width: 16rem"></Column>
-        <Column field="created_at" header="Creacion" sortable style="min-width: 16rem">
-          <template #body="slotProps">
-            {{useDateFormat(slotProps.data.createdAt, 'YYYY-MM-DD HH:mm:ss')}}
-          </template>
-        </Column>
-        <Column field="updated_at" header="Ultima Actualizacion" sortable style="min-width: 16rem">
-          <template #body="slotProps">
-            {{useDateFormat(slotProps.data.updatedAt, 'YYYY-MM-DD HH:mm:ss')}}
-          </template>
-        </Column>
-        <Column :exportable="false" style="min-width: 12rem">
+        <Column selectionMode="multiple" style="width: 3.5rem; min-width: 3.5rem; max-width:
+          3.5rem;" :exportable="false"></Column>
+        <Column field="name" header="Unidad" sortable style="min-width: 16rem;
+        "></Column>
+        <Column :exportable="false" style="width: 10.5rem; min-width: 10.5rem; max-width: 10.5rem;"
+        >
           <!-- TableOptions -->
           <template #body="slotProps">
-            <Button icon="pi pi-pencil" outlined rounded class="mr-2" severity="success" @click="editProduct(slotProps.data)" />
+            <Button icon="pi pi-pencil" outlined rounded class="mr-2" severity="success"
+              @click="editProduct(slotProps.data)" />
             <Button icon="pi pi-trash" outlined rounded class="mr-2" severity="danger"
               @click="confirmDeleteProduct(slotProps.data)" />
             <Button icon="pi pi-chevron-right" outlined rounded severity="info"
@@ -212,22 +206,23 @@ function exportCSV() {
       </DataTable>
     </div>
     <!-- CreateOrUpdate -->
-    <Dialog v-model:visible="itemDialog" :style="{ width: '450px' }" header="Unit Details" :modal="true">
+    <Dialog v-model:visible="itemDialog" :style="{ width: '450px' }" header="Unidad" :modal="true">
       <div class="flex flex-col gap-6">
         <div>
-          <label for="name" class="block font-bold mb-3">Name</label>
+          <label for="name" class="block font-bold mb-3">Nombre</label>
           <InputText id="name" v-model="name" v-bind="nameProps" required="true" autofocus
             :invalid="!!errors.name" fluid />
           <small  class="text-red-500">{{errors.name}}</small>
         </div>
       </div>
       <template #footer>
-        <Button label="Cancel" icon="pi pi-times" text @click="hideDialog" />
-        <Button label="Save" :disabled="isSubmitting" icon="pi pi-check" @click="onSubmit()" />
+        <Button label="Cancelar" icon="pi pi-times" text @click="hideDialog" />
+        <Button label="Guardar" :disabled="isSubmitting" icon="pi pi-check" @click="onSubmit()" />
       </template>
     </Dialog>
     <!-- ImportDialog -->
-    <Dialog v-model:visible="importProductDialog" :style="{ width: '450px' }" header="Unit Details" :modal="true">
+    <Dialog v-model:visible="importProductDialog" :style="{ width: '450px' }" header="Importar
+      Unidades" :modal="true">
       <div class="flex flex-col gap-6">
         <div>
           <label for="name" class="block font-bold mb-3">Documento Excel (XSLX)</label>
@@ -241,32 +236,32 @@ function exportCSV() {
         </div>
       </div>
       <template #footer>
-        <Button label="Cancel" icon="pi pi-times" text @click="hideImportProduct" />
+        <Button label="Cancelar" icon="pi pi-times" text @click="hideImportProduct" />
       </template>
     </Dialog>
     <!-- DeleteOneDialog -->
-    <Dialog v-model:visible="deleteProductDialog" :style="{ width: '450px' }" header="Confirm" :modal="true">
+    <Dialog v-model:visible="deleteProductDialog" :style="{ width: '450px' }" header="Confirmar" :modal="true">
       <div class="flex items-center gap-4">
         <i class="pi pi-exclamation-triangle !text-3xl" />
         <span v-if="item"
-        >Are you sure you want to delete <b>{{ item.name }}</b
+        >¿Estás seguro de que deseas eliminar <b>{{ item.name }}</b
           >?</span
         >
       </div>
       <template #footer>
         <Button label="No" icon="pi pi-times" text @click="deleteProductDialog = false" />
-        <Button label="Yes" icon="pi pi-check" @click="deleteProduct" />
+        <Button label="Si" icon="pi pi-check" @click="deleteProduct" />
       </template>
     </Dialog>
     <!-- DeleteMultipleDialog -->
-    <Dialog v-model:visible="deleteProductsDialog" :style="{ width: '450px' }" header="Confirm" :modal="true">
+    <Dialog v-model:visible="deleteProductsDialog" :style="{ width: '450px' }" header="Confirmar" :modal="true">
       <div class="flex items-center gap-4">
         <i class="pi pi-exclamation-triangle !text-3xl" />
-        <span v-if="item">Are you sure you want to delete the selected items?</span>
+        <span v-if="item">¿Está seguro de que desea eliminar las unidades seleccionados?</span>
       </div>
       <template #footer>
         <Button label="No" icon="pi pi-times" text @click="deleteProductsDialog = false" />
-        <Button label="Yes" icon="pi pi-check" text @click="deleteSelectedProducts" />
+        <Button label="Si" icon="pi pi-check" text @click="deleteSelectedProducts" />
       </template>
     </Dialog>
   </div>

@@ -8,10 +8,7 @@ export const initialOperatingPlanFirstTemplateValues: Partial<OperatingPlanFirst
   section_1_1_text: '',
 
   // Section 1.2
-  section_1_2_diagram: {
-    nivel1: '',
-    nivel2: []
-  },
+  section_1_2_path: '',
   section_1_2_text: '',
 
   // Section 1.3

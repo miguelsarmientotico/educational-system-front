@@ -8,8 +8,12 @@ const ProcessRoutes:Array<RouteRecordRaw> = [
     meta: {
       routeParentHistory: [
         {
-          name: 'Iniciow',
-          url: 'programs',
+          label: 'Inicio',
+          name: 'EscuelaDocMainRedirect',
+        },
+        {
+          label: 'Procesos',
+          name: 'EscuelaDocMainProcesses',
         }
       ]
     },
@@ -23,6 +27,13 @@ const ProcessRoutes:Array<RouteRecordRaw> = [
         path: 'units',
         name: 'EscuelaDocProcessUnits',
         component: () => import ('./ProcessUnits.vue'),
+        meta: {
+          routeChildrenHistory: [
+            {
+              label: 'Unidades',
+            }
+          ]
+        },
       },
     ]
   }

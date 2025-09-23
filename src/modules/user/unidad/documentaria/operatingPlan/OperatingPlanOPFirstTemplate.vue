@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, reactive, ref } from 'vue';
+import { onMounted, reactive, ref, type Ref } from 'vue';
 import * as _ from 'lodash';
 import { useRoute } from 'vue-router';
 import type { OperatingPlanFirstTemplate } from '@/core/models/OperatingPlanFirstTemplate';
@@ -11,6 +11,7 @@ import ProgramaForm from './components/operatingPlanFirstTemplate/ProgramaForm.v
 import ArrayFuncionamientoForm from './components/operatingPlanFirstTemplate/ArrayFuncionamientoForm.vue';
 import ObjetivosForm from './components/operatingPlanFirstTemplate/ObjetivosForm.vue';
 import ArrayCompetenciaForm from './components/operatingPlanFirstTemplate/ArrayCompetenciaForm.vue';
+import ArrayCompetenciaAsignaturaForm from './components/operatingPlanFirstTemplate/ArrayCompetenciaAsignaturaForm.vue';
 import ArrayEstudioForm from './components/operatingPlanFirstTemplate/ArrayEstudioForm.vue';
 import ProgramaGradoForm from './components/operatingPlanFirstTemplate/ProgramaGradoForm.vue';
 import ArrayPlanEstudioForm from './components/operatingPlanFirstTemplate/ArrayPlanEstudioForm.vue';
@@ -18,6 +19,9 @@ import ArrayEstrategiaForm from './components/operatingPlanFirstTemplate/ArrayEs
 import ArraySumillaForm from './components/operatingPlanFirstTemplate/ArraySumillaForm.vue';
 import ArrayInput from './components/operatingPlanFirstTemplate/ArrayInput.vue';
 import ArrayLineaInvestigacionWithDocenteForm from './components/operatingPlanFirstTemplate/ArrayLineaInvestigacionWithDocenteForm.vue';
+import { useToast, type FileUploadBeforeSendEvent, type FileUploadUploadEvent } from 'primevue';
+import { useSessionStore } from '@/core/store/session';
+import { useFetch } from '@vueuse/core';
 
 const {
   // Estado
@@ -36,24 +40,35 @@ const {
   createFieldWithAutoSave
 } = useOperatingPlanFirstTemplateForm();
 
+const toast = useToast();
+const sessionStore = useSessionStore();
+const token = sessionStore.token;
 const operatingPlanFirstTemplateService = useOperatingPlanFirstTemplateService();
 const route = useRoute();
 const formOperatingPlanFirstTemplate = ref<Partial<OperatingPlanFirstTemplate>>({});
 const {operatingPlanId} = route.params;
 
 // Init
+const load = ref(true);
+
 onMounted(async() => {
-  await loadOperatingPlanFirstTemplateData(operatingPlanId as unknown as number);
-  formOperatingPlanFirstTemplate.value = operatingPlanFirstTemplateService.operatingPlanFirstTemplate;
+  try{
+    await loadOperatingPlanFirstTemplateData(operatingPlanId as unknown as number);
+    formOperatingPlanFirstTemplate.value = operatingPlanFirstTemplateService.operatingPlanFirstTemplate;
+  }
+  catch (error) {
+    console.log(error);
+  }
+  finally {
+    load.value = false
+  }
 });
 
 const section_1_text = createFieldWithAutoSave('section_1_text',
   operatingPlanId as unknown as number);
 const section_1_1_text = createFieldWithAutoSave('section_1_1_text',
   operatingPlanId as unknown as number);
-const section_1_2_diagram_nivel1 = createFieldWithAutoSave('section_1_2_diagram.nivel1',
-operatingPlanId as unknown as number);
-const section_1_2_diagram_nivel2 = createFieldWithAutoSave('section_1_2_diagram.nivel2',
+const section_1_2_path = createFieldWithAutoSave('section_1_2_path',
 operatingPlanId as unknown as number);
 const section_1_2_text = createFieldWithAutoSave('section_1_2_text',
 operatingPlanId as unknown as number);
@@ -112,30 +127,138 @@ const section_3_linea_investigaciones = createFieldWithAutoSave('section_3_linea
 const section_3_linea_investigacion_with_docente = createFieldWithAutoSave('section_3_linea_investigacion_with_docente',
 operatingPlanId as unknown as number);
 
-/*
-const fortalezas = reactive<string[]>([]);
-const oportunidades = reactive([]);
-const debilidades = reactive([]);
-const amenazas = reactive([]);
+function beforeSend(event: FileUploadBeforeSendEvent) {
+  event.xhr.setRequestHeader('Authorization', `Bearer ${token}`);
+  event.xhr.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
+}
 
-const addFortaleza = () => {
-  fortalezas.push('');
-}
-const addOportunidad = () => {
-  oportunidades.push('');
-}
-const addDebilidad = () => {
-  debilidades.push('');
-}
-const addAmenaza = () => {
-  amenazas.push('');
-}
-*/
+const organigramaPath = ref<string | undefined>();
+const mallaCurricularPath = ref<string | undefined>();
 
+const uploadOrganigrama = (event: FileUploadUploadEvent) => {
+  const response = JSON.parse(event.xhr.response);
+  organigramaPath.value = response.code;
+  toast.add({ severity: 'info', summary: 'Success', detail: 'File Uploaded', life: 3000 });
+};
+
+const uploadMallaCurricular = (event: FileUploadUploadEvent) => {
+  const response = JSON.parse(event.xhr.response);
+  mallaCurricularPath.value = response.code;
+  toast.add({ severity: 'info', summary: 'Success', detail: 'File Uploaded', life: 3000 });
+};
+
+const upload = (event: FileUploadUploadEvent, field: any) => {
+  console.log(field);
+  const response = JSON.parse(event.xhr.response);
+  field.value = response.code;
+  toast.add({ severity: 'info', summary: 'Success', detail: 'File Uploaded', life: 3000 });
+};
+
+const sendUploadOrganigrama = async (code: string | undefined, callback: () => void) => {
+  if (code) {
+    await useFetch(`http://localhost:8000/api/upload-file/${code}`, {
+      async beforeFetch({ url, options, cancel}) {
+        options.headers = {
+          ...options.headers,
+          Authorization: `Bearer ${token}`,
+        }
+        return {
+          options,
+        }
+      },
+    }).get();
+    section_1_2_path.field.value = organigramaPath.value;
+    callback();
+  }
+}
+
+const sendUploadMallaCurricular = async (code: string | undefined, callback: () => void) => {
+  if (code) {
+    await useFetch(`http://localhost:8000/api/upload-file/${code}`, {
+      async beforeFetch({ url, options, cancel}) {
+        options.headers = {
+          ...options.headers,
+          Authorization: `Bearer ${token}`,
+        }
+        return {
+          options,
+        }
+      },
+    }).get();
+    section_2_16_1_path.field.value = mallaCurricularPath.value;
+    callback();
+  }
+}
+
+const downloadOrganigrama = async () => {
+  if (section_1_2_path.field.value !== '') {
+    const authWindow = window.open('', '_blank');
+    if (!authWindow) {
+      toast.add({ severity: 'error', summary: 'Error', detail: 'Popup blocked. Please allow popups for this site.' });
+      return;
+    }
+
+    fetch(`http://localhost:8000/api/download/${section_1_2_path.field.value}`, {
+      method: "GET",
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        // tus headers de autenticación
+      }
+    })
+    .then(response => {
+      if (!response.ok) throw new Error('Failed to load file');
+      const contentDisposition = response.headers;
+      console.log(contentDisposition);
+      return response.blob();
+    })
+    .then(blob => {
+      const blobUrl = URL.createObjectURL(blob);
+      authWindow.location.href = blobUrl;
+    })
+    .catch(error => {
+      console.error('Error:', error);
+      authWindow.close();
+      toast.add({ severity: 'error', summary: 'Error', detail: 'Failed to open file' });
+    });
+  }
+}
+
+const downloadMallaCurricular = async () => {
+  if (section_2_16_1_path.field.value !== '') {
+    const authWindow = window.open('', '_blank');
+    if (!authWindow) {
+      toast.add({ severity: 'error', summary: 'Error', detail: 'Popup blocked. Please allow popups for this site.' });
+      return;
+    }
+
+    fetch(`http://localhost:8000/api/download/${section_2_16_1_path.field.value}`, {
+      method: "GET",
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        // tus headers de autenticación
+      }
+    })
+    .then(response => {
+      if (!response.ok) throw new Error('Failed to load file');
+      const contentDisposition = response.headers;
+      console.log(contentDisposition);
+      return response.blob();
+    })
+    .then(blob => {
+      const blobUrl = URL.createObjectURL(blob);
+      authWindow.location.href = blobUrl;
+    })
+    .catch(error => {
+      console.error('Error:', error);
+      authWindow.close();
+      toast.add({ severity: 'error', summary: 'Error', detail: 'Failed to open file' });
+    });
+  }
+}
 
 </script>
 <template>
-  <div>
+  <div v-if="!load">
     <div class="card">
       <div class="font-semibold text-xl mb-4">Plan de Funcionamiento</div>
       <Stepper value="1">
@@ -225,15 +348,31 @@ const addAmenaza = () => {
                     </span>
                   </template>
                 </Editor>
-                <label for="name" class="block font-bold mt-4 mb-2">Subir Organigrama</label>
-                <FileUpload ref="imporFileUploadRef" name="file"
-                  :url="`http://localhost:8000/api/program/${unitId}/import`"
-                  @before-send="beforeSend" @upload="upload"
-                  :multiple="false" accept=".xlsx, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" :maxFileSize="1000000">
-                  <template #empty>
-                    <span>Drag and drop files to here to upload.</span>
-                  </template>
-                </FileUpload>
+                <Divider />
+                <div class="flex flex-row justify-between items-center mb-4">
+                  <div class="font-semibold
+                    text-xl">Subir Organigrama</div>
+                  <Button label="Guardar" icon="pi pi-save" iconPos="top"
+                    @click="()=>sendUploadOrganigrama(organigramaPath, section_1_2_path.updateWithValidation)"
+                    :disabled="section_1_2_path.isSubmitting.value"/>
+                </div>
+                <div class="flex flex-row space-x-1 w-full items-center">
+                  <div class="flex-1">
+                    <FileUpload name="file"
+                      :url="`http://localhost:8000/api/upload`"
+                      @before-send="beforeSend" @upload="uploadOrganigrama"
+                      :multiple="false" accept="image/*" :maxFileSize="1000000"
+                    >
+                      <template #empty>
+                        <span>Arrastre y suelte archivos aquí para cargarlos.</span>
+                      </template>
+                    </FileUpload>
+                  </div>
+                  <Button
+                    @click="downloadOrganigrama"
+                    v-if="section_1_2_path.field.value !== ''" label="Descargar" class="w-24 h-12">
+                  </Button>
+                </div>
               </div>
               <!-- Analisis Situacional -->
               <div class="flex flex-col border-2 border-dashed border-surface-200
@@ -353,8 +492,8 @@ const addAmenaza = () => {
                     text-xl">{{formOperatingPlanFirstTemplate.section_2_4_title}} (Cuadro
                     Comparativo)</div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
-                    @click="section_2_4_text.updateWithValidation"
-                    :disabled="section_2_4_text.isSubmitting.value"/>
+                    @click="section_2_4_funcionamiento_list.updateWithValidation"
+                    :disabled="section_2_4_funcionamiento_list.isSubmitting.value"/>
                 </div>
                 <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
                   <div v-html="formOperatingPlanFirstTemplate.section_2_4_guide"></div>
@@ -414,8 +553,8 @@ const addAmenaza = () => {
                 <div class="flex flex-row justify-between items-center">
                   <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_7_title}}</div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
-                    @click="section_1_text.updateWithValidation"
-                    :disabled="section_1_text.isSubmitting.value"/>
+                    @click="section_2_7_competencias.updateWithValidation"
+                    :disabled="section_2_7_competencias.isSubmitting.value"/>
                 </div>
                 <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
                   <div v-html="formOperatingPlanFirstTemplate.section_2_7_guide"></div>
@@ -426,13 +565,13 @@ const addAmenaza = () => {
                   <div class="font-semibold
                     text-xl">{{formOperatingPlanFirstTemplate.section_2_7_title}} - Asignaturas</div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
-                    @click="section_1_text.updateWithValidation"
-                    :disabled="section_1_text.isSubmitting.value"/>
+                    @click="section_2_7_asignaturas_competencias.updateWithValidation"
+                    :disabled="section_2_7_asignaturas_competencias.isSubmitting.value"/>
                 </div>
                 <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
-                  <div v-html="formOperatingPlanFirstTemplate.section_1_guide"></div>
+                  <div v-html="formOperatingPlanFirstTemplate.section_2_7_guide"></div>
                 </Message>
-                <ArrayCompetenciaForm v-model="section_2_7_competencias.field.value" />
+                <ArrayCompetenciaAsignaturaForm v-model="section_2_7_asignaturas_competencias.field.value" />
               </div>
               <!-- Perfil del Egresado/Graduado -->
               <div class="flex flex-col border-2 border-dashed border-surface-200
@@ -525,8 +664,8 @@ const addAmenaza = () => {
                 <div class="flex flex-row justify-between items-center">
                   <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_11_title}}</div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
-                    @click="section_1_text.updateWithValidation"
-                    :disabled="section_1_text.isSubmitting.value"/>
+                    @click="section_2_11_actualizacion.updateWithValidation"
+                    :disabled="section_2_11_actualizacion.isSubmitting.value"/>
                 </div>
                 <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
                   <div v-html="formOperatingPlanFirstTemplate.section_2_11_guide"></div>
@@ -539,13 +678,22 @@ const addAmenaza = () => {
                 <div class="flex flex-row justify-between items-center">
                   <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_12_title}}</div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
-                    @click="section_1_text.updateWithValidation"
-                    :disabled="section_1_text.isSubmitting.value"/>
+                    @click="section_2_12_denominacion.updateWithValidation"
+                    :disabled="section_2_12_denominacion.isSubmitting.value"/>
                 </div>
                 <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
                   <div v-html="formOperatingPlanFirstTemplate.section_2_12_guide"></div>
                 </Message>
                 <ProgramaGradoForm v-model="section_2_12_denominacion.field.value" />
+                <Divider />
+                <div class="flex flex-row justify-between items-center">
+                  <div class="font-semibold text-xl">
+                    {{formOperatingPlanFirstTemplate.section_2_12_title}} - Detalles
+                  </div>
+                  <Button label="Guardar" icon="pi pi-save" iconPos="top"
+                    @click="section_2_12_plan_estudios.updateWithValidation"
+                    :disabled="section_2_12_plan_estudios.isSubmitting.value"/>
+                </div>
                 <ArrayPlanEstudioForm v-model="section_2_12_plan_estudios.field.value" />
               </div>
               <!-- Estrategias de Ensenanza y Aprendizaje -->
@@ -554,11 +702,11 @@ const addAmenaza = () => {
                 <div class="flex flex-row justify-between items-center">
                   <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_13_title}}</div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
-                    @click="section_1_text.updateWithValidation"
-                    :disabled="section_1_text.isSubmitting.value"/>
+                    @click="section_2_13_estrategias.updateWithValidation"
+                    :disabled="section_2_13_estrategias.isSubmitting.value"/>
                 </div>
                 <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
-                  <div v-html="formOperatingPlanFirstTemplate.section_1_guide"></div>
+                  <div v-html="formOperatingPlanFirstTemplate.section_2_13_guide"></div>
                 </Message>
                 <ArrayEstrategiaForm v-model="section_2_13_estrategias.field.value" />
               </div>
@@ -575,7 +723,7 @@ const addAmenaza = () => {
                   <div v-html="formOperatingPlanFirstTemplate.section_2_14_guide"></div>
                 </Message>
                 <Editor editorStyle="height: 320px" v-model="section_2_14_text.field.value"
-                  v-bind="section_1_text.fieldProps" autofocus >
+                  v-bind="section_2_14_text.fieldProps" autofocus >
                   <template v-slot:toolbar>
                     <span class="ql-formats">
                       <button v-tooltip.bottom="'Bold'" class="ql-bold"></button>
@@ -600,7 +748,7 @@ const addAmenaza = () => {
                   <div v-html="formOperatingPlanFirstTemplate.section_2_15_guide"></div>
                 </Message>
                 <Editor editorStyle="height: 320px" v-model="section_2_15_text.field.value"
-                  v-bind="section_1_text.fieldProps" autofocus >
+                  v-bind="section_2_15_text.fieldProps" autofocus >
                   <template v-slot:toolbar>
                     <span class="ql-formats">
                       <button v-tooltip.bottom="'Bold'" class="ql-bold"></button>
@@ -653,21 +801,27 @@ const addAmenaza = () => {
                 <div class="flex flex-row justify-between items-center">
                   <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_16_1_title}}</div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
-                    @click="section_1_text.updateWithValidation"
-                    :disabled="section_1_text.isSubmitting.value"/>
+                    @click="()=>sendUploadMallaCurricular(mallaCurricularPath, section_2_16_1_path.updateWithValidation)"
+                    :disabled="section_2_16_1_path.isSubmitting.value"/>
                 </div>
-                <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
-                  <div v-html="formOperatingPlanFirstTemplate.section_1_guide"></div>
-                </Message>
                 <label for="name" class="block font-bold mt-4 mb-2">Subir Malla Curricular</label>
-                <FileUpload ref="imporFileUploadRef" name="file"
-                  :url="`http://localhost:8000/api/program/${unitId}/import`"
-                  @before-send="beforeSend" @upload="upload"
-                  :multiple="false" accept=".xlsx, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" :maxFileSize="1000000">
-                  <template #empty>
-                    <span>Drag and drop files to here to upload.</span>
-                  </template>
-                </FileUpload>
+                <div class="flex flex-row space-x-1 w-full items-center">
+                  <div class="flex-1">
+                    <FileUpload name="file"
+                      :url="`http://localhost:8000/api/upload`"
+                      @before-send="beforeSend" @upload="uploadMallaCurricular"
+                      :multiple="false" accept="image/*" :maxFileSize="1000000"
+                    >
+                      <template #empty>
+                        <span>Arrastre y suelte archivos aquí para cargarlos.</span>
+                      </template>
+                    </FileUpload>
+                  </div>
+                  <Button
+                    @click="downloadMallaCurricular"
+                    v-if="section_2_16_1_path.field.value !== ''" label="Descargar" class="w-24 h-12">
+                  </Button>
+                </div>
               </div>
               <!-- Sumillas -->
               <div class="flex flex-col border-2 border-dashed border-surface-200
@@ -675,11 +829,11 @@ const addAmenaza = () => {
                 <div class="flex flex-row justify-between items-center">
                   <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_16_2_title}}</div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
-                    @click="section_1_text.updateWithValidation"
-                    :disabled="section_1_text.isSubmitting.value"/>
+                    @click="section_2_16_2_sumillas.updateWithValidation"
+                    :disabled="section_2_16_2_sumillas.isSubmitting.value"/>
                 </div>
                 <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
-                  <div v-html="formOperatingPlanFirstTemplate.section_1_guide"></div>
+                  <div v-html="formOperatingPlanFirstTemplate.section_2_16_2_guide"></div>
                 </Message>
                 <ArraySumillaForm v-model="section_2_16_2_sumillas.field.value" />
               </div>
@@ -699,14 +853,24 @@ const addAmenaza = () => {
                 <div class="flex flex-row justify-between items-center">
                   <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_3_title}}</div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
-                    @click="section_1_text.updateWithValidation"
-                    :disabled="section_1_text.isSubmitting.value"/>
+                    @click="section_3_linea_investigaciones.updateWithValidation"
+                    :disabled="section_3_linea_investigaciones.isSubmitting.value"/>
                 </div>
                 <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
                   <div v-html="formOperatingPlanFirstTemplate.section_3_guide"></div>
                 </Message>
-                <ArrayInput label="Lineas de Investigacion"
+                <ArrayInput
                   v-model="section_3_linea_investigaciones.field.value" />
+                <Divider />
+                <div class="flex flex-row justify-between items-center">
+                  <div class="font-semibold text-xl">Lineas de Investigacion con Docentes</div>
+                  <Button label="Guardar" icon="pi pi-save" iconPos="top"
+                    @click="section_3_linea_investigacion_with_docente.updateWithValidation"
+                    :disabled="section_3_linea_investigacion_with_docente.isSubmitting.value"/>
+                </div>
+                <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
+                  Docentes, Asignacion de Perfil Docente y Linea de Investigacion
+                </Message>
                 <ArrayLineaInvestigacionWithDocenteForm
                   v-model="section_3_linea_investigacion_with_docente.field.value" />
               </div>

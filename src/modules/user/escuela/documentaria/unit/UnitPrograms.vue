@@ -21,10 +21,13 @@ const route = useRoute();
 const toast = useToast();
 const dt = ref();
 const items = ref<Program[]>();
+
 const itemDialog = ref(false);
 const importItemDialog = ref(false);
 const deleteItemDialog = ref(false);
 const deleteItemsDialog = ref(false);
+const observationDialog = ref(false);
+
 const item = ref<Partial<Program>>({});
 const selectedItems = ref([]);
 const submitted = ref(false);
@@ -94,6 +97,7 @@ const [type, typeProps] = defineField('type', {
 
 // NewOrUpdate-view
 function openNew() {
+  resetForm();
   item.value = {};
   submitted.value = false;
   itemDialog.value = true;
@@ -101,7 +105,12 @@ function openNew() {
 function editItem(itemSelected: Program) {
   setValues({
     id: itemSelected.id,
+    code: itemSelected.code,
+    plan_year: itemSelected.plan_year,
     name: itemSelected.name,
+    grade_name: itemSelected.grade_name,
+    grade_type: itemSelected.grade_type,
+    type: itemSelected.type,
   });
   itemDialog.value = true;
 }
@@ -162,6 +171,7 @@ function confirmDeleteItem(itemSelected: Program) {
   item.value = itemSelected;
   deleteItemDialog.value = true;
 }
+
 async function deleteItem() {
   await programService.deleteProgram(item.value.id!)
   deleteItemDialog.value = false;
@@ -181,10 +191,22 @@ async function deleteSelectedItems() {
   toast.add({ severity: 'success', summary: 'Successful', detail: 'Items Deleted', life: 3000 });
 }
 
+//Observation
+function viewObservationDialog(itemObservation: Program) {
+  item.value = itemObservation;
+  observationDialog.value = true;
+}
+function hideObservationDialog() {
+  item.value = {};
+  observationDialog.value = false;
+}
+
 // Export
 function exportCSV() {
   dt.value.exportCSV();
 }
+
+const expandedRows = ref({});
 
 </script>
 <template>
@@ -193,19 +215,20 @@ function exportCSV() {
       <!-- Buttons -->
       <Toolbar class="mb-6">
         <template #start>
-          <Button label="New" icon="pi pi-plus" severity="secondary" class="mr-2" @click="openNew" />
-          <Button label="Import" icon="pi pi-download" severity="secondary" @click="importItem()" />
-          <Button label="Delete" icon="pi pi-trash" severity="secondary"
+          <Button label="Nuevo" icon="pi pi-plus" severity="secondary" class="mr-2" @click="openNew" />
+          <Button label="Importar" icon="pi pi-download" severity="secondary" class="mr-2" @click="importItem()" />
+          <Button label="Eliminar" icon="pi pi-trash" severity="secondary"
             @click="confirmDeleteSelected" :disabled="!selectedItems || !selectedItems.length" />
         </template>
         <template #end>
-          <Button label="Export" icon="pi pi-upload" severity="secondary" @click="exportCSV" />
+          <Button label="Exportar" icon="pi pi-upload" severity="secondary" @click="exportCSV" />
         </template>
       </Toolbar>
       <!-- Table -->
       <DataTable
         ref="dt"
         v-model:selection="selectedItems"
+        v-model:expandedRows="expandedRows"
         :value="items"
         dataKey="id"
         :paginator="true"
@@ -213,39 +236,98 @@ function exportCSV() {
         :filters="filters"
         paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink CurrentPageReport RowsPerPageDropdown"
         :rowsPerPageOptions="[5, 10, 25]"
-        currentPageReportTemplate="Showing {first} to {last} of {totalRecords} items"
+        currentPageReportTemplate="Mostrando del {first} al {last} de {totalRecords} programas"
       >
         <template #header>
           <div class="flex flex-wrap gap-2 items-center justify-between">
-            <h4 class="m-0">Manage Items</h4>
+            <h4 class="m-0">Programas</h4>
             <!-- Search -->
             <IconField>
               <InputIcon>
                 <i class="pi pi-search" />
               </InputIcon>
-              <InputText v-model="filters['global'].value" placeholder="Search..." />
+              <InputText v-model="filters['global'].value" placeholder="Buscar..." />
             </IconField>
           </div>
         </template>
-        <Column selectionMode="multiple" style="width: 3rem" :exportable="false"></Column>
-        <Column field="code" header="Codigo" sortable style="min-width: 4rem"></Column>
-        <Column field="plan_year" header="Anio" sortable style="min-width: 4rem"></Column>
-        <Column field="name" header="Programa" sortable style="min-width: 16rem"></Column>
-        <Column field="type" header="Tipo" sortable style="min-width: 16rem"></Column>
-        <Column field="state" header="Estado" sortable style="min-width: 16rem"></Column>
-        <Column :exportable="false" style="min-width: 12rem">
+        <Column selectionMode="multiple" style="width: 3.5rem; min-width: 3.5rem; max-width:
+          3.5rem;" :exportable="false"></Column>
+        <Column expander
+          style="width: 3.5rem; min-width: 3.5rem; max-width: 3.5rem;"
+        />
+        <Column field="code" header="Codigo" sortable
+          style="width: 6rem; min-width: 6rem; max-width: 6rem;"
+        >
+        </Column>
+        <Column field="plan_year" header="Anio" sortable
+          style="width: 5rem; min-width: 5rem; max-width: 5rem;"
+        >
+        </Column>
+        <Column field="name" header="Programa" sortable style="min-width: 4rem">
+        </Column>
+        <Column field="type" header="Tipo" sortable
+          style="width: 7.5rem; min-width: 7.5rem; max-width: 7.5rem;"
+        >
+        </Column>
+        <Column field="state" header="Estado" sortable
+          style="width: 8rem; min-width: 8rem; max-width: 8rem;"
+        >
+        </Column>
+        <Column :exportable="false" style="width: 10.5rem; min-width: 10.5rem; max-width: 10.5rem;">
           <template #body="slotProps">
             <Button icon="pi pi-pencil" outlined rounded class="mr-2" @click="editItem(slotProps.data)" />
             <Button icon="pi pi-trash" outlined rounded class="mr-2" severity="danger"
               @click="confirmDeleteItem(slotProps.data)" />
             <Button icon="pi pi-chevron-right" outlined rounded severity="info"
               @click="()=>router.push({name: 'EscuelaDocProgramRedirect', params: { programId: slotProps.data.id}})" />
+            <Button v-if="slotProps.data.observation" icon="pi pi-eye" outlined rounded class="mr-2"
+              @click="viewObservationDialog(slotProps.data)" severity="warn" />
           </template>
         </Column>
+        <template #expansion="slotProps">
+          <Message severity="secondary" class="p-5 flex justify-center">
+              <table>
+                <tbody>
+                  <tr>
+                    <td style="padding-right: 10px; padding-bottom: 10px;"><strong>Nombre:</strong></td>
+                    <td style="padding-left: 10px; padding-bottom: 10px;">{{slotProps.data.name}}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding-right: 10px; padding-bottom: 10px;"><strong>Codigo:</strong></td>
+                    <td style="padding-left: 10px; padding-bottom: 10px;">{{slotProps.data.code}}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding-right: 10px; padding-bottom: 10px;"><strong>Anio:</strong></td>
+                    <td style="padding-left: 10px; padding-bottom: 10px;">{{slotProps.data.plan_year}}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding-right: 10px; padding-bottom: 10px;"><strong>Nombre:</strong></td>
+                    <td style="padding-left: 10px; padding-bottom: 10px;">{{slotProps.data.name}}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding-right: 10px; padding-bottom: 10px;"><strong>Tipo:</strong></td>
+                    <td style="padding-left: 10px; padding-bottom: 10px;">{{slotProps.data.type}}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding-right: 10px; padding-bottom: 10px;"><strong>Estado:</strong></td>
+                    <td style="padding-left: 10px; padding-bottom: 10px;">{{slotProps.data.state}}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding-right: 10px; padding-bottom: 10px;"><strong>Nombre del Grado:</strong></td>
+                    <td style="padding-left: 10px; padding-bottom: 10px;">{{slotProps.data.grade_name}}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding-right: 10px; padding-bottom: 10px;"><strong>Tipo del Grado:</strong></td>
+                    <td style="padding-left: 10px; padding-bottom: 10px;">{{slotProps.data.grade_type}}</td>
+                  </tr>
+                </tbody>
+              </table>
+          </Message>
+        </template>
       </DataTable>
     </div>
     <!-- CreateOrUpdate -->
-    <Dialog v-model:visible="itemDialog" :style="{ width: '450px' }" header="Program Details" :modal="true">
+    <Dialog v-model:visible="itemDialog" :style="{ width: '450px' }" header="Programa" :modal="true">
       <div class="flex flex-col gap-6">
         <div>
           <label for="code" class="block font-bold mb-3">Codigo</label>
@@ -289,12 +371,13 @@ function exportCSV() {
         </div>
       </div>
       <template #footer>
-        <Button label="Cancel" icon="pi pi-times" text @click="hideDialog" />
-        <Button label="Save" :disabled="isSubmitting" icon="pi pi-check" @click="onSubmit()" />
+        <Button label="Cancelar" icon="pi pi-times" text @click="hideDialog" />
+        <Button label="Guardar" :disabled="isSubmitting" icon="pi pi-check" @click="onSubmit()" />
       </template>
     </Dialog>
     <!-- ImportDialog -->
-    <Dialog v-model:visible="importItemDialog" :style="{ width: '450px' }" header="Program Details" :modal="true">
+    <Dialog v-model:visible="importItemDialog" :style="{ width: '450px' }" header="Importar
+      Programas" :modal="true">
       <div class="flex flex-col gap-6">
         <div>
           <label for="name" class="block font-bold mb-3">Documento Excel (XSLX)</label>
@@ -309,32 +392,41 @@ function exportCSV() {
         </div>
       </div>
       <template #footer>
-        <Button label="Cancel" icon="pi pi-times" text @click="hideImportItem" />
+        <Button label="Cancelar" icon="pi pi-times" text @click="hideImportItem" />
       </template>
     </Dialog>
     <!-- DeleteOneDialog -->
-    <Dialog v-model:visible="deleteItemDialog" :style="{ width: '450px' }" header="Confirm" :modal="true">
+    <Dialog v-model:visible="deleteItemDialog" :style="{ width: '450px' }" header="Confirmar" :modal="true">
       <div class="flex items-center gap-4">
         <i class="pi pi-exclamation-triangle !text-3xl" />
         <span v-if="item"
-        >Are you sure you want to delete <b>{{ item.name }}</b
+        >¿Estás seguro de que deseas eliminar <b>{{ item.name }}</b
           >?</span
         >
       </div>
       <template #footer>
         <Button label="No" icon="pi pi-times" text @click="deleteItemDialog = false" />
-        <Button label="Yes" icon="pi pi-check" @click="deleteItem" />
+        <Button label="Si" icon="pi pi-check" @click="deleteItem" />
       </template>
     </Dialog>
     <!-- DeleteMultipleDialog -->
-    <Dialog v-model:visible="deleteItemsDialog" :style="{ width: '450px' }" header="Confirm" :modal="true">
+    <Dialog v-model:visible="deleteItemsDialog" :style="{ width: '450px' }" header="Confirmar" :modal="true">
       <div class="flex items-center gap-4">
         <i class="pi pi-exclamation-triangle !text-3xl" />
-        <span v-if="item">Are you sure you want to delete the selected items?</span>
+        <span v-if="item">¿Está seguro de que desea eliminar los programas seleccionados?</span>
       </div>
       <template #footer>
         <Button label="No" icon="pi pi-times" text @click="deleteItemsDialog = false" />
-        <Button label="Yes" icon="pi pi-check" text @click="deleteSelectedItems" />
+        <Button label="Si" icon="pi pi-check" text @click="deleteSelectedItems" />
+      </template>
+    </Dialog>
+    <!-- ObservationDialog -->
+    <Dialog v-model:visible="observationDialog" :style="{ width: '450px' }" header="Confirm" :modal="true">
+      <div class="flex items-center">
+        <div v-if="item.observation" v-html="item.observation" />
+      </div>
+      <template #footer>
+        <Button label="No" icon="pi pi-times" text @click="hideObservationDialog" />
       </template>
     </Dialog>
   </div>

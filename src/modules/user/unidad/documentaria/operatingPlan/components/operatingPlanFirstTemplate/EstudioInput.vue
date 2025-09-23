@@ -14,11 +14,11 @@ const model = defineModel<Estudio>();
 </script>
 <template>
   <div class="flex flex-row gap-1">
-    <InputText type="text" v-model="model!.semestre_asignatura" />
-    <InputText type="text" v-model="model!.codigo_asignatura" />
-    <InputText type="text" v-model="model!.nombre_asignatura" />
-    <DatePicker v-model="model!.fecha_inicio" dateFormat="dd/mm/yy" />
-    <DatePicker v-model="model!.fecha_fin" dateFormat="dd/mm/yy" />
-    <InputText type="text" v-model="model!.nombre_docente" />
+    <InputText type="text" v-model="model!.semestre_asignatura" class="w-32 min-w-32 max-w-32" />
+    <InputText type="text" v-model="model!.codigo_asignatura" class="w-32 min-w-32 max-w-32" />
+    <InputText type="text" v-model="model!.nombre_asignatura" class="w-32 min-w-32 max-w-32" />
+    <DatePicker v-model="model!.fecha_inicio" dateFormat="dd/mm/yy" class="w-32 min-w-32 max-w-32" />
+    <DatePicker v-model="model!.fecha_fin" dateFormat="dd/mm/yy" class="w-32 min-w-32 max-w-32" />
+    <InputText type="text" v-model="model!.nombre_docente" class="w-32 min-w-32 max-w-32" />
   </div>
 </template>

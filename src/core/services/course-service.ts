@@ -2,10 +2,11 @@ import { defineStore } from "pinia";
 import { posgradoFetch } from "../utils/posgradoFetch";
 import type { Course } from "../models/Course";
 import * as _ from "lodash";
+import { reactive } from "vue";
 
 export const useCourseService = defineStore('course-service', {
   state: () => ({
-    courses: [] as Course[],
+    courses: reactive<Course[]>([]),
   }),
   actions: {
     async getCourses() {
@@ -20,10 +21,9 @@ export const useCourseService = defineStore('course-service', {
       );
     },
     async getCoursesByProgramId(programId: number) {
-      await posgradoFetch(`/course?program_id=${programId}`,
+      await posgradoFetch(`/course/program/${programId}`,
         {
           method: 'GET',
-          async onRequestError(){},
           onResponse: async ({ response }) => {
             this.courses = response._data;
           },
@@ -32,17 +32,6 @@ export const useCourseService = defineStore('course-service', {
     },
     async getCourse(id: number) {
       const course = this.courses.find(p => p.id === id)
-      /*
-      const course = await posgradoFetch(`course/${id}`,
-        {
-          method: 'GET',
-          async onRequest(){},//Transformar solicitud
-          async onResponse(){},//Transformar respuesta del backend
-          async onRequestError(){},//--
-          async onResponseError(){},//Captura de errror del backend
-        },
-      );
-      */
       return course;
     },
     async addCourse(newCourse: Partial<Course>) {
@@ -50,14 +39,12 @@ export const useCourseService = defineStore('course-service', {
         {
           method: 'POST',
           body: newCourse,
-          async onRequestError(){},//--
           onResponse: async ({ response }) => {
             this.courses.push(response._data);
           },
         },
       );
     },
-
     async updateCourse(id: number, partialCourse: Partial<Course>) {
       await posgradoFetch(`course/${id}`,
         {

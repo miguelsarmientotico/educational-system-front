@@ -8,8 +8,8 @@ const MainRoutes:Array<RouteRecordRaw> = [
     meta: {
       routeParentHistory: [
         {
-          name: 'Inicio',
-          url: 'units',
+          label: 'Inicio',
+          name: 'UnidadDocMainRedirect',
         }
       ]
     },
@@ -23,11 +23,25 @@ const MainRoutes:Array<RouteRecordRaw> = [
         path: 'programs',
         name: 'UnidadDocMainPrograms',
         component: () => import ('./MainPrograms.vue'),
+        meta: {
+          routeChildrenHistory: [
+            {
+              label: 'Programas',
+            }
+          ]
+        }
       },
       {
         path: 'processes',
         name: 'UnidadDocMainProcesses',
         component: () => import ('./MainProcesses.vue'),
+        meta: {
+          routeChildrenHistory: [
+            {
+              label: 'Procesos',
+            }
+          ]
+        }
       },
     ]
   }

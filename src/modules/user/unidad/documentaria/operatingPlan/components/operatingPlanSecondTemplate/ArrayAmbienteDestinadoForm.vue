@@ -46,12 +46,13 @@ const removeItem = (index: number) => {
   <div class="flex flex-row justify-start items-center gap-4 mt-2">
     <Button label="Agregar" icon="pi pi-plus" iconPos="right" @click="addItem"/>
   </div>
+  <div class="flex flex-col overflow-x-auto">
   <div class="flex flex-row gap-1 mt-2">
     <InputText type="text" value="Ambiente" disabled />
     <InputText type="text" value="Facultad" disabled />
     <InputText type="text" value="Pabellon" disabled />
-    <InputText type="text" value="Codigo" disabled />
-    <InputText type="text" value="Aforo" disabled />
+    <InputText type="text" value="Codigo" disabled class="w-24 min-w-24 max-w-24" />
+    <InputText type="text" value="Aforo" disabled class="w-24 min-w-24 max-w-24" />
   </div>
   <div v-for="(item, index) in modelValue" :key="index">
     <div class="flex flex-row items-center gap-2 mt-2">
@@ -67,5 +68,6 @@ const removeItem = (index: number) => {
         @click="removeItem(index)"
       />
     </div>
+  </div>
   </div>
 </template>
