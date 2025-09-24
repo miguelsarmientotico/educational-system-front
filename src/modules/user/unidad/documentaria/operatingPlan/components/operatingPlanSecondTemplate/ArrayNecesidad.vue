@@ -26,13 +26,13 @@ watch(
   () => props.semestres,
   (newValue) => {
   if (newValue === 4) {
-    const newItems = props.modelValue.slice(0, -2);
+    const newItems = props.modelValue.slice(0, 4);
     emit('update:modelValue', newItems);
   } else if (newValue === 6) {
     const newItems = [
       ...props.modelValue,
-      initialNecesidad,
-      initialNecesidad,
+        { ...initialNecesidad },
+        { ...initialNecesidad },
     ];
     emit('update:modelValue', newItems);
   }

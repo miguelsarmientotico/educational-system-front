@@ -43,16 +43,14 @@ const removeItem = (index: number) => {
     <Button label="Agregar" icon="pi pi-plus" iconPos="right" @click="addItem"/>
   </div>
   <div class="flex flex-col overflow-x-auto">
-  <div class="flex flex-row gap-1 mt-2">
-    <InputText type="text" value="Nombre" disabled />
-    <InputText type="text" value="Perfil" disabled />
-    <InputText type="text" value="Tipo" disabled />
+  <div class="flex flex-row gap-1 mt-2 mr-12">
+    <InputText type="text" value="Nombre" disabled class="w-full min-w-56 max-w-full" />
+    <InputText type="text" value="Perfil" disabled class="w-full min-w-56 max-w-full" />
+    <InputText type="text" value="Tipo" disabled class="w-full min-w-56 max-w-full" />
   </div>
   <div v-for="(item, index) in modelValue" :key="index">
     <div class="flex flex-row items-center gap-2 mt-2">
       <PerfilDocenteInput
-        class="grow"
-        type="text"
         :modelValue="item"
         @update:modelValue="(value) => updateItem(index, value as PerfilDocente)"
       />

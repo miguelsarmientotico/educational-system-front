@@ -13,9 +13,9 @@ const model = defineModel<AmbienteDestinado>();
 </script>
 <template>
   <div class="flex flex-row gap-1">
-    <InputText type="text" v-model="model!.ambiente" />
-    <InputText type="text" v-model="model!.facultad" />
-    <InputText type="text" v-model="model!.pabellon" />
+    <InputText type="text" v-model="model!.ambiente" class="w-full min-w-56" />
+    <InputText type="text" v-model="model!.facultad" class="w-full min-w-56" />
+    <InputText type="text" v-model="model!.pabellon" class="w-full min-w-56" />
     <InputText type="text" v-model="model!.codigo" class="w-24 min-w-24 max-w-24" />
     <InputNumber fluid v-model="model!.aforo" class="w-24 min-w-24 max-w-24" />
   </div>

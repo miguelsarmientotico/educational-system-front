@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, reactive, ref, type Ref } from 'vue';
+import { onMounted, reactive, computed, ref, type Ref } from 'vue';
 import * as _ from 'lodash';
 import { useRoute } from 'vue-router';
 import type { OperatingPlanFirstTemplate } from '@/core/models/OperatingPlanFirstTemplate';
@@ -24,37 +24,31 @@ import { useSessionStore } from '@/core/store/session';
 import { useFetch } from '@vueuse/core';
 
 const {
-  // Estado
-  loading,
-  error,
-  values,
-  errors,
-  isSubmitting,
-  isFieldSaving,
-
-  // Methods
   loadOperatingPlanFirstTemplateData,
-  saveField,
-  saveFields,
-  saveSection,
   createFieldWithAutoSave
 } = useOperatingPlanFirstTemplateForm();
 
 const toast = useToast();
-const sessionStore = useSessionStore();
-const token = sessionStore.token;
-const operatingPlanFirstTemplateService = useOperatingPlanFirstTemplateService();
 const route = useRoute();
-const formOperatingPlanFirstTemplate = ref<Partial<OperatingPlanFirstTemplate>>({});
+const sessionStore = useSessionStore();
+const operatingPlanFirstTemplateService = useOperatingPlanFirstTemplateService();
+
+// Route
 const {operatingPlanId} = route.params;
+
+// Values
+const token = ref<string | undefined>();
+const formOperatingPlanFirstTemplate = ref<Partial<OperatingPlanFirstTemplate>>({});
 
 // Init
 const load = ref(true);
 
 onMounted(async() => {
   try{
+    token.value = sessionStore.token;
     await loadOperatingPlanFirstTemplateData(operatingPlanId as unknown as number);
-    formOperatingPlanFirstTemplate.value = operatingPlanFirstTemplateService.operatingPlanFirstTemplate;
+    formOperatingPlanFirstTemplate.value =
+      operatingPlanFirstTemplateService.operatingPlanFirstTemplate;
   }
   catch (error) {
     console.log(error);
@@ -64,103 +58,176 @@ onMounted(async() => {
   }
 });
 
+// Fields
 const section_1_text = createFieldWithAutoSave('section_1_text',
   operatingPlanId as unknown as number);
 const section_1_1_text = createFieldWithAutoSave('section_1_1_text',
   operatingPlanId as unknown as number);
 const section_1_2_path = createFieldWithAutoSave('section_1_2_path',
-operatingPlanId as unknown as number);
+  operatingPlanId as unknown as number);
 const section_1_2_text = createFieldWithAutoSave('section_1_2_text',
-operatingPlanId as unknown as number);
+  operatingPlanId as unknown as number);
 const section_1_3_foda = createFieldWithAutoSave('section_1_3_foda',
-operatingPlanId as unknown as number);
+  operatingPlanId as unknown as number);
 const section_1_4_beneficios = createFieldWithAutoSave('section_1_4_beneficios',
-operatingPlanId as unknown as number);
+  operatingPlanId as unknown as number);
 const section_2_1_programa = createFieldWithAutoSave('section_2_1_programa',
-operatingPlanId as unknown as number);
-const section_2_2_grado_denominacionPrograma = createFieldWithAutoSave('section_2_2_grado.denominacionPrograma',
-operatingPlanId as unknown as number);
-const section_2_2_grado_denominacionGrado = createFieldWithAutoSave('section_2_2_grado.denominacionGrado',
-operatingPlanId as unknown as number);
+  operatingPlanId as unknown as number);
 const section_2_3_text = createFieldWithAutoSave('section_2_3_text',
-operatingPlanId as unknown as number);
+  operatingPlanId as unknown as number);
 const section_2_4_text = createFieldWithAutoSave('section_2_4_text',
-operatingPlanId as unknown as number);
+  operatingPlanId as unknown as number);
 const section_2_4_funcionamiento_list = createFieldWithAutoSave('section_2_4_funcionamiento_list',
-operatingPlanId as unknown as number);
+  operatingPlanId as unknown as number);
 const section_2_5_text = createFieldWithAutoSave('section_2_5_text',
-operatingPlanId as unknown as number);
+  operatingPlanId as unknown as number);
 const section_2_6_objetivos = createFieldWithAutoSave('section_2_6_objetivos',
-operatingPlanId as unknown as number);
+  operatingPlanId as unknown as number);
 const section_2_7_competencias = createFieldWithAutoSave('section_2_7_competencias',
-operatingPlanId as unknown as number);
+  operatingPlanId as unknown as number);
 const section_2_7_asignaturas_competencias = createFieldWithAutoSave('section_2_7_asignaturas_competencias',
-operatingPlanId as unknown as number);
+  operatingPlanId as unknown as number);
 const section_2_8_text = createFieldWithAutoSave('section_2_8_text',
-operatingPlanId as unknown as number);
+  operatingPlanId as unknown as number);
 const section_2_9_text = createFieldWithAutoSave('section_2_9_text',
-operatingPlanId as unknown as number);
+  operatingPlanId as unknown as number);
 const section_2_10_text = createFieldWithAutoSave('section_2_10_text',
-operatingPlanId as unknown as number);
+  operatingPlanId as unknown as number);
 const section_2_11_actualizacion = createFieldWithAutoSave('section_2_11_actualizacion',
-operatingPlanId as unknown as number);
+  operatingPlanId as unknown as number);
 const section_2_12_denominacion = createFieldWithAutoSave('section_2_12_denominacion',
-operatingPlanId as unknown as number);
+  operatingPlanId as unknown as number);
 const section_2_12_plan_estudios = createFieldWithAutoSave('section_2_12_plan_estudios',
-operatingPlanId as unknown as number);
+  operatingPlanId as unknown as number);
 const section_2_13_text = createFieldWithAutoSave('section_2_13_text',
-operatingPlanId as unknown as number);
+  operatingPlanId as unknown as number);
 const section_2_13_estrategias = createFieldWithAutoSave('section_2_13_estrategias',
-operatingPlanId as unknown as number);
+  operatingPlanId as unknown as number);
 const section_2_14_text = createFieldWithAutoSave('section_2_14_text',
-operatingPlanId as unknown as number);
+  operatingPlanId as unknown as number);
 const section_2_15_text = createFieldWithAutoSave('section_2_15_text',
-operatingPlanId as unknown as number);
+  operatingPlanId as unknown as number);
 const section_2_16_text = createFieldWithAutoSave('section_2_16_text',
-operatingPlanId as unknown as number);
+  operatingPlanId as unknown as number);
 const section_2_16_1_path = createFieldWithAutoSave('section_2_16_1_path',
-operatingPlanId as unknown as number);
+  operatingPlanId as unknown as number);
 const section_2_16_2_sumillas = createFieldWithAutoSave('section_2_16_2_sumillas',
-operatingPlanId as unknown as number);
+  operatingPlanId as unknown as number);
 const section_3_linea_investigaciones = createFieldWithAutoSave('section_3_linea_investigaciones',
   operatingPlanId as unknown as number);
 const section_3_linea_investigacion_with_docente = createFieldWithAutoSave('section_3_linea_investigacion_with_docente',
-operatingPlanId as unknown as number);
+  operatingPlanId as unknown as number);
 
+const section_1_text_comparison = computed(() =>
+  _.isEqual(formOperatingPlanFirstTemplate.value.section_1_text,
+    section_1_text.field.value));
+const section_1_1_text_comparison = computed(() =>
+  _.isEqual(formOperatingPlanFirstTemplate.value.section_1_1_text,
+    section_1_1_text.field.value));
+const section_1_2_path_comparison = computed(() =>
+  _.isEqual(formOperatingPlanFirstTemplate.value.section_1_2_path,
+    section_1_2_path.field.value));
+const section_1_2_text_comparison = computed(() =>
+  _.isEqual(formOperatingPlanFirstTemplate.value.section_1_2_text,
+    section_1_2_text.field.value));
+const section_1_3_foda_comparison = computed(() =>
+  _.isEqual(formOperatingPlanFirstTemplate.value.section_1_3_foda,
+    section_1_3_foda.field.value));
+const section_1_4_beneficios_comparison = computed(() =>
+  _.isEqual(formOperatingPlanFirstTemplate.value.section_1_4_beneficios,
+    section_1_4_beneficios.field.value));
+const section_2_1_programa_comparison = computed(() =>
+  _.isEqual(formOperatingPlanFirstTemplate.value.section_2_1_programa,
+    section_2_1_programa.field.value));
+const section_2_3_text_comparison = computed(() =>
+  _.isEqual(formOperatingPlanFirstTemplate.value.section_2_3_text,
+    section_2_3_text.field.value));
+const section_2_4_text_comparison = computed(() =>
+  _.isEqual(formOperatingPlanFirstTemplate.value.section_2_4_text,
+    section_2_4_text.field.value));
+const section_2_4_funcionamiento_list_comparison = computed(() =>
+  _.isEqual(formOperatingPlanFirstTemplate.value.section_2_4_funcionamiento_list,
+    section_2_4_funcionamiento_list.field.value));
+const section_2_5_text_comparison = computed(() =>
+  _.isEqual(formOperatingPlanFirstTemplate.value.section_2_5_text,
+    section_2_5_text.field.value));
+const section_2_6_objetivos_comparison = computed(() =>
+  _.isEqual(formOperatingPlanFirstTemplate.value.section_2_6_objetivos,
+    section_2_6_objetivos.field.value));
+const section_2_7_competencias_comparison = computed(() =>
+  _.isEqual(formOperatingPlanFirstTemplate.value.section_2_7_competencias,
+    section_2_7_competencias.field.value));
+const section_2_7_asignaturas_competencias_comparison = computed(() =>
+  _.isEqual(formOperatingPlanFirstTemplate.value.section_2_7_asignaturas_competencias,
+    section_2_7_asignaturas_competencias.field.value));
+const section_2_8_text_comparison = computed(() =>
+  _.isEqual(formOperatingPlanFirstTemplate.value.section_2_8_text,
+    section_2_8_text.field.value));
+const section_2_9_text_comparison = computed(() =>
+  _.isEqual(formOperatingPlanFirstTemplate.value.section_2_9_text,
+    section_2_9_text.field.value));
+const section_2_10_text_comparison = computed(() =>
+  _.isEqual(formOperatingPlanFirstTemplate.value.section_2_10_text,
+    section_2_10_text.field.value));
+const section_2_11_actualizacion_comparison = computed(() =>
+  _.isEqual(formOperatingPlanFirstTemplate.value.section_2_11_actualizacion,
+    section_2_11_actualizacion.field.value));
+const section_2_12_denominacion_comparison = computed(() =>
+  _.isEqual(formOperatingPlanFirstTemplate.value.section_2_12_denominacion,
+    section_2_12_denominacion.field.value));
+const section_2_12_plan_estudios_comparison = computed(() =>
+  _.isEqual(formOperatingPlanFirstTemplate.value.section_2_12_plan_estudios,
+    section_2_12_plan_estudios.field.value));
+const section_2_13_text_comparison = computed(() =>
+  _.isEqual(formOperatingPlanFirstTemplate.value.section_2_13_text,
+    section_2_13_text.field.value));
+const section_2_13_estrategias_comparison = computed(() =>
+  _.isEqual(formOperatingPlanFirstTemplate.value.section_2_13_estrategias,
+    section_2_13_estrategias.field.value));
+const section_2_14_text_comparison = computed(() =>
+  _.isEqual(formOperatingPlanFirstTemplate.value.section_2_14_text,
+    section_2_14_text.field.value));
+const section_2_15_text_comparison = computed(() =>
+  _.isEqual(formOperatingPlanFirstTemplate.value.section_2_15_text,
+    section_2_15_text.field.value));
+const section_2_16_text_comparison = computed(() =>
+  _.isEqual(formOperatingPlanFirstTemplate.value.section_2_16_text,
+    section_2_16_text.field.value));
+const section_2_16_1_path_comparison = computed(() =>
+  _.isEqual(formOperatingPlanFirstTemplate.value.section_2_16_1_path,
+    section_2_16_1_path.field.value));
+const section_2_16_2_sumillas_comparison = computed(() =>
+  _.isEqual(formOperatingPlanFirstTemplate.value.section_2_16_2_sumillas,
+    section_2_16_2_sumillas.field.value));
+const section_3_linea_investigaciones_comparison = computed(() =>
+  _.isEqual(formOperatingPlanFirstTemplate.value.section_3_linea_investigaciones,
+    section_3_linea_investigaciones.field.value));
+const section_3_linea_investigacion_with_docente_comparison = computed(() =>
+  _.isEqual(formOperatingPlanFirstTemplate.value.section_3_linea_investigacion_with_docente,
+    section_3_linea_investigacion_with_docente.field.value));
+
+/**
+  * Metodos
+  */
+// Upload Before
 function beforeSend(event: FileUploadBeforeSendEvent) {
-  event.xhr.setRequestHeader('Authorization', `Bearer ${token}`);
+  event.xhr.setRequestHeader('Authorization', `Bearer ${token.value}`);
   event.xhr.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
 }
-
+// Upload Organigrama
 const organigramaPath = ref<string | undefined>();
-const mallaCurricularPath = ref<string | undefined>();
-
 const uploadOrganigrama = (event: FileUploadUploadEvent) => {
   const response = JSON.parse(event.xhr.response);
   organigramaPath.value = response.code;
   toast.add({ severity: 'info', summary: 'Success', detail: 'File Uploaded', life: 3000 });
 };
-
-const uploadMallaCurricular = (event: FileUploadUploadEvent) => {
-  const response = JSON.parse(event.xhr.response);
-  mallaCurricularPath.value = response.code;
-  toast.add({ severity: 'info', summary: 'Success', detail: 'File Uploaded', life: 3000 });
-};
-
-const upload = (event: FileUploadUploadEvent, field: any) => {
-  console.log(field);
-  const response = JSON.parse(event.xhr.response);
-  field.value = response.code;
-  toast.add({ severity: 'info', summary: 'Success', detail: 'File Uploaded', life: 3000 });
-};
-
 const sendUploadOrganigrama = async (code: string | undefined, callback: () => void) => {
   if (code) {
     await useFetch(`http://localhost:8000/api/upload-file/${code}`, {
       async beforeFetch({ url, options, cancel}) {
         options.headers = {
           ...options.headers,
-          Authorization: `Bearer ${token}`,
+          Authorization: `Bearer ${token.value}`,
         }
         return {
           options,
@@ -171,25 +238,6 @@ const sendUploadOrganigrama = async (code: string | undefined, callback: () => v
     callback();
   }
 }
-
-const sendUploadMallaCurricular = async (code: string | undefined, callback: () => void) => {
-  if (code) {
-    await useFetch(`http://localhost:8000/api/upload-file/${code}`, {
-      async beforeFetch({ url, options, cancel}) {
-        options.headers = {
-          ...options.headers,
-          Authorization: `Bearer ${token}`,
-        }
-        return {
-          options,
-        }
-      },
-    }).get();
-    section_2_16_1_path.field.value = mallaCurricularPath.value;
-    callback();
-  }
-}
-
 const downloadOrganigrama = async () => {
   if (section_1_2_path.field.value !== '') {
     const authWindow = window.open('', '_blank');
@@ -197,12 +245,10 @@ const downloadOrganigrama = async () => {
       toast.add({ severity: 'error', summary: 'Error', detail: 'Popup blocked. Please allow popups for this site.' });
       return;
     }
-
     fetch(`http://localhost:8000/api/download/${section_1_2_path.field.value}`, {
       method: "GET",
       headers: {
-        'Authorization': `Bearer ${token}`,
-        // tus headers de autenticación
+        'Authorization': `Bearer ${token.value}`,
       }
     })
     .then(response => {
@@ -222,7 +268,30 @@ const downloadOrganigrama = async () => {
     });
   }
 }
-
+// Upload Malla Curricular
+const mallaCurricularPath = ref<string | undefined>();
+const uploadMallaCurricular = (event: FileUploadUploadEvent) => {
+  const response = JSON.parse(event.xhr.response);
+  mallaCurricularPath.value = response.code;
+  toast.add({ severity: 'info', summary: 'Success', detail: 'File Uploaded', life: 3000 });
+};
+const sendUploadMallaCurricular = async (code: string | undefined, callback: () => void) => {
+  if (code) {
+    await useFetch(`http://localhost:8000/api/upload-file/${code}`, {
+      async beforeFetch({ url, options, cancel}) {
+        options.headers = {
+          ...options.headers,
+          Authorization: `Bearer ${token.value}`,
+        }
+        return {
+          options,
+        }
+      },
+    }).get();
+    section_2_16_1_path.field.value = mallaCurricularPath.value;
+    callback();
+  }
+}
 const downloadMallaCurricular = async () => {
   if (section_2_16_1_path.field.value !== '') {
     const authWindow = window.open('', '_blank');
@@ -230,12 +299,10 @@ const downloadMallaCurricular = async () => {
       toast.add({ severity: 'error', summary: 'Error', detail: 'Popup blocked. Please allow popups for this site.' });
       return;
     }
-
     fetch(`http://localhost:8000/api/download/${section_2_16_1_path.field.value}`, {
       method: "GET",
       headers: {
-        'Authorization': `Bearer ${token}`,
-        // tus headers de autenticación
+        'Authorization': `Bearer ${token.value}`,
       }
     })
     .then(response => {
@@ -277,7 +344,19 @@ const downloadMallaCurricular = async () => {
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_1_title}}</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_1_title}}</div>
+                    <Tag
+                      v-if="section_1_text_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
                     @click="section_1_text.updateWithValidation"
                     :disabled="section_1_text.isSubmitting.value"/>
@@ -302,7 +381,19 @@ const downloadMallaCurricular = async () => {
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_1_1_title}}</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_1_1_title}}</div>
+                    <Tag
+                      v-if="section_1_1_text_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
                     @click="section_1_1_text.updateWithValidation"
                     :disabled="section_1_1_text.isSubmitting.value"/>
@@ -327,7 +418,19 @@ const downloadMallaCurricular = async () => {
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_1_2_title}}</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_1_2_title}}</div>
+                    <Tag
+                      v-if="section_1_2_text_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
                     @click="section_1_2_text.updateWithValidation"
                     :disabled="section_1_2_text.isSubmitting.value"/>
@@ -350,8 +453,21 @@ const downloadMallaCurricular = async () => {
                 </Editor>
                 <Divider />
                 <div class="flex flex-row justify-between items-center mb-4">
-                  <div class="font-semibold
-                    text-xl">Subir Organigrama</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">
+                      Subir Organigrama
+                    </div>
+                    <Tag
+                      v-if="section_1_2_path_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
                     @click="()=>sendUploadOrganigrama(organigramaPath, section_1_2_path.updateWithValidation)"
                     :disabled="section_1_2_path.isSubmitting.value"/>
@@ -378,7 +494,19 @@ const downloadMallaCurricular = async () => {
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_1_3_title}}</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_1_3_title}}</div>
+                    <Tag
+                      v-if="section_1_3_foda_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
                     @click="section_1_3_foda.updateWithValidation"
                     :disabled="section_1_3_foda.isSubmitting.value"/>
@@ -392,7 +520,19 @@ const downloadMallaCurricular = async () => {
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_1_4_title}}</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_1_4_title}}</div>
+                    <Tag
+                      v-if="section_1_4_beneficios_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
                     @click="section_1_4_beneficios.updateWithValidation"
                     :disabled="section_1_4_beneficios.isSubmitting.value"/>
@@ -413,7 +553,19 @@ const downloadMallaCurricular = async () => {
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_1_title}}</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_1_title}}</div>
+                    <Tag
+                      v-if="section_2_1_programa_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
                     @click="section_2_1_programa.updateWithValidation"
                     :disabled="section_2_1_programa.isSubmitting.value"/>
@@ -427,7 +579,19 @@ const downloadMallaCurricular = async () => {
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_2_title}}</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_2_title}}</div>
+                    <Tag
+                      v-if="section_1_1_text_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
                     @click="section_1_text.updateWithValidation"
                     :disabled="section_1_text.isSubmitting.value"/>
@@ -440,7 +604,19 @@ const downloadMallaCurricular = async () => {
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_3_title}}</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_3_title}}</div>
+                    <Tag
+                      v-if="section_2_3_text_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
                     @click="section_2_3_text.updateWithValidation"
                     :disabled="section_2_3_text.isSubmitting.value"/>
@@ -465,8 +641,21 @@ const downloadMallaCurricular = async () => {
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold
-                    text-xl">{{formOperatingPlanFirstTemplate.section_2_4_title}} (Descripcion)</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">
+                      {{formOperatingPlanFirstTemplate.section_2_4_title}} (Descripcion)
+                    </div>
+                    <Tag
+                      v-if="section_2_4_text_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
                     @click="section_2_4_text.updateWithValidation"
                     :disabled="section_2_4_text.isSubmitting.value"/>
@@ -488,9 +677,21 @@ const downloadMallaCurricular = async () => {
                 </Editor>
                 <Divider />
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold
-                    text-xl">{{formOperatingPlanFirstTemplate.section_2_4_title}} (Cuadro
-                    Comparativo)</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">
+                      {{formOperatingPlanFirstTemplate.section_2_4_title}} (Cuadro Comparativo)
+                    </div>
+                    <Tag
+                      v-if="section_2_4_funcionamiento_list_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
                     @click="section_2_4_funcionamiento_list.updateWithValidation"
                     :disabled="section_2_4_funcionamiento_list.isSubmitting.value"/>
@@ -504,7 +705,19 @@ const downloadMallaCurricular = async () => {
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_5_title}}</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_5_title}}</div>
+                    <Tag
+                      v-if="section_2_5_text_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
                     @click="section_2_5_text.updateWithValidation"
                     :disabled="section_2_5_text.isSubmitting.value"/>
@@ -537,7 +750,19 @@ const downloadMallaCurricular = async () => {
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_6_title}}</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_6_title}}</div>
+                    <Tag
+                      v-if="section_2_6_objetivos_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
                     @click="section_2_6_objetivos.updateWithValidation"
                     :disabled="section_2_6_objetivos.isSubmitting.value"/>
@@ -551,7 +776,19 @@ const downloadMallaCurricular = async () => {
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_7_title}}</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_7_title}}</div>
+                    <Tag
+                      v-if="section_2_7_competencias_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
                     @click="section_2_7_competencias.updateWithValidation"
                     :disabled="section_2_7_competencias.isSubmitting.value"/>
@@ -562,8 +799,21 @@ const downloadMallaCurricular = async () => {
                 <ArrayCompetenciaForm v-model="section_2_7_competencias.field.value" />
                 <Divider />
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold
-                    text-xl">{{formOperatingPlanFirstTemplate.section_2_7_title}} - Asignaturas</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">
+                      {{formOperatingPlanFirstTemplate.section_2_7_title}} - Asignaturas
+                    </div>
+                    <Tag
+                      v-if="section_2_7_asignaturas_competencias"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
                     @click="section_2_7_asignaturas_competencias.updateWithValidation"
                     :disabled="section_2_7_asignaturas_competencias.isSubmitting.value"/>
@@ -577,7 +827,19 @@ const downloadMallaCurricular = async () => {
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_8_title}}</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_8_title}}</div>
+                    <Tag
+                      v-if="section_2_8_text_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
                     @click="section_2_8_text.updateWithValidation"
                     :disabled="section_2_8_text.isSubmitting.value"/>
@@ -602,7 +864,19 @@ const downloadMallaCurricular = async () => {
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_9_title}}</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_9_title}}</div>
+                    <Tag
+                      v-if="section_2_9_text_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
                     @click="section_2_9_text.updateWithValidation"
                     :disabled="section_2_9_text.isSubmitting.value"/>
@@ -627,7 +901,19 @@ const downloadMallaCurricular = async () => {
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_10_title}}</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_10_title}}</div>
+                    <Tag
+                      v-if="section_2_10_text_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
                     @click="section_2_10_text.updateWithValidation"
                     :disabled="section_2_10_text.isSubmitting.value"/>
@@ -662,7 +948,19 @@ const downloadMallaCurricular = async () => {
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_11_title}}</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_11_title}}</div>
+                    <Tag
+                      v-if="section_2_11_actualizacion_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
                     @click="section_2_11_actualizacion.updateWithValidation"
                     :disabled="section_2_11_actualizacion.isSubmitting.value"/>
@@ -676,7 +974,19 @@ const downloadMallaCurricular = async () => {
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_12_title}}</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_12_title}}</div>
+                    <Tag
+                      v-if="section_2_12_denominacion_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
                     @click="section_2_12_denominacion.updateWithValidation"
                     :disabled="section_2_12_denominacion.isSubmitting.value"/>
@@ -687,8 +997,20 @@ const downloadMallaCurricular = async () => {
                 <ProgramaGradoForm v-model="section_2_12_denominacion.field.value" />
                 <Divider />
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold text-xl">
-                    {{formOperatingPlanFirstTemplate.section_2_12_title}} - Detalles
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">
+                      {{formOperatingPlanFirstTemplate.section_2_12_title}} - Detalles
+                    </div>
+                    <Tag
+                      v-if="section_2_12_plan_estudios"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
                   </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
                     @click="section_2_12_plan_estudios.updateWithValidation"
@@ -700,7 +1022,19 @@ const downloadMallaCurricular = async () => {
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_13_title}}</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_13_title}}</div>
+                    <Tag
+                      v-if="section_2_13_estrategias_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
                     @click="section_2_13_estrategias.updateWithValidation"
                     :disabled="section_2_13_estrategias.isSubmitting.value"/>
@@ -714,7 +1048,19 @@ const downloadMallaCurricular = async () => {
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_14_title}}</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_14_title}}</div>
+                    <Tag
+                      v-if="section_2_14_text_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
                     @click="section_2_14_text.updateWithValidation"
                     :disabled="section_2_14_text.isSubmitting.value"/>
@@ -739,7 +1085,19 @@ const downloadMallaCurricular = async () => {
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_15_title}}</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_15_title}}</div>
+                    <Tag
+                      v-if="section_2_15_text_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
                     @click="section_2_15_text.updateWithValidation"
                     :disabled="section_2_15_text.isSubmitting.value"/>
@@ -774,7 +1132,19 @@ const downloadMallaCurricular = async () => {
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_16_title}}</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_16_title}}</div>
+                    <Tag
+                      v-if="section_2_16_text_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
                     @click="section_2_16_text.updateWithValidation"
                     :disabled="section_2_16_text.isSubmitting.value"/>
@@ -799,7 +1169,19 @@ const downloadMallaCurricular = async () => {
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_16_1_title}}</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_16_1_title}}</div>
+                    <Tag
+                      v-if="section_2_16_1_path_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
                     @click="()=>sendUploadMallaCurricular(mallaCurricularPath, section_2_16_1_path.updateWithValidation)"
                     :disabled="section_2_16_1_path.isSubmitting.value"/>
@@ -827,7 +1209,19 @@ const downloadMallaCurricular = async () => {
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_16_2_title}}</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_2_16_2_title}}</div>
+                    <Tag
+                      v-if="section_2_16_2_sumillas_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
                     @click="section_2_16_2_sumillas.updateWithValidation"
                     :disabled="section_2_16_2_sumillas.isSubmitting.value"/>
@@ -851,7 +1245,19 @@ const downloadMallaCurricular = async () => {
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_3_title}}</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">{{formOperatingPlanFirstTemplate.section_3_title}}</div>
+                    <Tag
+                      v-if="section_3_linea_investigaciones_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
                     @click="section_3_linea_investigaciones.updateWithValidation"
                     :disabled="section_3_linea_investigaciones.isSubmitting.value"/>
@@ -863,7 +1269,19 @@ const downloadMallaCurricular = async () => {
                   v-model="section_3_linea_investigaciones.field.value" />
                 <Divider />
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold text-xl">Lineas de Investigacion con Docentes</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">Lineas de Investigacion con Docentes</div>
+                    <Tag
+                      v-if="section_3_linea_investigacion_with_docente_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
                     @click="section_3_linea_investigacion_with_docente.updateWithValidation"
                     :disabled="section_3_linea_investigacion_with_docente.isSubmitting.value"/>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeMount, onMounted, ref, watch } from 'vue';
+import { onMounted, ref, watch } from 'vue';
 import EstudianteSemestreInput from './EstudianteSemestreInput.vue';
 
 interface EstudianteSemestre {
@@ -32,7 +32,15 @@ onMounted(() => {
       initialEstudianteSemestre
     ];
     emit('update:modelValue', newItems);
+    semestres.value = 4;
   }
+  else if (props.modelValue.length === 4 || props.modelValue.length === 6){
+    semestres.value = props.modelValue.length;
+  }
+  else {
+    semestres.value = 4;
+  }
+
 });
 
 const options = ref([
@@ -40,15 +48,15 @@ const options = ref([
   { label: "6 Semestres", value: 6},
 ]);
 
-const semestres = ref(4);
+const semestres = ref(0);
 
-watch(semestres, (newValue) => {
+watch(semestres, (prevValue, newValue) => {
   if (newValue === 4) {
-    const newItems = props.modelValue.slice(0, -2);
+    const newItems = props.modelValue.slice(0, 4);
     emit('update:modelValue', newItems);
   } else if (newValue === 6) {
     const newItems = [
-      ...props.modelValue,
+      ...props.modelValue.slice(0, 4),
       initialEstudianteSemestre,
       initialEstudianteSemestre,
     ];
@@ -65,7 +73,7 @@ const updateItem = (index: number, value: EstudianteSemestre) => {
 </script>
 <template>
   <div class="flex flex-row justify-start items-center gap-4 mt-2 mb-2">
-    <SelectButton v-model="semestres" :options="options" option-label="label" option-value="value" />
+    <SelectButton v-model="semestres" :options="options" option-label="label" option-value="value" :allowEmpty="false" />
   </div>
   <div class="flex flex-col overflow-x-auto">
     <div class="container-table" :class="semestres === 4 ?`four-column`: `six-column`">
@@ -75,8 +83,6 @@ const updateItem = (index: number, value: EstudianteSemestre) => {
       <InputText type="text" value="Estudiantes" disabled />
       <template v-for="(item, index) in modelValue" :key="index">
         <EstudianteSemestreInput
-          class="grow"
-          type="text"
           :modelValue="item"
           @update:modelValue="(value) => updateItem(index, value as EstudianteSemestre)"
         />
@@ -92,11 +98,11 @@ const updateItem = (index: number, value: EstudianteSemestre) => {
 }
 
 .container-table.four-column {
-  grid-template-columns: 132px repeat(4, 96px);
+  grid-template-columns: 132px repeat(4, minmax(96px, 1fr));
 }
 
 .container-table.six-column {
-  grid-template-columns: 132px repeat(6, 96px);
+  grid-template-columns: 132px repeat(6, minmax(96px, 1fr));
 }
 
 .container-table__item-a {

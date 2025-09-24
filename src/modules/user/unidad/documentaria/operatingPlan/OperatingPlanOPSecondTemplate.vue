@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import * as _ from 'lodash';
 import { useRoute } from 'vue-router';
 import type { OperatingPlanSecondTemplate } from '@/core/models/OperatingPlanSecondTemplate';
@@ -16,28 +16,22 @@ import ArrayAmbienteForm from './components/operatingPlanSecondTemplate/ArrayAmb
 import ArrayAmbienteDestinadoForm from './components/operatingPlanSecondTemplate/ArrayAmbienteDestinadoForm.vue';
 import ArrayPerfilDocenteForm from './components/operatingPlanSecondTemplate/ArrayPerfilDocenteForm.vue';
 import ArrayRequerimientoForm from './components/operatingPlanSecondTemplate/ArrayRequerimientoForm.vue';
+import { useToast } from 'primevue';
 
 const {
-  // Estado
-  loading,
-  error,
-  values,
-  errors,
-  isSubmitting,
-  isFieldSaving,
-
-  // Methods
   loadOperatingPlanSecondTemplateData,
-  saveField,
-  saveFields,
-  saveSection,
   createFieldWithAutoSave
 } = useOperatingPlanSecondTemplateForm();
 
-const operatingPlanSecondTemplateService = useOperatingPlanSecondTemplateService();
+const toast = useToast();
 const route = useRoute();
-const formOperatingPlanSecondTemplate = ref<Partial<OperatingPlanSecondTemplate>>({});
+const operatingPlanSecondTemplateService = useOperatingPlanSecondTemplateService();
+
+// Route
 const {operatingPlanId} = route.params;
+
+// Values
+const formOperatingPlanSecondTemplate = ref<Partial<OperatingPlanSecondTemplate>>({});
 
 // Init
 const load = ref(true);
@@ -45,7 +39,8 @@ const load = ref(true);
 onMounted(async() => {
   try{
     await loadOperatingPlanSecondTemplateData(operatingPlanId as unknown as number);
-    formOperatingPlanSecondTemplate.value = operatingPlanSecondTemplateService.operatingPlanSecondTemplate;
+    formOperatingPlanSecondTemplate.value =
+      operatingPlanSecondTemplateService.operatingPlanSecondTemplate;
   }
   catch (error) {
     console.log(error);
@@ -55,6 +50,7 @@ onMounted(async() => {
   }
 });
 
+// Fields
 const section_1_text = createFieldWithAutoSave('section_1_text',
   operatingPlanId as unknown as number);
 const section_2_text = createFieldWithAutoSave('section_2_text',
@@ -86,6 +82,52 @@ const section_6_listado_docentes = createFieldWithAutoSave('section_6_listado_do
 const section_6_requerimientos = createFieldWithAutoSave('section_6_requerimientos',
   operatingPlanId as unknown as number);
 
+const section_1_text_comparison = computed(() =>
+_.isEqual(formOperatingPlanSecondTemplate.value.section_1_text,
+section_1_text.field.value));
+const section_2_text_comparison = computed(() =>
+_.isEqual(formOperatingPlanSecondTemplate.value.section_2_text,
+section_2_text.field.value));
+const section_3_text_comparison = computed(() =>
+_.isEqual(formOperatingPlanSecondTemplate.value.section_3_text,
+section_3_text.field.value));
+const section_4_1_text_comparison = computed(() =>
+_.isEqual(formOperatingPlanSecondTemplate.value.section_4_1_text,
+section_4_1_text.field.value));
+const section_4_2_text_comparison = computed(() =>
+_.isEqual(formOperatingPlanSecondTemplate.value.section_4_2_text,
+section_4_2_text.field.value));
+const section_4_2_estudiantes_semestre_comparison = computed(() =>
+_.isEqual(formOperatingPlanSecondTemplate.value.section_4_2_estudiantes_semestre,
+section_4_2_estudiantes_semestre.field.value));
+const section_4_2_flujo_ingresos_comparison = computed(() =>
+_.isEqual(formOperatingPlanSecondTemplate.value.section_4_2_flujo_ingresos,
+section_4_2_flujo_ingresos.field.value));
+const section_4_2_flujo_egresos_comparison = computed(() =>
+_.isEqual(formOperatingPlanSecondTemplate.value.section_4_2_flujo_egresos,
+section_4_2_flujo_egresos.field.value));
+const section_4_2_distribucion_ingresos_comparison = computed(() =>
+_.isEqual(formOperatingPlanSecondTemplate.value.section_4_2_distribucion_ingresos,
+section_4_2_distribucion_ingresos.field.value));
+const section_5_necesidades_aula_comparison = computed(() =>
+_.isEqual(formOperatingPlanSecondTemplate.value.section_5_necesidades_aula,
+section_5_necesidades_aula.field.value));
+const section_5_ratio_estudiantes_comparison = computed(() =>
+_.isEqual(formOperatingPlanSecondTemplate.value.section_5_ratio_estudiantes,
+section_5_ratio_estudiantes.field.value));
+const section_5_ambientes_comparison = computed(() =>
+_.isEqual(formOperatingPlanSecondTemplate.value.section_5_ambientes,
+section_5_ambientes.field.value));
+const section_5_ambientes_destinados_comparison = computed(() =>
+_.isEqual(formOperatingPlanSecondTemplate.value.section_5_ambientes_destinados,
+section_5_ambientes_destinados.field.value));
+const section_6_listado_docentes_comparison = computed(() =>
+_.isEqual(formOperatingPlanSecondTemplate.value.section_6_listado_docentes,
+section_6_listado_docentes.field.value));
+const section_6_requerimientos_comparison = computed(() =>
+_.isEqual(formOperatingPlanSecondTemplate.value.section_6_requerimientos,
+section_6_requerimientos.field.value));
+
 </script>
 <template>
   <div v-if="!load">
@@ -105,7 +147,19 @@ const section_6_requerimientos = createFieldWithAutoSave('section_6_requerimient
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold text-xl">{{formOperatingPlanSecondTemplate.section_1_title}}</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">{{formOperatingPlanSecondTemplate.section_1_title}}</div>
+                    <Tag
+                      v-if="section_1_text_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
                     @click="section_1_text.updateWithValidation"
                     :disabled="section_1_text.isSubmitting.value"/>
@@ -130,7 +184,19 @@ const section_6_requerimientos = createFieldWithAutoSave('section_6_requerimient
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold text-xl">{{formOperatingPlanSecondTemplate.section_2_title}}</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">{{formOperatingPlanSecondTemplate.section_2_title}}</div>
+                    <Tag
+                      v-if="section_2_text_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
                     @click="section_2_text.updateWithValidation"
                     :disabled="section_2_text.isSubmitting.value"/>
@@ -155,7 +221,19 @@ const section_6_requerimientos = createFieldWithAutoSave('section_6_requerimient
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold text-xl">{{formOperatingPlanSecondTemplate.section_3_title}}</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">{{formOperatingPlanSecondTemplate.section_3_title}}</div>
+                    <Tag
+                      v-if="section_3_text_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
                     @click="section_3_text.updateWithValidation"
                     :disabled="section_3_text.isSubmitting.value"/>
@@ -180,7 +258,19 @@ const section_6_requerimientos = createFieldWithAutoSave('section_6_requerimient
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold text-xl">{{formOperatingPlanSecondTemplate.section_4_1_title}}</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">{{formOperatingPlanSecondTemplate.section_4_1_title}}</div>
+                    <Tag
+                      v-if="section_4_1_text_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
                     @click="section_4_1_text.updateWithValidation"
                     :disabled="section_4_1_text.isSubmitting.value"/>
@@ -212,7 +302,19 @@ const section_6_requerimientos = createFieldWithAutoSave('section_6_requerimient
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold text-xl">{{formOperatingPlanSecondTemplate.section_4_2_title}}</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">{{formOperatingPlanSecondTemplate.section_4_2_title}}</div>
+                    <Tag
+                      v-if="section_4_2_text_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
                     @click="section_4_2_text.updateWithValidation"
                     :disabled="section_4_2_text.isSubmitting.value"/>
@@ -237,7 +339,19 @@ const section_6_requerimientos = createFieldWithAutoSave('section_6_requerimient
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold text-xl">Resumen Estudiantes por Semestre</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">Resumen Estudiantes por Semestre</div>
+                    <Tag
+                      v-if="section_4_2_estudiantes_semestre_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
                     @click="section_4_2_estudiantes_semestre.updateWithValidation"
                     :disabled="section_4_2_estudiantes_semestre.isSubmitting.value"/>
@@ -245,13 +359,28 @@ const section_6_requerimientos = createFieldWithAutoSave('section_6_requerimient
                 <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
                   Complete el Resumen de Estudiantes por Semestre
                 </Message>
-                <ArrayEstudianteSemestreForm v-model="section_4_2_estudiantes_semestre.field.value" />
+                <ArrayEstudianteSemestreForm
+                  v-model="section_4_2_estudiantes_semestre.field.value"
+                  v-bind="section_4_2_estudiantes_semestre.fieldProps"
+                />
               </div>
               <!-- Flujo de Ingresos -->
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold text-xl">Flujo de Ingresos</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">Flujo de Ingresos</div>
+                    <Tag
+                      v-if="section_4_2_flujo_ingresos_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
                     @click="section_4_2_flujo_ingresos.updateWithValidation"
                     :disabled="section_4_2_flujo_ingresos.isSubmitting.value"/>
@@ -259,13 +388,28 @@ const section_6_requerimientos = createFieldWithAutoSave('section_6_requerimient
                 <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
                   Complete el Flujo de Ingresos
                 </Message>
-                <ArrayFlujoIngresoForm v-model="section_4_2_flujo_ingresos.field.value" />
+                <ArrayFlujoIngresoForm
+                  v-model="section_4_2_flujo_ingresos.field.value"
+                  v-bind="section_4_2_flujo_ingresos.fieldProps"
+                />
               </div>
               <!-- Flujo de Egresos -->
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold text-xl">Flujo de Egresos</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">Flujo de Egresos</div>
+                    <Tag
+                      v-if="section_4_2_flujo_egresos_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
                     @click="section_4_2_flujo_egresos.updateWithValidation"
                     :disabled="section_4_2_flujo_egresos.isSubmitting.value"/>
@@ -273,13 +417,28 @@ const section_6_requerimientos = createFieldWithAutoSave('section_6_requerimient
                 <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
                   Complete el Flujo de Ingresos
                 </Message>
-                <ArrayFlujoEgresoForm v-model="section_4_2_flujo_egresos.field.value" />
+                <ArrayFlujoEgresoForm
+                  v-model="section_4_2_flujo_egresos.field.value"
+                  v-bind="section_4_2_flujo_egresos.fieldProps"
+                />
               </div>
               <!-- Distribucion de Ingresos -->
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold text-xl">Distribucion de Ingresos</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">Distribucion de Ingresos</div>
+                    <Tag
+                      v-if="section_4_2_distribucion_ingresos_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
                     @click="section_4_2_distribucion_ingresos.updateWithValidation"
                     :disabled="section_4_2_distribucion_ingresos.isSubmitting.value"/>
@@ -287,7 +446,10 @@ const section_6_requerimientos = createFieldWithAutoSave('section_6_requerimient
                 <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
                   Complete la Distribucion de Ingresos
                 </Message>
-                <ArrayDistribucionIngresoForm v-model="section_4_2_distribucion_ingresos.field.value" />
+                <ArrayDistribucionIngresoForm
+                  v-model="section_4_2_distribucion_ingresos.field.value"
+                  v-bind="section_4_2_distribucion_ingresos.fieldProps"
+                />
               </div>
             </div>
             <div class="flex pt-6 justify-between">
@@ -301,61 +463,118 @@ const section_6_requerimientos = createFieldWithAutoSave('section_6_requerimient
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold text-xl">Necesida de Aula</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">Necesida de Aula</div>
+                    <Tag
+                      v-if="section_5_necesidades_aula_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
-                    @click="section_4_2_text.updateWithValidation"
-                    :disabled="section_4_2_text.isSubmitting.value"/>
+                    @click="section_5_necesidades_aula.updateWithValidation"
+                    :disabled="section_5_necesidades_aula.isSubmitting.value"/>
                 </div>
                 <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
                   Complete la Necesidad del Aula
                 </Message>
-                <ArrayNecesidadAulaForm v-model="section_5_necesidades_aula.field.value" />
+                <ArrayNecesidadAulaForm
+                  v-model="section_5_necesidades_aula.field.value"
+                  v-bind="section_5_necesidades_aula.fieldProps"
+                />
               </div>
               <!-- Ratio Estudiantes -->
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold text-xl">Ratio Estudiantes</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">Ratio Estudiantes</div>
+                    <Tag
+                      v-if="section_5_ratio_estudiantes_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
-                    @click="section_4_2_text.updateWithValidation"
-                    :disabled="section_4_2_text.isSubmitting.value"/>
+                    @click="section_5_ratio_estudiantes.updateWithValidation"
+                    :disabled="section_5_ratio_estudiantes.isSubmitting.value"/>
                 </div>
                 <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
                   Complete la Necesidad del Aula
                 </Message>
-                <ArrayRatioSemestreForm v-model="section_5_ratio_estudiantes.field.value" />
+                <ArrayRatioSemestreForm
+                  v-model="section_5_ratio_estudiantes.field.value"
+                  v-bind="section_5_ratio_estudiantes.fieldProps"
+                />
               </div>
               <!-- Ambientes a utilizar -->
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold text-xl">Ambientes a utilizar</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">Ambientes a utilizar</div>
+                    <Tag
+                      v-if="section_5_ambientes_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
-                    @click="section_4_2_text.updateWithValidation"
-                    :disabled="section_4_2_text.isSubmitting.value"/>
+                    @click="section_5_ambientes.updateWithValidation"
+                    :disabled="section_5_ambientes.isSubmitting.value"/>
                 </div>
                 <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
                   Complete la Necesidad del Aula
                 </Message>
-                <ArrayAmbienteForm v-model="section_5_ambientes.field.value" />
+                <ArrayAmbienteForm
+                  v-model="section_5_ambientes.field.value"
+                  v-bind="section_5_ambientes.fieldProps"
+                />
               </div>
               <!-- Ambientes destinados por el uso del Programa -->
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold text-xl">Ambientes Destinados para el uso del Programa</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">Ambientes Destinados para el uso del Programa</div>
+                    <Tag
+                      v-if="section_5_ambientes_destinados_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
-                    @click="section_4_2_text.updateWithValidation"
-                    :disabled="section_4_2_text.isSubmitting.value"/>
+                    @click="section_5_ambientes_destinados.updateWithValidation"
+                    :disabled="section_5_ambientes_destinados.isSubmitting.value"/>
                 </div>
                 <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
                   Complete la Necesidad del Aula
                 </Message>
-                <ArrayAmbienteDestinadoForm v-model="section_5_ambientes_destinados.field.value" />
+                <ArrayAmbienteDestinadoForm
+                  v-model="section_5_ambientes_destinados.field.value"
+                  v-bind="section_5_ambientes_destinados.fieldProps"
+                />
               </div>
-
-
-
             </div>
             <div class="flex pt-6 justify-between">
               <Button label="Back" severity="secondary" icon="pi pi-arrow-left"
@@ -370,29 +589,59 @@ const section_6_requerimientos = createFieldWithAutoSave('section_6_requerimient
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold text-xl">Listado de Docentes</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">Listado de Docentes</div>
+                    <Tag
+                      v-if="section_6_listado_docentes_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
-                    @click="section_4_2_text.updateWithValidation"
-                    :disabled="section_4_2_text.isSubmitting.value"/>
+                    @click="section_6_listado_docentes.updateWithValidation"
+                    :disabled="section_6_listado_docentes.isSubmitting.value"/>
                 </div>
                 <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
                   Complete la Necesidad del Aula
                 </Message>
-                <ArrayPerfilDocenteForm v-model="section_6_listado_docentes.field.value" />
+                <ArrayPerfilDocenteForm
+                  v-model="section_6_listado_docentes.field.value"
+                  v-bind="section_6_listado_docentes.fieldProps"
+                />
               </div>
               <!-- Requerimientos -->
               <div class="flex flex-col border-2 border-dashed border-surface-200
                 dark:border-surface-700 rounded p-4 w-full">
                 <div class="flex flex-row justify-between items-center">
-                  <div class="font-semibold text-xl">Requerimietnos</div>
+                  <div class="flex flex-col space-y-2">
+                    <div class="font-semibold text-xl">Requerimietnos</div>
+                    <Tag
+                      v-if="section_6_requerimientos_comparison"
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-check" severity="success" value="Guardado">
+                    </Tag>
+                    <Tag
+                      v-else
+                      class="w-36 max-w-36 min-w-36"
+                      icon="pi pi-exclamation-triangle" severity="warn" value="Modificado"
+                    ></Tag>
+                  </div>
                   <Button label="Guardar" icon="pi pi-save" iconPos="top"
-                    @click="section_4_2_text.updateWithValidation"
-                    :disabled="section_4_2_text.isSubmitting.value"/>
+                    @click="section_6_requerimientos.updateWithValidation"
+                    :disabled="section_6_requerimientos.isSubmitting.value"/>
                 </div>
                 <Message severity="info" size="large" icon="pi pi-info-circle" class="mt-4 mb-4">
                   Complete la Necesidad del Aula
                 </Message>
-                <ArrayRequerimientoForm v-model="section_6_requerimientos.field.value" />
+                <ArrayRequerimientoForm
+                  v-model="section_6_requerimientos.field.value"
+                  v-bind="section_6_requerimientos.fieldProps"
+                />
               </div>
             </div>
             <div class="flex pt-6 justify-between">

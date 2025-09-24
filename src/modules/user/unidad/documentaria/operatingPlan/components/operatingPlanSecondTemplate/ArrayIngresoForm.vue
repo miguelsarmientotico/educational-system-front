@@ -44,7 +44,6 @@ const addItem = () => {
     ...initialFlujoIngreso,
     ingresos: ingresos
   }];
-  console.log('init', newItems);
   emit('update:modelValue', newItems);
 }
 
@@ -86,7 +85,7 @@ const options = ref([
 </script>
 <template>
   <div class="flex flex-row justify-start items-center gap-4 mt-2">
-    <SelectButton v-model="semestres" :options="options" option-label="label" option-value="value" />
+    <SelectButton v-model="semestres" :options="options" option-label="label" option-value="value" :allowEmpty="false" />
   </div>
   <div v-if="isValidate">
     <div class="flex flex-row justify-start items-center gap-4 mt-2">

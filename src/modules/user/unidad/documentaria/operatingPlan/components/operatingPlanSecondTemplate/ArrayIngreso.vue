@@ -32,8 +32,8 @@ watch(
   } else if (newValue === 6) {
     const newItems = [
       ...props.modelValue,
-      initialIngreso,
-      initialIngreso,
+        {...initialIngreso},
+        {...initialIngreso},
     ];
     emit('update:modelValue', newItems);
   }

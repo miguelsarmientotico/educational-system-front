@@ -152,123 +152,123 @@ class Requerimiento {
 
 export class OperatingPlanSecondTemplate {
   @Expose()
-  public readonly id: string = '';
+  public readonly id?: string;
 
   @Expose()
-  public operatingPlanId: number = 0;
+  public operating_plan_id?: number;
 
   @Expose()
-  public caratula_code_latex: string = '';
+  public caratula_code_latex?: string;
 
   //Section 1
   @Expose()
-  public section_1_code_latex: string = '';
+  public section_1_code_latex?: string;
   @Expose()
-  public section_1_guide: string = '';
+  public section_1_guide?: string;
 
   @Expose()
-  public section_1_title: string = '';
+  public section_1_title?: string;
   @Expose()
-  public section_1_text: string = '';
+  public section_1_text?: string;
 
   //Section 2
   @Expose()
-  public section_2_code_latex: string = '';
+  public section_2_code_latex?: string;
   @Expose()
-  public section_2_guide: string = '';
+  public section_2_guide?: string;
 
   @Expose()
-  public section_2_title: string = '';
+  public section_2_title?: string;
   @Expose()
-  public section_2_text: string = '';
+  public section_2_text?: string;
 
   //Section 3
   @Expose()
-  public section_3_code_latex: string = '';
+  public section_3_code_latex?: string;
   @Expose()
-  public section_3_guide: string = '';
+  public section_3_guide?: string;
 
   @Expose()
-  public section_3_title: string = '';
+  public section_3_title?: string;
   @Expose()
-  public section_3_text: string = '';
+  public section_3_text?: string;
 
   //Section 4
   @Expose()
-  public section_4_code_latex: string = '';
+  public section_4_code_latex?: string;
 
   @Expose()
-  public section_4_title: string = '';
+  public section_4_title?: string;
 
   //Section 4.1
   @Expose()
-  public section_4_1_code_latex: string = '';
+  public section_4_1_code_latex?: string;
   @Expose()
-  public section_4_1_guide: string = '';
+  public section_4_1_guide?: string;
 
   @Expose()
-  public section_4_1_title: string = '';
+  public section_4_1_title?: string;
   @Expose()
-  public section_4_1_text: string = '';
+  public section_4_1_text?: string;
 
   //Section 4.2
   @Expose()
-  public section_4_2_code_latex: string = '';
+  public section_4_2_code_latex?: string;
   @Expose()
-  public section_4_2_guide: string = '';
+  public section_4_2_guide?: string;
 
   @Expose()
-  public section_4_2_title: string = '';
+  public section_4_2_title?: string;
   @Expose()
-  public section_4_2_text: string = '';
+  public section_4_2_text?: string;
 
   @Expose()
   @Type(() => EstudianteSemestre)
-  public section_4_2_estudiantes_semestre: EstudianteSemestre[] = [];
+  public section_4_2_estudiantes_semestre?: EstudianteSemestre[] = [];
   @Expose()
   @Type(() => FlujoIngreso)
-  public section_4_2_flujo_ingresos: FlujoIngreso[] = [];
+  public section_4_2_flujo_ingresos?: FlujoIngreso[] = [];
   @Expose()
   @Type(() => FlujoEgreso)
-  public section_4_2_flujo_egresos: FlujoEgreso[] = [];
+  public section_4_2_flujo_egresos?: FlujoEgreso[] = [];
   @Expose()
   @Type(() => Caja)
-  public section_4_2_flujo_caja: Caja[] = [];
+  public section_4_2_flujo_caja?: Caja[] = [];
   @Expose()
   @Type(() => DistribucionIngreso)
-  public section_4_2_distribucion_ingresos: DistribucionIngreso[] = [];
+  public section_4_2_distribucion_ingresos?: DistribucionIngreso[] = [];
 
   @Expose()
-  public section_5_code_latex: string = '';
+  public section_5_code_latex?: string;
   @Expose()
-  public section_5_guide: string = '';
+  public section_5_guide?: string;
   @Expose()
-  public section_5_title: string = '';
+  public section_5_title?: string;
   @Expose()
   @Type(() => NecesidadAula)
-  public section_5_necesidades_aula: NecesidadAula[] = [];
+  public section_5_necesidades_aula?: NecesidadAula[] = [];
   @Expose()
   @Type(() => RatioSemestre)
-  public section_5_ratio_estudiantes: RatioSemestre[] = [];
+  public section_5_ratio_estudiantes?: RatioSemestre[] = [];
   @Expose()
   @Type(() => Ambiente)
-  public section_5_ambientes: Ambiente[] = [];
+  public section_5_ambientes?: Ambiente[] = [];
   @Expose()
   @Type(() => AmbienteDestinado)
-  public section_5_ambientes_destinados: AmbienteDestinado[] = [];
+  public section_5_ambientes_destinados?: AmbienteDestinado[] = [];
 
   @Expose()
-  public section_6_code_latex: string = '';
+  public section_6_code_latex?: string;
   @Expose()
-  public section_6_guide: string = '';
+  public section_6_guide?: string;
   @Expose()
-  public section_6_title: string = '';
+  public section_6_title?: string;
   @Expose()
   @Type(() => PerfilDocente)
-  public section_6_listado_docentes: PerfilDocente[] = [];
+  public section_6_listado_docentes?: PerfilDocente[] = [];
   @Expose()
   @Type(() => Requerimiento)
-  public section_6_requerimientos: Requerimiento[] = [];
+  public section_6_requerimientos?: Requerimiento[] = [];
 
   constructor(partial: Partial<OperatingPlanSecondTemplate>) {
     Object.assign(this, partial);

@@ -33,6 +33,13 @@ onMounted(() => {
       initialRatioSemestre
     ];
     emit('update:modelValue', newItems);
+    semestres.value = 4;
+  }
+  else if (props.modelValue.length === 4 || props.modelValue.length === 6){
+    semestres.value = props.modelValue.length;
+  }
+  else {
+    semestres.value = 4;
   }
 });
 
@@ -41,15 +48,15 @@ const options = ref([
   { label: "6 Semestres", value: 6},
 ]);
 
-const semestres = ref(4);
+const semestres = ref(0);
 
-watch(semestres, (newValue) => {
+watch(semestres, (prevValue, newValue) => {
   if (newValue === 4) {
-    const newItems = props.modelValue.slice(0, -2);
+    const newItems = props.modelValue.slice(0, 4);
     emit('update:modelValue', newItems);
   } else if (newValue === 6) {
     const newItems = [
-      ...props.modelValue,
+      ...props.modelValue.slice(0, 4),
       initialRatioSemestre,
       initialRatioSemestre,
     ];
@@ -65,8 +72,8 @@ const updateItem = (index: number, value: RatioSemestre) => {
 
 </script>
 <template>
-  <div class="flex flex-row justify-start items-center gap-4 mt-2">
-    <SelectButton v-model="semestres" :options="options" option-label="label" option-value="value" />
+  <div class="flex flex-row justify-start items-center gap-4 mt-2 mb-2">
+    <SelectButton v-model="semestres" :options="options" option-label="label" option-value="value" :allowEmpty="false" />
   </div>
   <div class="flex flex-col overflow-x-auto">
   <div class="container-table" :class="semestres === 4 ?`four-column`: `six-column`">
@@ -93,11 +100,11 @@ const updateItem = (index: number, value: RatioSemestre) => {
 }
 
 .container-table.four-column {
-  grid-template-columns: 132px repeat(4, 92px);
+  grid-template-columns: 152px repeat(4, minmax(92px, 1fr));
 }
 
 .container-table.six-column {
-  grid-template-columns: 132px repeat(6, 92px);
+  grid-template-columns: 152px repeat(6, minmax(92px, 1fr));
 }
 
 .container-table__item-a {

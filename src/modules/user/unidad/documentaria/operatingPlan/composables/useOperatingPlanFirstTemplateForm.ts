@@ -4,6 +4,7 @@ import { operatingPlanFirstTemplateSchema } from '../operatingPlanFirstTemplate-
 import { initialOperatingPlanFirstTemplateValues } from '../operatingPlanFirstTemplate-schemas/initialOperatingPlanFirstTemplateValues';
 import { useOperatingPlanFirstTemplateService } from '@/core/services/operatingPlanFirstTemplate-service';
 import type { OperatingPlanFirstTemplate } from '@/core/models/OperatingPlanFirstTemplate';
+import * as _ from "lodash";
 
 export type SaveFieldCallback = (
   fieldName: string,
@@ -40,10 +41,10 @@ export const useOperatingPlanFirstTemplateForm = () => {
     const isSubmitting = ref<boolean>(false);
     const updateWithValidation = async () => {
       try {
-        const value = values[fieldName];
-        console.log(value);
+        const value = _.cloneDeep(values[fieldName]);
         isSubmitting.value = true;
-        const { valid } = await validateField(fieldName);
+        const { valid, errors } = await validateField(fieldName);
+        console.log(errors);
         if (valid) {
           callback?.(fieldName, true, undefined);
           await updateField(fieldName, value, operatingPlanId, callback);
@@ -72,14 +73,16 @@ export const useOperatingPlanFirstTemplateForm = () => {
     callback?: SaveFieldCallback,
   ) => {
     try {
-      const updatedData = await operatingPlanFirstTemplateService.updateField(
+      await operatingPlanFirstTemplateService.updateField(
         operatingPlanId,
         fieldName,
         value
       );
-      setValues({ [fieldName]: updatedData[fieldName as keyof OperatingPlanFirstTemplate] });
+      setValues({
+        ...operatingPlanFirstTemplateService.operatingPlanFirstTemplate,
+        [fieldName]: value,
+      });
       callback?.(fieldName, true, undefined);
-      return updatedData;
     } catch (err) {
       callback?.(fieldName, false, err as Error);
       throw err;
@@ -88,9 +91,10 @@ export const useOperatingPlanFirstTemplateForm = () => {
 
   const loadOperatingPlanFirstTemplateData = async (operatingPlanId: number) => {
     try {
-      const data = await operatingPlanFirstTemplateService.getOperatingPlanFirstTemplateByOperatinPlanId(operatingPlanId);
-      setValues(data);
-      return data;
+      await operatingPlanFirstTemplateService.getOperatingPlanFirstTemplateByOperatinPlanId(operatingPlanId);
+      setValues({
+        ...operatingPlanFirstTemplateService.operatingPlanFirstTemplate,
+      });
     } catch (err) {
       throw err;
     }

@@ -44,7 +44,6 @@ const addItem = () => {
     ...initialFlujoEgreso,
     egresos: egresos
   }];
-  console.log('init', newItems);
   emit('update:modelValue', newItems);
 }
 
@@ -86,7 +85,7 @@ const options = ref([
 </script>
 <template>
   <div class="flex flex-row justify-start items-center gap-4 mt-2">
-    <SelectButton v-model="semestres" :options="options" option-label="label" option-value="value" />
+    <SelectButton v-model="semestres" :options="options" option-label="label" option-value="value" :allowEmpty="false" />
   </div>
   <div v-if="isValidate">
     <div class="flex flex-row justify-start items-center gap-4 mt-2">
@@ -127,11 +126,11 @@ const options = ref([
 }
 
 .container-table.four-column {
-  grid-template-columns: 132px minmax(120px, 1fr) 120px repeat(4, 64px) auto;
+  grid-template-columns: 124px minmax(120px, 1fr) 82px repeat(4, minmax(64px, 1fr)) auto;
 }
 
 .container-table.six-column {
-  grid-template-columns: 132px minmax(120px, 1fr) 120px repeat(6, 64px) auto;
+  grid-template-columns: 124px minmax(120px, 1fr) 82px repeat(6, minmax(64px, 1fr)) auto;
 }
 
 .container-table__button-remove {

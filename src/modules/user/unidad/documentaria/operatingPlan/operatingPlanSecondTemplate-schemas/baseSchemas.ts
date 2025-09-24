@@ -17,7 +17,7 @@ export const ingresoSchema = yup.object().shape({
 export const flujoIngresoSchema = yup.object().shape({
   concepto: yup.string().required('El concepto es requerido'),
   cantidad: yup.number().required('La cantidad es requerida').min(0, 'La cantidad no puede ser negativa'),
-  montoPersonal: yup.number().required('El monto personal es requerido').min(0, 'El monto personal no puede ser negativo'),
+  monto_personal: yup.number().required('El monto personal es requerido').min(0, 'El monto personal no puede ser negativo'),
   ingresos: yup.array().of(ingresoSchema).default([])
 });
 
@@ -30,7 +30,7 @@ export const egresoSchema = yup.object().shape({
 export const flujoEgresoSchema = yup.object().shape({
   concepto: yup.string().required('El concepto es requerido'),
   cantidad: yup.number().required('La cantidad es requerida').min(0, 'La cantidad no puede ser negativa'),
-  montoPersonal: yup.number().required('El monto personal es requerido').min(0, 'El monto personal no puede ser negativo'),
+  monto_personal: yup.number().required('El monto personal es requerido').min(0, 'El monto personal no puede ser negativo'),
   egresos: yup.array().of(egresoSchema).default([])
 });
 
@@ -69,8 +69,8 @@ export const necesidadAulaSchema = yup.object().shape({
 export const ratioSemestreSchema = yup.object().shape({
   anio: yup.string().required('El año es requerido'),
   semestre: yup.string().required('El semestre es requerido'),
-  numeroEstudiantes: yup.number().required('El número de estudiantes es requerido').min(0, 'El número de estudiantes no puede ser negativo'),
-  numeroDocentes: yup.number().required('El número de docentes es requerido').min(0, 'El número de docentes no puede ser negativo'),
+  numero_estudiantes: yup.number().required('El número de estudiantes es requerido').min(0, 'El número de estudiantes no puede ser negativo'),
+  numero_docentes: yup.number().required('El número de docentes es requerido').min(0, 'El número de docentes no puede ser negativo'),
   ratio: yup.number().required('El ratio es requerido').min(0, 'El ratio no puede ser negativo')
 });
 

@@ -45,9 +45,9 @@ class Programa {
 //2.2 codigo: string, denominacionPrograma: string, denominacionGrado: string
 class Grado {
   @Expose()
-  public denominacionPrograma: string = '';
+  public denominacion_programa: string = '';
   @Expose()
-  public denominacionGrado: string = '';
+  public denominacion_grado: string = '';
 }
 //2.4 anio: string, ingresantes: string, matriculados: string, egresados: string, graduados: string
 class Funcionamiento {

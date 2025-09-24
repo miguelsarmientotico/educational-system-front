@@ -23,7 +23,7 @@ export const initialOperatingPlanFirstTemplateValues: Partial<OperatingPlanFirst
   section_1_4_beneficios: {
     personal: [],
     laboral: [],
-    formacionDocente: []
+    formacion_docente: []
   },
 
   // Section 2
@@ -39,8 +39,8 @@ export const initialOperatingPlanFirstTemplateValues: Partial<OperatingPlanFirst
 
   // Section 2.2
   section_2_2_grado: {
-    denominacionPrograma: '',
-    denominacionGrado: ''
+    denominacion_programa: '',
+    denominacion_grado: ''
   },
 
   // Section 2.3
@@ -55,8 +55,8 @@ export const initialOperatingPlanFirstTemplateValues: Partial<OperatingPlanFirst
 
   // Section 2.6
   section_2_6_objetivos: {
-    objetivosGenerales: [],
-    objetivosEspecificos: []
+    objetivos_generales: [],
+    objetivos_especificos: []
   },
 
   // Section 2.7
@@ -78,8 +78,8 @@ export const initialOperatingPlanFirstTemplateValues: Partial<OperatingPlanFirst
 
   // Section 2.12
   section_2_12_denominacion: {
-    nombrePrograma: '',
-    denominacionGrado: ''
+    nombre_programa: '',
+    denominacion_grado: ''
   },
   section_2_12_plan_estudios: [],
 

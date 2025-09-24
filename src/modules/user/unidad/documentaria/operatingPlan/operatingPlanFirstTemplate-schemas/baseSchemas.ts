@@ -12,7 +12,7 @@ export const fodaSchema = yup.object({
 export const beneficiosSchema = yup.object({
   personal: yup.array().of(yup.string().optional()).optional(),
   laboral: yup.array().of(yup.string().optional()).optional(),
-  formacionDocente: yup.array().of(yup.string().optional()).optional()
+  formacion_docente: yup.array().of(yup.string().optional()).optional()
 }).optional();
 
 // Schema para Programa (2.1)
@@ -25,8 +25,8 @@ export const programaSchema = yup.object({
 
 // Schema para Grado (2.2)
 export const gradoSchema = yup.object({
-  denominacionPrograma: yup.string().optional(),
-  denominacionGrado: yup.string().optional()
+  denominacion_programa: yup.string().optional(),
+  denominacion_grado: yup.string().optional()
 }).optional();
 
 // Schema para Funcionamiento (2.4)
@@ -40,8 +40,8 @@ export const funcionamientoSchema = yup.object({
 
 // Schema para Objetivos (2.6)
 export const objetivosSchema = yup.object({
-  objetivosGenerales: yup.array().of(yup.string().optional()).optional(),
-  objetivosEspecificos: yup.array().of(yup.string().optional()).optional()
+  objetivos_generales: yup.array().of(yup.string().optional()).optional(),
+  objetivos_especificos: yup.array().of(yup.string().optional()).optional()
 }).optional();
 
 // Schema para Competencia (2.7)
@@ -59,30 +59,30 @@ export const asignaturaWithCompetenciasSchema = yup.object({
 
 // Schema para Estudio (2.11)
 export const estudioSchema = yup.object({
-  codigoAsignatura: yup.string().optional(),
-  nombreAsignatura: yup.string().optional(),
-  semestreAsignatura: yup.number().optional().nullable(),
-  nombreDocente: yup.string().optional(),
-  fechaInicio: yup.date().optional().nullable(),
-  fechaFin: yup.date().optional().nullable()
+  codigo_asignatura: yup.string().optional(),
+  nombre_asignatura: yup.string().optional(),
+  semestre_asignatura: yup.number().optional().nullable(),
+  nombre_docente: yup.string().optional(),
+  fecha_inicio: yup.date().optional().nullable(),
+  fecha_fin: yup.date().optional().nullable()
 }).optional();
 
 // Schema para ProgramaGrado (2.12)
 export const programaGradoSchema = yup.object({
-  nombrePrograma: yup.string().optional(),
-  denominacionGrado: yup.string().optional()
+  nombre_programa: yup.string().optional(),
+  denominacion_grado: yup.string().optional()
 }).optional();
 
 // Schema para PlanEstudio (2.12)
 export const planEstudioSchema = yup.object({
   codigo: yup.string().optional(),
-  asignaturaNombre: yup.string().optional(),
+  asignatura_nombre: yup.string().optional(),
   prerequisitos: yup.array().of(yup.string().optional()).optional(),
-  asignaturaTipo: yup.string().optional(),
+  asignatura_tipo: yup.string().optional(),
   creditos: yup.number().optional().nullable(),
-  totalHrs: yup.number().optional().nullable(),
-  presencialHrs: yup.number().optional().nullable(),
-  virtualHrs: yup.number().optional().nullable()
+  total_hrs: yup.number().optional().nullable(),
+  presencial_hrs: yup.number().optional().nullable(),
+  virtual_hrs: yup.number().optional().nullable()
 }).optional();
 
 // Schema para Estrategia (2.13)
@@ -99,7 +99,7 @@ export const sumillaSchema = yup.object({
 
 // Schema para LineaInvestigacionWithDocente (3)
 export const lineaIvestigacionWithDocenteSchema = yup.object({
-  docenteNombre: yup.string().optional(),
-  perfilDocente: yup.string().optional(),
-  lineaInvestigacion: yup.string().optional()
+  docente_nombre: yup.string().optional(),
+  perfil_docente: yup.string().optional(),
+  linea_investigacion: yup.string().optional()
 }).optional();

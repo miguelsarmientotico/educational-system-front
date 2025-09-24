@@ -2,12 +2,13 @@ import { defineStore } from "pinia";
 import { posgradoFetch } from "../utils/posgradoFetch";
 import * as _ from "lodash";
 import { OperatingPlanFirstTemplate } from "../models/OperatingPlanFirstTemplate";
+import { reactive, ref } from "vue";
 
 export const useOperatingPlanFirstTemplateService = defineStore('operatingPlanFirstTemplate-service', {
   state: () => ({
     coreOperatingPlanFirstTemplate: {} as Partial<OperatingPlanFirstTemplate>,
     copyOperatingPlanFirstTemplate: {} as Partial<OperatingPlanFirstTemplate>,
-    operatingPlanFirstTemplate: {} as Partial<OperatingPlanFirstTemplate>,
+    operatingPlanFirstTemplate: reactive({}) as Partial<OperatingPlanFirstTemplate>,
   }),
   actions: {
     async getOperatingPlanFirstTemplate(operatingPlanId: number) {
@@ -22,16 +23,15 @@ export const useOperatingPlanFirstTemplateService = defineStore('operatingPlanFi
       );
     },
     async getOperatingPlanFirstTemplateByOperatinPlanId(operatingPlanId: number) {
-      const response = await posgradoFetch(`/operating-plan-first-template/operating-plan/${operatingPlanId}`,
+      await posgradoFetch(`/operating-plan-first-template/operating-plan/${operatingPlanId}`,
         {
           method: 'GET',
           async onRequestError(){},
           onResponse: async ({ request, options, response }) => {
-            this.operatingPlanFirstTemplate = response._data;
+            Object.assign(this.operatingPlanFirstTemplate, response._data);
           },
         },
       );
-      return response;
     },
     async updateOperatingPlanFirstTemplate(id: number, partialOperatingPlan: Partial<OperatingPlanFirstTemplate>) {
       const data = await posgradoFetch(`operating-plan-first-template/${id}`,
@@ -47,19 +47,17 @@ export const useOperatingPlanFirstTemplateService = defineStore('operatingPlanFi
       field: string,
       value: any
     ) {
-      console.log('field', field);
-      console.log('value', value);
-      const body = {
-        [field]: value
-      }
-      console.log('body', body);
-      const response = await posgradoFetch(`/operating-plan-first-template/operating-plan/${operatingPlanId}`, {
+      await posgradoFetch(`/operating-plan-first-template/operating-plan/${operatingPlanId}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: { [field]: value }
+        body: { [field]: value },
+        onResponse: async ({ request, options, response }) => {
+          Object.assign(this.operatingPlanFirstTemplate, {
+            ...this.operatingPlanFirstTemplate,
+            [field]: _.cloneDeep(value),
+          });
+        },
       });
-
-      return response;
     },
     async updateFields(
       id: number,
