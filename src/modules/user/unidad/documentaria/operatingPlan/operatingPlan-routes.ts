@@ -63,6 +63,18 @@ const OperatingPlanRoutes:Array<RouteRecordRaw> = [
           ]
         }
       },
+      {
+        path: 'downloads',
+        name: 'UnidadDocOperatingPlanDescargas',
+        component: () => import ('./OperatingPlanOPDownloads.vue'),
+        meta: {
+          routeChildrenHistory: [
+            {
+              label: 'Descargas',
+            }
+          ]
+        }
+      },
     ]
   }
 ]

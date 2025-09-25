@@ -16,6 +16,8 @@ export class OperatingPlan {
   @Expose()
   public readonly update_state?: OperatingPlanUpdateState;
   @Expose()
+  public readonly observation?: string;
+  @Expose()
   public readonly created_at?: Date;
   @Expose()
   public readonly updated_at?: Date;

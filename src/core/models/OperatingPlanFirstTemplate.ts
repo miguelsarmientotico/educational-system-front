@@ -96,7 +96,7 @@ export class Estudio {
   @Expose()
   public nombre_asignatura: string = '';
   @Expose()
-  public semestre_asignatura: number = 0;
+  public semestre_asignatura: string = '';
   @Expose()
   public nombre_docente: string = '';
   @Expose()

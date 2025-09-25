@@ -46,7 +46,7 @@ class FlujoEgreso {
   @Expose()
   public cantidad: number = 0;
   @Expose()
-  public montoPersonal: number = 0;
+  public monto_personal: number = 0;
   @Expose()
   @Type(() => Egreso)
   public egresos: Egreso[] = [];
@@ -95,6 +95,10 @@ class Necesidad {
 class NecesidadAula {
   @Expose()
   public concepto: string = '';
+  @Expose()
+  public cantidad: number = 0;
+  @Expose()
+  public monto_personal: number = 0;
   @Expose()
   @Type(() => Necesidad)
   public necesidades: Necesidad[] = [];
