@@ -1,0 +1,168 @@
+import { useForm } from 'vee-validate';
+import { ref, computed } from 'vue';
+import { operatingPlanSchema } from '../schemas/operatingPlanSchema';
+import { initialOperatingPlanValues } from '../schemas/initialOperatingPlanValues';
+import { useOperatingPlanFirstTemplateService } from '@/core/services/operatingPlanFirstTemplate-service';
+import type { OperatingPlanFirstTemplate } from '@/core/models/OperatingPlanFirstTemplate';
+
+export const useOperatingPlanForm = () => {
+
+  const operatingPlanFirstTemplateService = useOperatingPlanFirstTemplateService();
+  const loading = ref(false);
+  const error = ref<string | null>(null);
+  const savingFields = ref<Set<string>>(new Set()); // Campos en proceso de guardado
+
+  const {
+    setValues,
+    handleSubmit,
+    isSubmitting,
+    defineField,
+    resetForm,
+    errors,
+    values,
+    meta
+  } = useForm<OperatingPlanFirstTemplate>({
+    initialValues: initialOperatingPlanValues,
+    validationSchema: operatingPlanSchema
+  });
+
+  // Verificar si un campo está guardando
+  const isFieldSaving = (fieldName: string) => savingFields.value.has(fieldName);
+
+  // Guardar campo individual
+  const saveField = async (fieldName: string, value: any, operatingPlanId: number) => {
+    if (!operatingPlanId) {
+      throw new Error('Se requiere operatingPlanId para guardar');
+    }
+
+    savingFields.value.add(fieldName);
+
+    try {
+      const updatedData = await operatingPlanFirstTemplateService.updateField(
+        operatingPlanId,
+        fieldName,
+        value
+      );
+
+      // Actualizar solo el campo en el formulario con la respuesta del servidor
+      setValues({ [fieldName]: updatedData[fieldName as keyof OperatingPlanFirstTemplate] });
+
+      return updatedData;
+    } catch (err) {
+      error.value = `Error al guardar ${fieldName}`;
+      console.error(`Error saving ${fieldName}:`, err);
+      throw err;
+    } finally {
+      savingFields.value.delete(fieldName);
+    }
+  };
+
+  // Guardar múltiples campos
+  const saveFields = async (fields: Record<string, any>, operatingPlanId: number) => {
+    if (!operatingPlanId) {
+      throw new Error('Se requiere operatingPlanId para guardar');
+    }
+
+    Object.keys(fields).forEach(field => savingFields.value.add(field));
+    loading.value = true;
+
+    try {
+      const updatedData = await operatingPlanFirstTemplateService.updateFields(
+        operatingPlanId,
+        fields
+      );
+
+      setValues(updatedData);
+      return updatedData;
+    } catch (err) {
+      error.value = 'Error al guardar campos';
+      console.error('Error saving fields:', err);
+      throw err;
+    } finally {
+      loading.value = false;
+      Object.keys(fields).forEach(field => savingFields.value.delete(field));
+    }
+  };
+
+  // Guardar toda la sección
+  const saveSection = async (sectionFields: string[], operatingPlanId: number) => {
+    const sectionData: Record<string, any> = {};
+
+    sectionFields.forEach(field => {
+      sectionData[field] = values[field as keyof OperatingPlanFirstTemplate];
+    });
+
+    return await saveFields(sectionData, operatingPlanId);
+  };
+
+  // Cargar datos desde API
+  const loadOperatingPlanData = async (operatingPlanId: number) => {
+    loading.value = true;
+    error.value = null;
+
+    try {
+      const data = await operatingPlanFirstTemplateService.getById(operatingPlanId);
+      setValues(data);
+      return data;
+    } catch (err) {
+      error.value = 'Error al cargar los datos del plan operativo';
+      console.error('Error loading operating plan:', err);
+      throw err;
+    } finally {
+      loading.value = false;
+    }
+  };
+
+  // Definir todos los fields con auto-save
+  const createFieldWithAutoSave = (fieldName: string, operatingPlanId: number) => {
+    const [field, fieldProps] = defineField(fieldName, {
+      validateOnModelUpdate: false,
+    });
+
+    // Auto-save on blur con debounce
+    let saveTimeout: NodeJS.Timeout;
+
+    const handleBlur = async () => {
+      if (saveTimeout) clearTimeout(saveTimeout);
+
+      saveTimeout = setTimeout(async () => {
+        try {
+          await saveField(fieldName, field.value, operatingPlanId);
+        } catch (error) {
+          // Manejar error (podrías mostrar un toast o mensaje)
+          console.error(`Error auto-saving ${fieldName}:`, error);
+        }
+      }, 1000); // Debounce de 1 segundo
+    };
+
+    return {
+      field,
+      fieldProps: {
+        ...fieldProps,
+        onBlur: handleBlur
+      },
+      isSaving: computed(() => isFieldSaving(fieldName))
+    };
+  };
+
+  return {
+    // Estado
+    loading,
+    error,
+    values,
+    errors,
+    meta,
+    isSubmitting,
+    isFieldSaving,
+
+    // Methods
+    loadOperatingPlanData,
+    saveField,
+    saveFields,
+    saveSection,
+    resetForm,
+    handleSubmit,
+    setValues,
+    createFieldWithAutoSave
+  };
+};
